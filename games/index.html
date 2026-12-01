@@ -227,6 +227,11 @@ function star(x,y,s){cx.beginPath();cx.moveTo(x,y-s*3);cx.lineTo(x+s*.7,y-s*.7);
 function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRatio;p.p+=.03;if(p.y<-20){p.y=H+20;p.x=Math.random()*W}cx.fillStyle=`rgba(255,255,255,${.25+.35*Math.abs(Math.sin(p.p))})`;star(p.x,p.y,p.s)}if(!rm)requestAnimationFrame(loop)}
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
+/* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
+{const VER='20261201-152129';
+ async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
+ chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
+
 }
 </script>
 </body>
