@@ -18,6 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf2,#17110c);--ink:light-dark(#22180f,#fbefe0);--mute:light-dark(#6b5640,#c8b59c);--card:light-dark(#ffffff,#241a12);--line:light-dark(#f0e2cc,#3a2a1c);--or:#f59a23;--or2:#ffb54d;--deep:#2a1a0c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body{overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0;line-height:1.05}
@@ -243,7 +244,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-152428';
+{const VER='20261201-152455';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
