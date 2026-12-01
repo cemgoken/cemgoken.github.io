@@ -59,6 +59,7 @@ nav a:hover{color:var(--or)}
 .arrows button{width:44px;height:44px;border:2px solid var(--deep);background:transparent;color:var(--deep);font-size:20px;cursor:pointer}
 .arrows button:hover{background:var(--deep);color:#fff}
 .phoneBox{display:flex;justify-content:center;perspective:900px}
+.phone.land{aspect-ratio:19/9;width:min(470px,90%);border-radius:30px}.phone.land .screen{border-radius:22px}
 .phone{position:relative;width:min(230px,53vw);aspect-ratio:9/19;background:#111;border-radius:38px;padding:10px;box-shadow:0 40px 60px -20px rgba(42,26,12,.55),inset 0 0 0 2px #333;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
 .screen{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#000}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -113,7 +114,7 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 .stage .dock{position:relative;display:block;height:100%;padding:0;border:0;box-shadow:none;overflow:visible;touch-action:none;background:radial-gradient(ellipse 62% 50% at 62% 50%,rgba(12,7,2,.5),rgba(12,7,2,.28) 55%,transparent 78%)}
 .stage .dk{position:absolute;left:50%;top:50%;width:64px;margin:-32px 0 0 -40px;transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .45s;will-change:transform}
 .stage .dk img{width:64px;transform:none!important;box-shadow:0 6px 14px rgba(0,0,0,.4)}.stage .dk span,.stage .dk i{display:none}
-.mbody .msg{padding-bottom:26px}.mbody .bM{top:36px;left:14px}.mbody .phoneBox{justify-content:flex-end;padding-right:6px}.mbody .phone{width:min(150px,40vw)}}
+.mbody .msg{padding-bottom:26px}.mbody .bM{top:36px;left:14px}.mbody .phoneBox{justify-content:flex-end;padding-right:6px}.mbody .phone{width:min(150px,40vw)}.mbody .phone.land{width:min(330px,80vw)}.mbody .phoneBox:has(.land){justify-content:center;padding:92px 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -156,13 +157,13 @@ const G=[
  {k:'booby-trap-inc',s:'s-booby',n:'Booby Trap Inc.',st:[['g','https://play.google.com/store/apps/details?id=com.cemgoken.boobytrapinc']],tr:['Macera','Tuzaklarla dolu zindanda hırsızı hazineye ulaştır.',['İzometrik zindan','Tuzak kur','Hırsızı kaçır']],en:['Adventure','Sneak a thief through a dungeon packed with traps.',['Isometric dungeon','Set traps','Sneak the thief']]}
 ];
 const S=[
- {k:'spaghetti-engineer',n:{tr:'Spagetti Mühendisi: Çıt!',en:'Spaghetti Engineer: Snap!'},t:1,o:'p',tr:['Fizik bulmaca','Kuru spagettiden köprü ve kuleler kur; fazla yüklersen çıt diye kırılır.',['220 bölüm','Gerçek fizik','Köprü ve kule']],en:['Physics puzzle','Build bridges and towers from dry spaghetti; overload them and snap!',['220 levels','Real physics','Bridges and towers']]},
+ {k:'spaghetti-engineer',nl:1,n:{tr:'Spagetti Mühendisi: Çıt!',en:'Spaghetti Engineer: Snap!'},t:1,o:'l',tr:['Fizik bulmaca','Kuru spagettiden köprü ve kuleler kur; fazla yüklersen çıt diye kırılır.',['220 bölüm','Gerçek fizik','Köprü ve kule']],en:['Physics puzzle','Build bridges and towers from dry spaghetti; overload them and snap!',['220 levels','Real physics','Bridges and towers']]},
  {k:'top-of-the-class',nl:1,n:{tr:'Sınıfın En İyisi',en:'Top of the Class'},t:1,o:'p',tr:['Simülasyon','Gökkuşağı Büyü Okulu’nda ders, mini oyun ve arkadaşlarla okul hayatı.',['Büyü okulu','Mini oyunlar','Arkadaşlar']],en:['Simulation','School life at the Rainbow School of Magic: lessons, mini-games and friends.',['Magic school','Mini-games','Friends']]},
- {k:'alti-yuz-yil',n:{tr:'Altı Yüz Yıl: Osmanlı',en:'Six Hundred Years: Ottoman'},t:1,o:'p',tr:['Tarih','1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],en:['History','From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]},
+ {k:'alti-yuz-yil',nl:1,n:{tr:'Altı Yüz Yıl: Osmanlı',en:'Six Hundred Years: Ottoman'},t:1,o:'p',tr:['Tarih','1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],en:['History','From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]},
  {k:'beedrop',nl:1,n:'BeeDrop',t:1,o:'p',tr:['Bulmaca','Pilot arı Ace ile petekleri doldur, bahçeleri çiçeklendir.',['1.000+ bölüm','7 bahçe','Pilot arı Ace']],en:['Puzzle','Fill the honeycombs with pilot bee Ace and bring the gardens to bloom.',['1,000+ levels','7 gardens','Pilot bee Ace']]},
- {k:'shadows-of-the-nile',n:'Shadows of the Nile',t:1,o:'l',tr:['Strateji','Mısır harabelerinde sıra tabanlı gizlilik; her hamlede d20 zarı.',['Sıra tabanlı','Gizlilik','d20 zarı']],en:['Strategy','Turn-based stealth in Egyptian ruins, with a d20 roll on every move.',['Turn-based','Stealth','d20 rolls']]},
+ {k:'shadows-of-the-nile',nl:1,n:'Shadows of the Nile',t:1,o:'l',tr:['Strateji','Mısır harabelerinde sıra tabanlı gizlilik; her hamlede d20 zarı.',['Sıra tabanlı','Gizlilik','d20 zarı']],en:['Strategy','Turn-based stealth in Egyptian ruins, with a d20 roll on every move.',['Turn-based','Stealth','d20 rolls']]},
  {k:'chain-reactor',n:'Chain Reactor',t:0,o:'p',tr:['Bulmaca','Bomba, roket, yay ve dominolarla dev zincirleme reaksiyonlar kur.',['Zincirleme','Fizik','Kur ve patlat']],en:['Puzzle','Set up huge chain reactions with bombs, rockets, springs and dominoes.',['Chain reactions','Physics','Build and blast']]},
- {k:'bug-rescue',n:'Bug Rescue',t:0,o:'l',tr:['Macera','Pilot arı Ace kütükleri itip araçları kullanarak kapana kısılan böcekleri kurtarır.',['Orman adaları','Mantar mağaraları','Bulmaca']],en:['Adventure','Pilot bee Ace pushes logs and uses tools to rescue trapped bugs.',['Forest islands','Mushroom caves','Puzzle']]}
+ {k:'bug-rescue',nl:1,n:'Bug Rescue',t:0,o:'l',tr:['Macera','Pilot arı Ace kütükleri itip araçları kullanarak kapana kısılan böcekleri kurtarır.',['Orman adaları','Mantar mağaraları','Bulmaca']],en:['Adventure','Pilot bee Ace pushes logs and uses tools to rescue trapped bugs.',['Forest islands','Mushroom caves','Puzzle']]}
 ];
 const T={tr:{nGames:'Oyunlar',nSoon:'Yakında',nHelp:'Destek',soonH:'Yakında',soonS:'Atölyeden çıkmak üzere',help:'Soru ya da sorun mu var?',faq:'Destek ve SSS',priv:'Gizlilik',test:'Testte',work:'Atölyede',dl:'Hemen indir',soonB:'Çok yakında',prev:'Önceki',next:'Sonraki'},
  en:{nGames:'Games',nSoon:'Soon',nHelp:'Support',soonH:'Coming soon',soonS:'Almost out of the workshop',help:'Questions or problems?',faq:'Support & FAQ',priv:'Privacy',test:'In testing',work:'In the workshop',dl:'Get it on',soonB:'Coming soon',prev:'Previous',next:'Next'}};
@@ -219,7 +220,7 @@ function soon(){const t=T[L],row=S.map((g,i)=>`<button class="sc" data-i="${i}">
 /* game window */
 function openM(i,dir){i=((i%S.length)+S.length)%S.length;curM=i;const g=S[i],t=T[L];if(!mOpen)lastF=document.activeElement;$('mrib').textContent=t.soonH;
  const btn=['a','g'].map(s=>`<span class="st off" aria-disabled="true">${s==='a'?AP:GP}<span><small>${t.soonB}</small><b>${s==='a'?'App Store':'Google Play'}</b></span></span>`).join('');
- $('mbody').innerHTML=`<img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="sg msg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${g.t?t.test:t.work}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone"><div class="screen"><img src="img2/${g.nl?`n-${g.k}-${L}`:`y-${g.k}`}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div>`;
+ $('mbody').innerHTML=`<img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="sg msg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${g.t?t.test:t.work}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone${g.o==='l'?' land':''}"><div class="screen"><img src="img2/${g.nl?`n-${g.k}-${L}`:`y-${g.k}`}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div>`;
  const sg=$('mbody').querySelector('.msg');if(dir&&!rm){sg.style.transition='none';sg.style.transform=`translateX(${dir*60}%)`;sg.style.opacity=0;void sg.offsetWidth;sg.style.transition='transform .4s cubic-bezier(.22,.8,.24,1),opacity .3s';sg.style.transform='';sg.style.opacity=''}
  if(mOpen)return;$('modal').hidden=false;void $('modal').offsetWidth;$('modal').classList.add('in');mOpen=true;document.body.style.overflow='hidden';$('mx').focus();clearTimeout(timer)}
 function closeM(){if(!mOpen)return;$('modal').classList.remove('in');mOpen=false;document.body.style.overflow='';setTimeout(()=>{if(!mOpen)$('modal').hidden=true},250);lastF?.focus?.();arm()}
@@ -252,7 +253,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-162424';
+{const VER='20261201-163506';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
