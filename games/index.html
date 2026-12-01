@@ -34,13 +34,13 @@ nav a:hover{color:var(--or)}
 .stage{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage.drag{cursor:grabbing}.stage img{-webkit-user-drag:none;pointer-events:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .vp{overflow:hidden}.strip{display:flex;will-change:transform}.slide{flex:0 0 100%;position:relative;overflow:hidden;isolation:isolate}
-.wm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:-2;pointer-events:none;opacity:.16;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.5) blur(1.5px)}
+.wm{position:absolute;left:50%;top:50%;width:160%;height:160%;transform:translate(-50%,-50%) rotate(-12deg);object-fit:cover;object-position:center;z-index:-2;pointer-events:none;opacity:.2;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.5) blur(1.5px)}
 .ghost{position:absolute;right:-2vw;bottom:-4vw;font:800 clamp(120px,22vw,300px)/.8 'Baloo 2',sans-serif;color:rgba(255,255,255,.16);white-space:nowrap;z-index:-1;pointer-events:none;transition:opacity .5s}
-.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:44px 92px}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:44px 136px}
 .txt{display:flex;flex-direction:column;gap:14px}
 .tag{font-weight:700;font-size:14px;display:flex;gap:8px;flex-wrap:wrap}
 .tag span{background:var(--deep);color:#fff;padding:4px 10px}
-.txt h1{font-size:clamp(44px,6.4vw,76px);color:#fff;text-shadow:0 4px 0 rgba(42,26,12,.25);text-wrap:balance}
+.txt h1{font-size:clamp(44px,6.4vw,76px);color:#fff;text-shadow:0 4px 0 rgba(42,26,12,.25);text-wrap:balance;min-height:2.1em}
 .txt p{margin:0;font-size:19px;max-width:30ch;font-weight:600}
 .anim-off>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
 .anim>*:nth-child(2){animation-delay:.06s}.anim>*:nth-child(3){animation-delay:.12s}.anim>*:nth-child(4){animation-delay:.18s}.anim>*:nth-child(5){animation-delay:.24s}
@@ -53,7 +53,8 @@ nav a:hover{color:var(--or)}
 .facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.facts li{background:rgba(255,255,255,.88);color:var(--deep);font-weight:700;font-size:14px;padding:5px 11px}
 .st small{display:block;font-size:11px;font-weight:600;opacity:.75;line-height:1}
 .st b{display:block;font-size:17px;line-height:1.1}
-.arrows{display:flex;gap:8px;align-items:center;font-weight:700;padding-top:4px}
+.arrows{position:absolute;z-index:3;bottom:72px;left:max(max(4vw,16px),calc((100% - 1180px)/2 + max(4vw,16px)));display:flex;gap:8px}
+.bM{display:none}
 .arrows button{width:44px;height:44px;border:2px solid var(--deep);background:transparent;color:var(--deep);font-size:20px;cursor:pointer}
 .arrows button:hover{background:var(--deep);color:#fff}
 .phoneBox{display:flex;justify-content:center;perspective:900px}
@@ -100,7 +101,11 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:760px){.mbody .msg{padding:58px 20px 26px}}
 .mx{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;background:var(--deep);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 @media(max-width:560px){header .wrap{flex-wrap:nowrap;gap:10px}header .wrap{gap:8px}header img{height:auto;max-height:52px;width:100%}nav{flex-wrap:nowrap;gap:9px;font-size:13px}.lang button{padding:3px 6px;min-height:30px;font-size:12px}}
-@media(max-width:760px){.sg{grid-template-columns:minmax(0,1fr);padding-block:28px 84px;text-align:left}.phoneBox{order:-1}.phone{width:min(178px,48vw)}.badge{width:64px;height:64px;left:-22px}.txt p{max-width:none}}
+@media(max-width:760px){.stage{min-height:calc(100svh - var(--hh,64px));display:flex;flex-direction:column}.vp{flex:1;display:flex}.strip{width:100%}.slide{display:flex}.slide>.sg{flex:1;align-content:center}
+.sg{grid-template-columns:minmax(0,1fr);padding-block:18px 78px;gap:16px;text-align:left}.phoneBox{order:-1;gap:14px;align-items:flex-start}.phone{width:min(140px,38vw)}.badge{width:56px;height:56px;left:-20px;bottom:30px}
+.txt{gap:10px}.txt h1{font-size:40px}.txt p{max-width:none;font-size:17px}.bD{display:none}.bM{display:flex;flex-direction:column;gap:8px;padding-top:0;flex-shrink:0}
+.bM .st{min-height:44px;padding:0 10px;gap:6px}.bM .st b{font-size:13px}.bM .st small{font-size:10px}.bM svg{width:16px;height:16px}
+.arrows{bottom:max(14px,env(safe-area-inset-bottom));left:16px}.dockW{margin-top:14px}.mbody .msg{padding-bottom:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -114,6 +119,7 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 <section class="stage" id="oyunlar">
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="vp" id="vp" aria-live="polite"><div class="strip" id="strip"></div></div>
+<div class="arrows"><button id="pv" aria-label="Önceki">‹</button><button id="nx" aria-label="Sonraki">›</button></div>
 </section>
 
 <div class="wrap dockW"><div class="dock" id="dock" role="tablist" aria-label="Oyunlar"></div></div>
@@ -159,9 +165,9 @@ const nm=x=>typeof x==='string'?x:x[L];
 const stage=document.querySelector('.stage'),strip=$('strip'),vp=$('vp');
 function slide(g,i){const t=T[L];
  const btn=['a','g'].map(s=>{const f=g.st.find(x=>x[0]===s),ic=s==='a'?AP:GP,n=s==='a'?'App Store':'Google Play';return f?`<a class="st" href="${f[1]}" target="_blank" rel="noopener">${ic}<span><small>${t.dl}</small><b>${n}</b></span></a>`:`<span class="st off" aria-disabled="true">${ic}<span><small>${t.soonB}</small><b>${n}</b></span></span>`}).join('');
- return `<div class="slide"><img class="wm" src="img2/${g.s}.jpg" alt="" aria-hidden="true"><div class="ghost" aria-hidden="true">${esc(nm(g.n))}</div><div class="wrap sg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${i+1} / ${N}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns">${btn}</div><div class="arrows"><button class="pv" aria-label="${t.prev}">‹</button><button class="nx" aria-label="${t.next}">›</button></div></div><div class="phoneBox"><div class="phone"><div class="screen"><img src="img2/${g.s}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div></div>`}
+ return `<div class="slide"><img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="wrap sg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${i+1} / ${N}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone"><div class="screen"><img src="img2/${g.s}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div></div>`}
 function build(){strip.innerHTML=slide(G[N-1],N-1)+G.map(slide).join('')+slide(G[0],0);
- strip.querySelectorAll('.pv').forEach(b=>b.onclick=()=>go(cur-1));strip.querySelectorAll('.nx').forEach(b=>b.onclick=()=>go(cur+1));place(false)}
+ place(false)}
 function place(anim,dx=0){strip.style.transition=anim?'transform .55s cubic-bezier(.22,.8,.24,1)':'none';strip.style.transform=`translateX(calc(${-pos*100}% + ${dx}px))`}
 function norm(){if(pos===0){pos=N;place(false)}else if(pos===N+1){pos=1;place(false)}}
 strip.addEventListener('transitionend',e=>{if(e.target===strip)norm()});
@@ -202,14 +208,16 @@ function soon(){const t=T[L],row=S.map((g,i)=>`<button class="sc" data-i="${i}">
 /* game window */
 function openM(i){const g=S[i],t=T[L];lastF=document.activeElement;
  const btn=['a','g'].map(s=>`<span class="st off" aria-disabled="true">${s==='a'?AP:GP}<span><small>${t.soonB}</small><b>${s==='a'?'App Store':'Google Play'}</b></span></span>`).join('');
- $('mbody').innerHTML=`<img class="wm" src="img2/y-${g.k}.jpg" alt="" aria-hidden="true"><div class="ghost" aria-hidden="true">${esc(nm(g.n))}</div><div class="sg msg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${g.t?t.test:t.work}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns">${btn}</div></div><div class="phoneBox"><div class="phone"><div class="screen"><img src="img2/y-${g.k}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div>`;
+ $('mbody').innerHTML=`<img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="sg msg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${g.t?t.test:t.work}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone"><div class="screen"><img src="img2/y-${g.k}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div>`;
  $('modal').hidden=false;void $('modal').offsetWidth;$('modal').classList.add('in');mOpen=true;document.body.style.overflow='hidden';$('mx').focus();clearTimeout(timer)}
 function closeM(){if(!mOpen)return;$('modal').classList.remove('in');mOpen=false;document.body.style.overflow='';setTimeout(()=>{if(!mOpen)$('modal').hidden=true},250);lastF?.focus?.();arm()}
 $('mx').onclick=closeM;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()},true);
 function lang(l){L=l;document.documentElement.lang=l;$('lTR').classList.toggle('on',l==='tr');$('lEN').classList.toggle('on',l==='en');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);$('priv').href=l==='tr'?'https://cemgoken.github.io/privacy-tr.html':'https://cemgoken.github.io/privacy.html';
- pos=cur+1;build();dock();soon();marks();arm();try{localStorage.setItem('cg-lang',l)}catch(e){}}
+ $('pv').setAttribute('aria-label',T[l].prev);$('nx').setAttribute('aria-label',T[l].next);pos=cur+1;build();dock();soon();marks();arm();try{localStorage.setItem('cg-lang',l)}catch(e){}}
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);
 $('lTR').onclick=()=>lang('tr');$('lEN').onclick=()=>lang('en');
 /* sparkles */
 const cv=$('fx'),cx=cv.getContext('2d');let P=[],W=0,H=0;
