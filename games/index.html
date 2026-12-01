@@ -95,8 +95,10 @@ footer a{font-weight:600;color:var(--ink)}footer a:hover{color:var(--or)}
 footer .l{display:flex;gap:18px;flex-wrap:wrap}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(20,12,4,.6);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
 .modal.in{opacity:1}.modal[hidden]{display:none}
-.mcard{position:relative;width:min(1000px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--or);color:var(--deep);transform:translateY(24px) scale(.96);transition:transform .3s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mcard{position:relative;width:min(1000px,100%);overflow:visible;background:var(--or);color:var(--deep);transform:translateY(24px) scale(.96);transition:transform .3s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .modal.in .mcard{transform:none}
+.mbody{max-height:calc(100dvh - 32px);overflow-y:auto;overflow-x:hidden}
+.mrib{position:absolute;z-index:3;top:-14px;left:-10px;background:var(--deep);color:#fff;font:800 18px/1 'Baloo 2',sans-serif;padding:10px 16px 8px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .mbody{position:relative;overflow:hidden;isolation:isolate}.mbody .msg{padding:40px 40px 44px}
 @media(max-width:760px){.mbody .msg{padding:58px 20px 26px}}
 .mx{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;background:var(--deep);color:#fff;font-size:26px;line-height:1;cursor:pointer}
@@ -105,7 +107,11 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 .sg{grid-template-columns:minmax(0,1fr);padding-block:18px 78px;gap:16px;text-align:left}.phoneBox{order:-1;gap:14px;align-items:flex-start}.phone{width:min(140px,38vw)}.badge{width:56px;height:56px;left:-20px;bottom:30px}
 .txt{gap:10px}.txt h1{font-size:40px}.txt p{max-width:none;font-size:17px}.bD{display:none}.bM{display:flex;flex-direction:column;gap:8px;padding-top:0;flex-shrink:0}
 .bM .st{min-height:44px;padding:0 10px;gap:6px}.bM .st b{font-size:13px}.bM .st small{font-size:10px}.bM svg{width:16px;height:16px}
-.arrows{bottom:max(14px,env(safe-area-inset-bottom));left:16px}.dockW{margin-top:14px}.mbody .msg{padding-bottom:26px}}
+.arrows{bottom:max(14px,env(safe-area-inset-bottom));left:16px}
+.stage .dockW{position:absolute;z-index:4;right:8px;top:calc(var(--hh0,0px) + 18px);margin:0;padding:0;width:66px;height:calc(min(140px,38vw)*19/9)}
+.stage .dock{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;height:100%;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:8px 5px;gap:10px;background:rgba(255,250,242,.92);border:2px solid rgba(42,26,12,.2);box-shadow:0 10px 24px -10px rgba(42,26,12,.5)}
+.stage .dk{width:100%;flex-shrink:0;scroll-snap-align:start;gap:4px}.stage .dk span{display:none}.stage .dk img{width:48px}.stage .dk i{width:80%}
+.slide .phoneBox{padding-right:62px}.mbody .msg{padding-bottom:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -129,7 +135,7 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 <div class="belt"><div class="track" id="track"></div></div>
 </section>
 
-<div class="modal" id="modal" hidden><div class="mcard" role="dialog" aria-modal="true"><button class="mx" id="mx" aria-label="Kapat">×</button><div class="mbody" id="mbody"></div></div></div>
+<div class="modal" id="modal" hidden><div class="mcard" role="dialog" aria-modal="true"><div class="mrib" id="mrib">Yakında</div><button class="mx" id="mx" aria-label="Kapat">×</button><div class="mbody" id="mbody"></div></div></div>
 <footer id="destek"><div class="wrap">
 <span><span data-t="help">Soru ya da sorun mu var?</span> <a href="mailto:osmancemgoken@gmail.com">osmancemgoken@gmail.com</a></span>
 <span class="l"><a href="https://cemgoken.github.io/support.html" data-t="faq">Destek ve SSS</a><a href="https://cemgoken.github.io/privacy-tr.html" id="priv" data-t="priv">Gizlilik</a><span>© 2026 Cem Göken · Menemen, İzmir</span></span>
@@ -159,7 +165,7 @@ const S=[
 const T={tr:{nGames:'Oyunlar',nSoon:'Yakında',nHelp:'Destek',soonH:'Yakında',soonS:'Atölyeden çıkmak üzere',help:'Soru ya da sorun mu var?',faq:'Destek ve SSS',priv:'Gizlilik',test:'Testte',work:'Atölyede',dl:'Hemen indir',soonB:'Çok yakında',prev:'Önceki',next:'Sonraki'},
  en:{nGames:'Games',nSoon:'Coming soon',nHelp:'Support',soonH:'Coming soon',soonS:'Almost out of the workshop',help:'Questions or problems?',faq:'Support & FAQ',priv:'Privacy',test:'In testing',work:'In the workshop',dl:'Get it on',soonB:'Coming soon',prev:'Previous',next:'Next'}};
 const DUR=6000,N=G.length,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let mOpen=false,lastF=null,L='tr',cur=0,pos=1,timer=null,paused=false,gy=false;
+let curM=0,mOpen=false,lastF=null,L='tr',cur=0,pos=1,timer=null,paused=false,gy=false;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nm=x=>typeof x==='string'?x:x[L];
 const stage=document.querySelector('.stage'),strip=$('strip'),vp=$('vp');
@@ -177,7 +183,7 @@ function marks(){$('dock').querySelectorAll('.dk').forEach((b,j)=>{b.classList.r
 function arm(){clearTimeout(timer);if(!rm&&!paused&&!mOpen)timer=setTimeout(()=>go(cur+1),DUR)}
 function dock(){$('dock').innerHTML=G.map((g,i)=>`<button class="dk" role="tab" data-i="${i}" aria-label="${esc(nm(g.n))}"><img src="img2/i-${g.k}.jpg" alt=""><span>${esc(nm(g.n))}</span><i></i></button>`).join('');
  document.documentElement.style.setProperty('--dur',DUR+'ms');
- $('dock').querySelectorAll('.dk').forEach(b=>{b.onclick=()=>{const i=+b.dataset.i;let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;go(cur+d)};b.onmouseenter=()=>mag(b,1);b.onmouseleave=()=>mag(b,0)})}
+ $('dock').querySelectorAll('.dk').forEach(b=>{b.onclick=()=>{const i=+b.dataset.i;if(stage.getBoundingClientRect().top<-20)stage.scrollIntoView({behavior:rm?'auto':'smooth'});let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;go(cur+d)};b.onmouseenter=()=>mag(b,1);b.onmouseleave=()=>mag(b,0)})}
 function mag(b,on){const all=[...$('dock').children],i=all.indexOf(b);all.forEach((x,j)=>{const d=Math.abs(i-j);x.querySelector('img').style.transform=on?`scale(${d===0?1.28:d===1?1.12:1}) translateY(${d===0?-6:d===1?-2:0}px)`:''})}
 stage.addEventListener('mouseenter',()=>{paused=true;clearTimeout(timer);document.querySelector('.dk.on')?.classList.add('paused')});
 stage.addEventListener('mouseleave',()=>{paused=false;document.querySelector('.dk.on')?.classList.remove('paused');clearTimeout(timer);if(!rm)timer=setTimeout(()=>go(cur+1),2500)});
@@ -193,7 +199,7 @@ addEventListener('keydown',e=>{if(mOpen)return;if(e.key==='ArrowRight')go(cur+1)
 stage.addEventListener('pointermove',e=>{if(rm||sx!==null)return;const ph=phoneNow();if(!ph)return;const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
  ph.style.transform=`rotateY(${Math.max(-1,Math.min(1,x))*22}deg) rotateX(${-Math.max(-1,Math.min(1,y))*16}deg)`;ph.style.setProperty('--gx',(x+.5)*100+'%');ph.style.setProperty('--gy',(y+.5)*100+'%')});
 addEventListener('deviceorientation',e=>{if(rm||e.gamma==null)return;gy=true;const ph=phoneNow();if(ph)ph.style.transform=`rotateY(${Math.max(-20,Math.min(20,e.gamma))}deg) rotateX(${Math.max(-14,Math.min(14,(e.beta-45)/2))}deg)`});
-if(!rm){let a=0;(function fl(){a+=.02;const ph=phoneNow();if(ph&&!stage.matches(':hover')&&!gy)ph.style.transform=`rotateY(${Math.sin(a)*8}deg) rotateX(${Math.cos(a*.7)*4}deg)`;requestAnimationFrame(fl)})()}
+if(!rm){let a=0;(function fl(){a+=.02;const ph=phoneNow();if(ph&&!stage.matches(':hover')&&!gy)ph.style.transform=`rotateY(${Math.sin(a)*8}deg) rotateX(${Math.cos(a*.7)*4}deg)`;if(mOpen&&!$('mbody').dataset.h){const mp=$('mbody').querySelector('.phone');if(mp)mp.style.transform=`rotateY(${Math.sin(a+1)*9}deg) rotateX(${Math.cos(a*.7)*4}deg)`}requestAnimationFrame(fl)})()}
 function soon(){const t=T[L],row=S.map((g,i)=>`<button class="sc" data-i="${i}"><img src="img2/i-${g.k}.jpg" alt=""><span><b>${esc(nm(g.n))}</b><small>${g.t?t.test:t.work}</small></span></button>`).join('');$('track').innerHTML=row+row}
 /* belt: auto-flow + drag with momentum */
 {const belt=document.querySelector('.belt'),tr=$('track');let off=0,vel=0,drag=null,hover=false,moved=0,last=0;const BASE=.55;
@@ -206,16 +212,25 @@ function soon(){const t=T[L],row=S.map((g,i)=>`<button class="sc" data-i="${i}">
  belt.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('sc'))openM(+e.target.dataset.i)});
  (function run(){const H=half();if(!drag){vel*=.94;off+=vel+(rm||hover||mOpen?0:-BASE)}if(H){while(off<=-H)off+=H;while(off>0)off-=H}tr.style.transform=`translateX(${off}px)`;requestAnimationFrame(run)})()}
 /* game window */
-function openM(i){const g=S[i],t=T[L];lastF=document.activeElement;
+function openM(i,dir){i=((i%S.length)+S.length)%S.length;curM=i;const g=S[i],t=T[L];if(!mOpen)lastF=document.activeElement;$('mrib').textContent=t.soonH;
  const btn=['a','g'].map(s=>`<span class="st off" aria-disabled="true">${s==='a'?AP:GP}<span><small>${t.soonB}</small><b>${s==='a'?'App Store':'Google Play'}</b></span></span>`).join('');
  $('mbody').innerHTML=`<img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="sg msg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${g.t?t.test:t.work}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone"><div class="screen"><img src="img2/y-${g.k}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div>`;
- $('modal').hidden=false;void $('modal').offsetWidth;$('modal').classList.add('in');mOpen=true;document.body.style.overflow='hidden';$('mx').focus();clearTimeout(timer)}
+ const sg=$('mbody').querySelector('.msg');if(dir&&!rm){sg.style.transition='none';sg.style.transform=`translateX(${dir*60}%)`;sg.style.opacity=0;void sg.offsetWidth;sg.style.transition='transform .4s cubic-bezier(.22,.8,.24,1),opacity .3s';sg.style.transform='';sg.style.opacity=''}
+ if(mOpen)return;$('modal').hidden=false;void $('modal').offsetWidth;$('modal').classList.add('in');mOpen=true;document.body.style.overflow='hidden';$('mx').focus();clearTimeout(timer)}
 function closeM(){if(!mOpen)return;$('modal').classList.remove('in');mOpen=false;document.body.style.overflow='';setTimeout(()=>{if(!mOpen)$('modal').hidden=true},250);lastF?.focus?.();arm()}
 $('mx').onclick=closeM;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeM()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if(mOpen&&e.key==='ArrowRight')openM(curM+1,1);if(mOpen&&e.key==='ArrowLeft')openM(curM-1,-1)},true);
+{const mb=$('mbody');let x0=null,y0=0,mdx=0,lk=null;
+ mb.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;x0=e.clientX;y0=e.clientY;mdx=0;lk=null});
+ mb.addEventListener('pointermove',e=>{const ph=mb.querySelector('.phone');if(x0===null){if(ph&&!rm){const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform=`rotateY(${Math.max(-1,Math.min(1,x))*22}deg) rotateX(${-Math.max(-1,Math.min(1,y))*16}deg)`;mb.dataset.h=1}return}
+  const dx=e.clientX-x0,dy=e.clientY-y0;if(lk===null&&(Math.abs(dx)>6||Math.abs(dy)>6))lk=Math.abs(dx)>Math.abs(dy)?'x':'y';if(lk!=='x')return;mdx=dx;const sg=mb.querySelector('.msg');sg.style.transition='none';sg.style.transform=`translateX(${dx}px)`;sg.style.opacity=1-Math.min(.6,Math.abs(dx)/500)});
+ const mend=()=>{if(x0===null)return;x0=null;const sg=mb.querySelector('.msg');if(lk==='x'&&Math.abs(mdx)>60){openM(curM+(mdx<0?1:-1),mdx<0?1:-1)}else if(sg){sg.style.transition='transform .3s,opacity .3s';sg.style.transform='';sg.style.opacity=''}};
+ mb.addEventListener('pointerup',mend);mb.addEventListener('pointercancel',mend);mb.addEventListener('pointerleave',()=>{delete mb.dataset.h});
+ mb.style.touchAction='pan-y'}
 function lang(l){L=l;document.documentElement.lang=l;$('lTR').classList.toggle('on',l==='tr');$('lEN').classList.toggle('on',l==='en');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);$('priv').href=l==='tr'?'https://cemgoken.github.io/privacy-tr.html':'https://cemgoken.github.io/privacy.html';
  $('pv').setAttribute('aria-label',T[l].prev);$('nx').setAttribute('aria-label',T[l].next);pos=cur+1;build();dock();soon();marks();arm();try{localStorage.setItem('cg-lang',l)}catch(e){}}
+{const dw=document.querySelector('.dockW'),mq=matchMedia('(max-width:760px)');const pd=()=>{if(mq.matches){if(dw.parentNode!==stage)stage.appendChild(dw)}else if(dw.parentNode===stage)stage.after(dw)};pd();mq.addEventListener('change',pd)}
 $('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
 const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);
 $('lTR').onclick=()=>lang('tr');$('lEN').onclick=()=>lang('en');
@@ -228,7 +243,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-152129';
+{const VER='20261201-152405';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
