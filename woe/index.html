@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where on Earth? · İndir / Download</title>
+<meta name="description" content="Where on Earth? harita bilgi oyunu: iPhone ve Android için ücretsiz.">
+<meta property="og:title" content="Where on Earth? Map Quiz">
+<meta property="og:description" content="Ülkeyi haritadan bul! Ücretsiz indir · Find the country on the map. Free download.">
+<meta property="og:image" content="https://cemgoken.github.io/games/where-on-earth_wide.jpg">
+<meta property="og:url" content="https://cemgoken.github.io/woe/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../games/where-on-earth_icon.jpg">
+<script>
+// Akıllı indirme linki: iPhone/iPad -> App Store, Android -> Google Play, diğerleri -> iki düğme
+(function(){
+  var IOS='https://apps.apple.com/app/id6824315201';
+  var AND='https://play.google.com/store/apps/details?id=com.cemgoken.whereonearth';
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var and=/Android/i.test(ua);
+  if(ios) location.replace(IOS); else if(and) location.replace(AND);
+})();
+</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0f1a2e;color:#f3ead6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  main{text-align:center;padding:24px;max-width:420px}
+  img.icon{width:120px;height:120px;border-radius:26px;box-shadow:0 10px 30px #0008}
+  h1{font-size:26px;margin:18px 0 6px}
+  p{margin:0 0 22px;color:#c9bfa8}
+  .st{display:flex;align-items:center;gap:12px;justify-content:center;background:#000;color:#fff;text-decoration:none;border:1px solid #fff4;padding:12px 18px;margin:10px auto;width:240px;border-radius:4px;transition:background .15s,border-color .15s}
+  .st:hover{background:#1d2b46;border-color:#f0b54a}
+  .st small{display:block;font-size:11px;opacity:.8;text-align:left}
+  .st b{display:block;font-size:18px;text-align:left}
+  footer{margin-top:22px;font-size:12px;color:#8f8775}
+  footer a{color:#c9bfa8;text-decoration:none} footer a:hover{color:#f0b54a}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../games/where-on-earth_icon.jpg" alt="Where on Earth?">
+  <h1>Where on Earth?</h1>
+  <p id="s">Ülkeyi haritadan bul! Ücretsiz.</p>
+  <a class="st" href="https://apps.apple.com/app/id6824315201"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span><small id="d1">İndir</small><b>App Store</b></span></a>
+  <a class="st" href="https://play.google.com/store/apps/details?id=com.cemgoken.whereonearth"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19c0 .4.4.6.7.4L21 12.4c.3-.2.3-.6 0-.8L4.7 2.1c-.3-.2-.7 0-.7.4z"/></svg><span><small id="d2">İndir</small><b>Google Play</b></span></a>
+  <footer>Cem Goken Game Studio · <a href="../games/">Oyunlar / Games</a></footer>
+</main>
+<script>
+if(!/^tr/i.test(navigator.language||'')){document.documentElement.lang='en';document.getElementById('s').textContent='Find the country on the map! Free.';document.getElementById('d1').textContent='Download on the';document.getElementById('d2').textContent='Get it on';}
+</script>
+</body>
+</html>
