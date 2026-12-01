@@ -181,7 +181,7 @@ function place(anim,dx=0){strip.style.transition=anim?'transform .55s cubic-bezi
 function norm(){if(pos===0){pos=N;place(false)}else if(pos===N+1){pos=1;place(false)}}
 strip.addEventListener('transitionend',e=>{if(e.target===strip)norm()});
 function phoneNow(){return strip.children[pos]?.querySelector('.phone')}
-function go(n,instant){norm();void strip.offsetWidth;const d=n-cur;pos+=d;cur=((n%N)+N)%N;place(!instant&&!rm);marks();arm()}
+function go(n,instant){norm();void strip.offsetWidth;const d=n-cur,t=((n%N)+N)%N;if(Math.abs(d)===1)pos+=d;else pos=t+1;pos=Math.max(0,Math.min(N+1,pos));cur=t;place(!instant&&!rm);marks();arm()}
 function arc(){const dw=document.querySelector('.dockW'),its=[...$('dock').children],mob=dw.parentNode===stage;const Y=[0,42,78,106],X=[0,9,24,42],S=[1,.78,.6,.46],O=[1,.62,.34,.12];
  its.forEach((b,j)=>{if(!mob){b.style.cssText='';return}let d=j-dc;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.min(3,Math.abs(d)),sg=Math.sign(d);b.style.transform=`translate(${X[a]}px,${sg*Y[a]}px) scale(${S[a]})`;b.style.opacity=O[a];b.style.zIndex=10-a;b.style.pointerEvents=a>2?'none':''});
  if(mob){const pb=strip.children[pos]?.querySelector('.phoneBox');if(pb){const r=pb.getBoundingClientRect(),sr=stage.getBoundingClientRect();dw.style.top=Math.max(0,r.top-sr.top+r.height/2-dw.offsetHeight/2)+'px'}}else dw.style.top=''}
@@ -253,7 +253,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-163808';
+{const VER='20261201-165222';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
