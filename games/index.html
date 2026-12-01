@@ -167,14 +167,14 @@ const S=[
 ];
 const T={tr:{nGames:'Oyunlar',nSoon:'Yakında',nHelp:'Destek',soonH:'Yakında',soonS:'Atölyeden çıkmak üzere',help:'Soru ya da sorun mu var?',faq:'Destek ve SSS',priv:'Gizlilik',test:'Testte',work:'Atölyede',dl:'Hemen indir',soonB:'Çok yakında',prev:'Önceki',next:'Sonraki'},
  en:{nGames:'Games',nSoon:'Soon',nHelp:'Support',soonH:'Coming soon',soonS:'Almost out of the workshop',help:'Questions or problems?',faq:'Support & FAQ',priv:'Privacy',test:'In testing',work:'In the workshop',dl:'Get it on',soonB:'Coming soon',prev:'Previous',next:'Next'}};
-const DUR=6000,N=G.length,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let N=G.length;const DUR=6000,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let dc=0,curM=0,mOpen=false,lastF=null,L='tr',cur=0,pos=1,timer=null,paused=false,gy=false;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nm=x=>typeof x==='string'?x:x[L];
 const stage=document.querySelector('.stage'),strip=$('strip'),vp=$('vp');
 function slide(g,i){const t=T[L];
  const btn=['a','g'].map(s=>{const f=g.st.find(x=>x[0]===s),ic=s==='a'?AP:GP,n=s==='a'?'App Store':'Google Play';return f?`<a class="st" href="${f[1]}" target="_blank" rel="noopener">${ic}<span><small>${t.dl}</small><b>${n}</b></span></a>`:`<span class="st off" aria-disabled="true">${ic}<span><small>${t.soonB}</small><b>${n}</b></span></span>`}).join('');
- return `<div class="slide"><img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="wrap sg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${i+1} / ${N}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone"><div class="screen"><img src="img2/n-${g.k}-${L}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div></div>`}
+ return `<div class="slide"><img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="wrap sg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${i+1} / ${N}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone${g.o==='l'?' land':''}"><div class="screen"><img src="img2/n-${g.k}-${L}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div></div>`}
 function build(){strip.innerHTML=slide(G[N-1],N-1)+G.map(slide).join('')+slide(G[0],0);
  place(false)}
 function place(anim,dx=0){strip.style.transition=anim?'transform .55s cubic-bezier(.22,.8,.24,1)':'none';strip.style.transform=`translateX(calc(${-pos*100}% + ${dx}px))`}
@@ -252,8 +252,17 @@ function star(x,y,s){cx.beginPath();cx.moveTo(x,y-s*3);cx.lineTo(x+s*.7,y-s*.7);
 function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRatio;p.p+=.03;if(p.y<-20){p.y=H+20;p.x=Math.random()*W}cx.fillStyle=`rgba(255,255,255,${.25+.35*Math.abs(Math.sin(p.p))})`;star(p.x,p.y,p.s)}if(!rm)requestAnimationFrame(loop)}
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
+/* mağaza durumu kendiliğinden: App Store'u ziyaretçinin tarayıcısı sorar (iTunes), Google Play durumu cem-site-durum servisinden (C:\Projeler\Araclar\cem-site-durum) */
+{const AID={'glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
+ const ALL=[...G,...S];ALL.forEach(g=>{g.aid=AID[g.k];if(g.t===undefined)g.t=1;const st=g.st||[];g.au=(st.find(x=>x[0]==='a')||[])[1]||null;g.pu=(st.find(x=>x[0]==='g')||[])[1]||null});
+ function relayout(){const k=G[cur]&&G[cur].k;G.length=0;S.length=0;ALL.forEach(g=>{g.st=[];if(g.au)g.st.push(['a',g.au]);if(g.pu)g.st.push(['g',g.pu]);(g.st.length?G:S).push(g)});N=G.length;const j=G.findIndex(g=>g.k===k);cur=j<0?0:j;pos=cur+1;build();dock();soon();marks();arm()}
+ window.__cgAp=r=>{try{const live=new Set((r.results||[]).map(x=>String(x.trackId)));let ch=false;ALL.forEach(g=>{if(!g.aid)return;const u=live.has(g.aid)?'https://apps.apple.com/app/id'+g.aid:null;if(g.au!==u){g.au=u;ch=true}});if(ch)relayout()}catch(e){}};
+ const ap=()=>{const s=document.createElement('script');s.src='https://itunes.apple.com/lookup?country=tr&id='+Object.values(AID).join(',')+'&callback=__cgAp&t='+Date.now();s.onload=s.onerror=()=>s.remove();document.head.appendChild(s)};
+ const gp=async()=>{try{const r=await fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'});if(!r.ok)return;const d=await r.json();let ch=false;ALL.forEach(g=>{if(!(g.k in d))return;const u=d[g.k]||null;if(g.pu!==u){g.pu=u;ch=true}});if(ch)relayout()}catch(e){}};
+ const both=()=>{ap();gp()};setTimeout(both,400);document.addEventListener('visibilitychange',()=>{if(!document.hidden)both()});setInterval(both,600000)}
+
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-165845';
+{const VER='20261201-170813';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
