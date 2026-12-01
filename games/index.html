@@ -162,7 +162,7 @@ const S=[
  {k:'alti-yuz-yil',nl:1,n:{tr:'Altı Yüz Yıl: Osmanlı',en:'Six Hundred Years: Ottoman'},t:1,o:'p',tr:['Tarih','1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],en:['History','From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]},
  {k:'beedrop',nl:1,n:'BeeDrop',t:1,o:'p',tr:['Bulmaca','Pilot arı Ace ile petekleri doldur, bahçeleri çiçeklendir.',['1.000+ bölüm','7 bahçe','Pilot arı Ace']],en:['Puzzle','Fill the honeycombs with pilot bee Ace and bring the gardens to bloom.',['1,000+ levels','7 gardens','Pilot bee Ace']]},
  {k:'shadows-of-the-nile',nl:1,n:'Shadows of the Nile',t:1,o:'l',tr:['Strateji','Mısır harabelerinde sıra tabanlı gizlilik; her hamlede d20 zarı.',['Sıra tabanlı','Gizlilik','d20 zarı']],en:['Strategy','Turn-based stealth in Egyptian ruins, with a d20 roll on every move.',['Turn-based','Stealth','d20 rolls']]},
- {k:'chain-reactor',n:'Chain Reactor',t:0,o:'p',tr:['Bulmaca','Bomba, roket, yay ve dominolarla dev zincirleme reaksiyonlar kur.',['Zincirleme','Fizik','Kur ve patlat']],en:['Puzzle','Set up huge chain reactions with bombs, rockets, springs and dominoes.',['Chain reactions','Physics','Build and blast']]},
+ {k:'chain-reactor',nl:1,n:'Chain Reactor',t:0,o:'l',tr:['Bulmaca','Bomba, roket, yay ve dominolarla dev zincirleme reaksiyonlar kur.',['Zincirleme','Fizik','Kur ve patlat']],en:['Puzzle','Set up huge chain reactions with bombs, rockets, springs and dominoes.',['Chain reactions','Physics','Build and blast']]},
  {k:'bug-rescue',nl:1,n:'Bug Rescue',t:0,o:'l',tr:['Macera','Pilot arı Ace kütükleri itip araçları kullanarak kapana kısılan böcekleri kurtarır.',['Orman adaları','Mantar mağaraları','Bulmaca']],en:['Adventure','Pilot bee Ace pushes logs and uses tools to rescue trapped bugs.',['Forest islands','Mushroom caves','Puzzle']]}
 ];
 const T={tr:{nGames:'Oyunlar',nSoon:'Yakında',nHelp:'Destek',soonH:'Yakında',soonS:'Atölyeden çıkmak üzere',help:'Soru ya da sorun mu var?',faq:'Destek ve SSS',priv:'Gizlilik',test:'Testte',work:'Atölyede',dl:'Hemen indir',soonB:'Çok yakında',prev:'Önceki',next:'Sonraki'},
@@ -253,7 +253,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-163506';
+{const VER='20261201-163808';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
