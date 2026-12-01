@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cem Goken Game Studio</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="build" content="2026-10-30-1">
+<style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600;font-display:swap;src:url(baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600;font-display:swap;src:url(baloo-2-latin-600-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(baloo-2-latin-800-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(figtree-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(figtree-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(figtree-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(figtree-latin-500-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(figtree-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(figtree-latin-600-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+</style>
+<style>
+/* Layout (mobile first): centred logo + tagline → sticky section menu → "Yakında" games with a strip of
+   8 media frames (4×2 on phones, 8×1 on desktop) → workshop grid (2 per row on phones, 4 on desktop).
+   Single deliberate night-studio look in the fox logo's colours. */
+:root {
+  --night: #0f1424;
+  --panel: #171e35;
+  --panel-2: #1f2844;
+  --line: #2b3557;
+  --amber: #f2a93b;
+  --honey: #ffd27a;
+  --ink: #eef0f7;
+  --en: #a9b3d4;
+  --muted: #8a93b0;
+  --test: #5fd4a0;
+  --dev: #8fa7ff;
+  --live: #ffd27a;
+  --warm: #0b1020;
+  --warm-line: #c9852f;
+  --stage-a: #fff4dc;
+  --stage-b: #dfeeff;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { scroll-behavior: smooth; }
+body { background: var(--night); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+a { color: var(--honey); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--honey); outline-offset: 3px; border-radius: 10px; }
+.tr { color: var(--ink); }
+.en { color: var(--en); }
+
+/* masthead */
+.mast { text-align: center; padding-block: 32px 24px; background: radial-gradient(90% 120% at 50% 0%, #1d2850 0%, var(--night) 70%); }
+.mast img { width: min(440px, 88%); height: auto; display: block; margin: 0 auto 18px; }
+.tagline { max-width: 40ch; margin: 0 auto; font-size: clamp(16px, 2.4vw, 19px); font-weight: 500; }
+.tagline p { margin: 0; }
+.tagline p + p { margin-top: 4px; }
+
+/* section menu */
+.menu { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(15, 20, 36, .94); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--night); }
+.menu .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-block: 8px; }
+.menu a { text-decoration: none; text-align: center; border-radius: 12px; padding: 6px 4px; font-size: 14px; line-height: 1.25; font-weight: 600; }
+.menu a:hover { background: var(--panel); }
+.menu a span { display: block; font-weight: 500; }
+.menu a.on, .menu a.on:hover { background: var(--amber); color: var(--night); }
+.menu a.on span { color: var(--night); }
+
+.section { padding-block: 34px 10px; scroll-margin-top: 70px; }
+.feature, .card { scroll-margin-top: 80px; transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.feature:hover, .card:hover { background: var(--warm); border-color: var(--warm-line); }
+.feature.here, .card.here { background: var(--warm); border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber), 0 10px 30px rgba(242, 169, 59, .18); }
+.shelf a.here img { box-shadow: 0 0 0 3px var(--amber), 0 4px 12px rgba(0,0,0,.4); }
+@media (prefers-reduced-motion: reduce) { .feature, .card { transition: none; } }
+
+/* icon shelf: every game at a glance */
+.shelf { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--panel) 0%, var(--night) 100%); }
+.shelf ul { list-style: none; margin: 0 auto; padding-block: 16px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.shelf li { flex: none; scroll-snap-align: start; }
+.shelf a { display: grid; justify-items: center; gap: 6px; width: 84px; text-decoration: none; color: var(--ink); font-size: 12px; line-height: 1.2; text-align: center; font-weight: 600; }
+.shelf img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,.4); transition: transform .15s ease; }
+.shelf a:hover img, .shelf a:focus-visible img { transform: translateY(-3px) scale(1.04); }
+.shelf .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dev); }
+.shelf .dot.test { background: var(--test); }
+.shelf .dot.live { background: var(--live); }
+@media (min-width: 980px) { .shelf ul { justify-content: center; gap: 22px; } .shelf a { width: 96px; font-size: 13px; } .shelf img { width: 76px; height: 76px; } }
+@media (prefers-reduced-motion: reduce) { .shelf img { transition: none; } }
+.sec-title { margin-bottom: 18px; }
+.sec-title h2 { font-size: clamp(24px, 4vw, 32px); }
+.sec-title h2 .en { font-weight: 600; }
+.sec-title p { margin: 6px 0 0; font-size: 15px; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.test { color: var(--test); }
+.chip.dev { color: var(--dev); }
+.chip.live { color: var(--live); }
+
+/* empty state */
+.empty { border: 1px dashed var(--line); border-radius: 18px; padding: 22px; text-align: center; font-size: 15px; }
+.empty p { margin: 0; }
+
+/* featured game */
+.feature { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin-bottom: 24px; display: grid; gap: 16px; }
+.head { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.head > img { width: 76px; height: 76px; border-radius: 18px; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.names { min-width: 0; }
+.names h3 { font-size: clamp(22px, 3.2vw, 30px); }
+.names .en-name { font-family: var(--display); font-weight: 600; font-size: clamp(17px, 2.4vw, 21px); color: var(--en); line-height: 1.15; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.desc { display: grid; gap: 4px; max-width: 70ch; }
+.desc p { margin: 0; font-size: 16px; }
+
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+.mini .frame { border-radius: 10px; }
+.mini .frame.wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.mini .frame .tag { font-size: 10px; }
+.mini .frame .play::before { width: 34px; height: 34px; }
+.mini .frame .play::after { border-left-width: 11px; border-top-width: 7px; border-bottom-width: 7px; margin-left: 4px; }
+.frame { position: relative; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); padding: 0; cursor: zoom-in; display: block; width: 100%; }
+.frame img, .frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame .tag { position: absolute; left: 6px; top: 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--night); background: var(--honey); border-radius: 6px; padding: 1px 6px; }
+.frame .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.frame .play::before { content: ""; width: 46px; height: 46px; border-radius: 50%; background: rgba(15,20,36,.72); border: 2px solid var(--honey); }
+.frame .play::after { content: ""; position: absolute; border-left: 15px solid var(--honey); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 5px; }
+.frame.soon { cursor: default; display: grid; place-items: center; text-align: center; background: var(--panel-2); color: var(--muted); font-size: 13px; padding: 8px; line-height: 1.3; }
+
+.stores { display: flex; gap: 10px; flex-wrap: wrap; margin-top: -4px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; border: 1px solid #5a6488; border-radius: 12px; padding: 7px 14px 7px 12px; text-decoration: none; min-width: 168px; }
+.badge svg { width: 26px; height: 26px; flex: none; }
+.badge small { display: block; font-size: 11px; line-height: 1.1; color: #c9cfe6; }
+.badge b { display: block; font-family: var(--display); font-size: 19px; line-height: 1; font-weight: 600; }
+.badge.off { opacity: .55; }
+a.badge:hover { border-color: var(--honey); }
+
+/* workshop grid */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-bottom: 40px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.card .art { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; background: linear-gradient(160deg, var(--stage-a), var(--stage-b)); padding: 10px; }
+.card .art img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(30, 30, 60, .25)); }
+.card .art.cover { padding: 0; }
+.card .art.cover img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.card .body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card .head { align-items: flex-start; gap: 10px; }
+.card .head > img { width: 48px; height: 48px; border-radius: 12px; }
+.card .names h3 { font-size: 19px; }
+.card .names .en-name { font-size: 16px; }
+.card .desc p { font-size: 14px; }
+.card .more-unused { margin-top: auto; background: none; border: 0; padding: 0; color: var(--honey); font: 600 14px var(--body); text-align: left; cursor: pointer; }
+
+footer { border-top: 1px solid var(--line); padding-block: 22px 36px; color: var(--muted); font-size: 14px; text-align: center; }
+
+/* viewer */
+.viewer { position: fixed; inset: 0; z-index: 50; background: rgba(6, 8, 16, .92); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.viewer img, .viewer video { max-width: 100%; max-height: 86vh; border-radius: 16px; background: #000; }
+.viewer { z-index: 1000; opacity: 0; transition: opacity .25s ease; }
+.viewer.show { opacity: 1; }
+.viewer .close { z-index: 3; }
+.gal { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.gal.drag { cursor: grabbing; }
+.gal .track { display: flex; height: 100%; will-change: transform; }
+.gal .track.anim { transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
+.gal .slide { flex: 0 0 100%; height: 100%; box-sizing: border-box; display: grid; place-items: center; padding: 64px 16px 56px; transition: transform .34s ease, opacity .34s ease; }
+.gal .slide img { max-width: 100%; max-height: 100%; border-radius: 16px; background: #000; user-select: none; -webkit-user-drag: none; pointer-events: none; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.gal .slide video { max-width: 100%; max-height: 100%; border-radius: 16px; background: #000; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.viewer:not(.show) .gal .slide img, .viewer:not(.show) .gal .slide video { transform: scale(.9); }
+.gal .count { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
+.gal .count i { width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, .35); transition: background .2s, width .2s; }
+.gal .count i.on { width: 18px; background: #fff; }
+.gal .nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 22px; cursor: pointer; display: none; }
+.gal .nav.prev { left: 14px; } .gal .nav.next { right: 14px; }
+@media (hover: hover) and (pointer: fine) { .gal .nav { display: block; } }
+.viewer .close { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 22px; cursor: pointer; }
+
+@media (min-width: 700px) {
+  .feature { padding: 22px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 980px) {
+  .strip { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .badge { gap: 5px; border-radius: 7px; padding: 4px 8px 4px 6px; min-width: 84px; }
+  .badge svg { width: 13px; height: 13px; }
+  .badge small { font-size: 6px; }
+  .badge b { font-size: 10px; }
+  .chip { font-size: 6.5px; gap: 3px; padding: 1px 5px; }
+  .chip::before { width: 3.5px; height: 3.5px; }
+  .feature .names h3 { font-size: 22px; }
+  .feature .names .en-name { font-size: 17px; }
+  .feature .head > img { width: 105px; height: 105px; border-radius: 24px; }
+  .feature .meta { flex-direction: column; align-items: flex-start; gap: 5px; font-size: 10.5px; }
+  .feature .meta .chip { order: 2; font-size: 8.1px; gap: 4px; padding: 1px 6px; }
+  .feature .meta .chip::before { width: 4.4px; height: 4.4px; }
+  .feature .desc p { font-size: 12.8px; }
+  .strip { gap: 5px; }
+  .card .names h3 { font-size: 13.75px; }
+  .card .names .en-name { font-size: 10.6px; }
+  .card .head > img { width: 61px; height: 61px; border-radius: 15px; }
+  .card .desc p { font-size: 11.9px; }
+  /* icon shelf as a stacked card slider */
+  .shelf ul.wrap { position: relative; cursor: grab; user-select: none; gap: 0; padding: 22px calc(50% - 48px) 16px; scroll-snap-type: x mandatory; scrollbar-width: none; max-width: none; }
+  .shelf ul.wrap::-webkit-scrollbar { display: none; }
+  .shelf li { scroll-snap-align: center; margin-inline: -10px; transition: transform .18s ease-out, opacity .18s ease-out; will-change: transform; }
+  .shelf a { width: 96px; font-size: 12px; }
+  .shelf img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
+  .shelf li:not(.on) a { color: transparent; }
+  .shelf li:not(.on) .dot { visibility: hidden; }
+  .shelf a:hover img, .shelf a:focus-visible img { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<script>
+(function () {
+  var CDN = 'https://cemgoken.cemgoken.workers.dev/games/';
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || (t.tagName !== 'IMG' && t.tagName !== 'VIDEO') || t.dataset.fb) return;
+    var u = t.getAttribute('src') || '';
+    if (u.indexOf(CDN) !== 0) return;
+    t.dataset.fb = '1'; t.src = u.slice(CDN.length);
+  }, true);
+})();
+</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <img src="https://cemgoken.cemgoken.workers.dev/games/studio_full.png" alt="Cem Goken Game Studio" width="1472" height="448">
+    <div class="tagline">
+      <p class="tr">Renkli dünyalar, akıllı bulmacalar ve bol kahkaha: cebindeki küçük oyun parkı.</p>
+      <p class="en">Colourful worlds, clever puzzles and plenty of laughs: a little playground in your pocket.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Bölümler">
+  <div class="wrap">
+    <a href="#magazada" class="tr">Mağazada<span class="en">In stores</span></a>
+    <a href="#vitrin" class="tr">Vitrin<span class="en">Showcase</span></a>
+    <a href="#atolye" class="tr">Atölyede<span class="en">In the workshop</span></a>
+  </div>
+</nav>
+
+<div class="shelf" aria-label="Tüm oyunlar · All games">
+  <ul class="wrap">
+      <li><a href="#glowtide"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_icon.jpg" alt="" width="256" height="256">Glowtide<span class="dot live"></span></a></li>
+      <li><a href="#letters-numbers"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_icon.jpg" alt="" width="256" height="256">Letters &amp; Numbers<span class="dot live"></span></a></li>
+      <li><a href="#where-on-earth"><img src="https://cemgoken.cemgoken.workers.dev/games/where-on-earth_icon.jpg" alt="" width="256" height="256">Dünyanın Neresinde?<span class="dot live"></span></a></li>
+      <li><a href="#magnevo"><img src="https://cemgoken.cemgoken.workers.dev/games/magnevo_icon.jpg" alt="" width="256" height="256">Magnevo<span class="dot live"></span></a></li>
+      <li><a href="#top-of-the-class"><img src="https://cemgoken.cemgoken.workers.dev/games/top-of-the-class_icon.jpg" alt="" width="256" height="256">Sınıfın En İyisi<span class="dot test"></span></a></li>
+      <li><a href="#alti-yuz-yil"><img src="https://cemgoken.cemgoken.workers.dev/games/6yuzyil_icon.jpg" alt="" width="256" height="256">Altı Yüz Yıl<span class="dot test"></span></a></li>
+      <li><a href="#beedrop"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_icon.jpg" alt="" width="256" height="256">BeeDrop<span class="dot test"></span></a></li>
+      <li><a href="#chain-reactor"><img src="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_icon.jpg" alt="" width="256" height="256">Chain Reactor<span class="dot "></span></a></li>
+      <li><a href="#bug-rescue"><img src="https://cemgoken.cemgoken.workers.dev/games/bug-rescue_icon.jpg" alt="" width="256" height="256">Bug Rescue<span class="dot "></span></a></li>
+      <li><a href="#shadows-of-the-nile"><img src="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_icon.jpg" alt="" width="256" height="256">Shadows of the Nile<span class="dot test"></span></a></li>
+      <li><a href="#wordpot"><img src="https://cemgoken.cemgoken.workers.dev/games/wordpot_icon.jpg" alt="" width="256" height="256">Wordpot<span class="dot test"></span></a></li>
+      <li><a href="#booby-trap-inc"><img src="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_icon.jpg" alt="" width="256" height="256">Booby Trap Inc.<span class="dot live"></span></a></li>
+      <li><a href="#spaghetti-engineer"><img src="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_icon.jpg" alt="" width="256" height="256">Spaghetti Engineer<span class="dot test"></span></a></li>
+  </ul>
+</div>
+
+<main>
+  <section class="section" id="magazada">
+    <div class="wrap">
+      <div class="sec-title"><h2><span class="tr">Mağazada</span> · <span class="en">In stores</span></h2><p><span class="tr">En az bir mağazada yayında.</span> <span class="en">Live in at least one store.</span></p></div>
+      <article class="feature" id="glowtide">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Glowtide</h3>
+            <div class="en-name">Glowtide</div>
+            <div class="meta"><span class="chip live">Yayında · Live</span><span>Bulmaca · Puzzle · 4+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <a class="badge" href="https://apps.apple.com/app/id6823693307" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>İndir · Download</small><b>App Store</b></span></a>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.glowtide" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Deniz fenerinin ışığını çevir, tekneleri limana ulaştır. Tekneler yalnızca ışıkta ilerler; ışığı doğru anda doğru yöne tut, kayalardan ve sisten kaçır.</p>
+          <p class="en">Turn the lighthouse beam and bring the boats home. They only move while they're in the light, so aim it at the right moment and steer them clear of rocks and fog.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-video="https://cemgoken.cemgoken.workers.dev/games/glowtide_trailer.mp4" aria-label="Glowtide tanıtım videosu"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_trailer_poster.jpg" alt="" loading="lazy"><span class="play"></span><span class="tag">Tanıtım · Trailer</span></button>
+          <button class="frame" data-video="https://cemgoken.cemgoken.workers.dev/games/glowtide_opening.mp4" aria-label="Glowtide açılış videosu"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_opening_poster.jpg" alt="" loading="lazy"><span class="play"></span><span class="tag">Açılış · Opening</span></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot1.jpg" alt="Glowtide ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot2.jpg" alt="Glowtide ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot3.jpg" alt="Glowtide ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot4.jpg" alt="Glowtide ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot5.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot5.jpg" alt="Glowtide ekran 5" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot6.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/glowtide_shot6.jpg" alt="Glowtide ekran 6" loading="lazy"></button>
+        </div>
+      </article>
+
+
+      <article class="feature" id="letters-numbers">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Letters &amp; Numbers: Kelime Şov</h3>
+            <div class="en-name">Letters &amp; Numbers: Word Show</div>
+            <div class="meta"><span class="chip live">Yayında · Live</span><span>Kelime · Word · 4+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.cemgoken.lettersnumbers" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>İndir · Download</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Kelime ve işlem yarışması. Harflerden en uzun kelimeyi bul, sayılarla hedefe ulaş. Sunucu Profesör Hoot ile her gün yeni bir yarışma, Türkçe ya da İngilizce.</p>
+          <p class="en">A word and number game show. Find the longest word, hit the target number. A new show with host Professor Hoot every day, in English or Turkish.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-video="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_trailer.mp4" aria-label="Letters & Numbers tanıtım videosu"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_trailer_poster.jpg" alt="" loading="lazy"><span class="play"></span><span class="tag">Tanıtım · Trailer</span></button>
+          <button class="frame" data-video="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_opening.mp4" aria-label="Letters & Numbers açılış videosu"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_opening_poster.jpg" alt="" loading="lazy"><span class="play"></span><span class="tag">Açılış · Opening</span></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot1.jpg" alt="Letters & Numbers ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot2.jpg" alt="Letters & Numbers ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot3.jpg" alt="Letters & Numbers ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot4.jpg" alt="Letters & Numbers ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot5.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot5.jpg" alt="Letters & Numbers ekran 5" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot6.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/letters-numbers_shot6.jpg" alt="Letters & Numbers ekran 6" loading="lazy"></button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="vitrin">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2><span class="tr">Vitrin</span> · <span class="en">Showcase</span></h2>
+        <p><span class="tr">Mağazalara çıkmak üzere olan oyunlar.</span> <span class="en">Games about to reach the stores.</span></p>
+      </div>
+
+      <article class="feature" id="spaghetti-engineer">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Spagetti Mühendisi: Çıt!</h3>
+            <div class="en-name">Spaghetti Engineer: Snap!</div>
+            <div class="meta"><span class="chip test">Test · Testing</span><span>Fizik bulmaca · Physics puzzle · 4+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.spagettimuhendisi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Kuru spagettiden köprü, kubbe ve baraj kur, sonra yükü kilo kilo artır: ilk çubuk ÇIT diye kırılana kadar. 220 bölüm, üç makarna, kopan çubuğun nedenini gösteren ağır çekim.</p>
+          <p class="en">Build bridges, domes and dams from dry spaghetti, then pile on the load kilo by kilo until the first stick goes SNAP. 220 levels, three pastas, and a slow-motion replay that shows why it broke.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot1.jpg" alt="Spaghetti Engineer ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot2.jpg" alt="Spaghetti Engineer ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot3.jpg" alt="Spaghetti Engineer ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot4.jpg" alt="Spaghetti Engineer ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot5.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/spaghetti-engineer_shot5.jpg" alt="Spaghetti Engineer ekran 5" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="where-on-earth">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/where-on-earth_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Dünyanın Neresinde?</h3>
+            <div class="en-name">Where on Earth? Map Quiz</div>
+            <div class="meta"><span class="chip live">Yayında · Live</span><span>Bilgi yarışması · Trivia · 4+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <a class="badge" href="https://apps.apple.com/app/id6824315201" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>İndir · Download</small><b>App Store</b></span></a>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.whereonearth" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Haritada turuncu bir ülke belirir, yalnızca komşularının adı yazar. Hangi ülke? Doğru cevabı bul, kıtasını bil, bonus yıldızları topla. 193 ülkenin hepsi, sonsuz mod ve her öğrendiğin ülkeyle renklenen kendi atlasın.</p>
+          <p class="en">An orange country appears on the map with only its neighbours named. Which country is it? Pick the answer, name its continent and collect bonus stars. All 193 countries, an endless mode and your own atlas that fills with colour as you learn.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show1.jpg" alt="Dünyanın Neresinde? ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show2.jpg" alt="Dünyanın Neresinde? ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show3.jpg" alt="Dünyanın Neresinde? ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show4.jpg" alt="Dünyanın Neresinde? ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show5.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show5.jpg" alt="Dünyanın Neresinde? ekran 5" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show6.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show6.jpg" alt="Dünyanın Neresinde? ekran 6" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show7.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show7.jpg" alt="Dünyanın Neresinde? ekran 7" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show8.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/where-on-earth_show8.jpg" alt="Dünyanın Neresinde? ekran 8" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="magnevo">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/magnevo_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Magnevo</h3>
+            <div class="en-name">Magnevo</div>
+            <div class="meta"><span class="chip live">Yayında · Live</span><span>Bulmaca · Puzzle · 4+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <a class="badge" href="https://apps.apple.com/app/id6822681736" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>İndir · Download</small><b>App Store</b></span></a>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.magnevo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Artı ve eksi kutuplarla oynanan manyetik bulmaca-strateji oyunu. Birimlerini yerleştir, itip çekerek Joltion'ları boşluğa düşür; birimlerin evrimleşir, 1000 bölüm seni bekliyor.</p>
+          <p class="en">A magnetic puzzle-strategy game played with plus and minus poles. Place your units, push and pull the Joltions into the void, evolve your squad and take on 1,000 levels.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show1.jpg" alt="Magnevo ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show2.jpg" alt="Magnevo ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show3.jpg" alt="Magnevo ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show4.jpg" alt="Magnevo ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show5.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show5.jpg" alt="Magnevo ekran 5" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show6.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/magnevo_show6.jpg" alt="Magnevo ekran 6" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="top-of-the-class">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/top-of-the-class_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Sınıfın En İyisi: Gökkuşağı Büyü Okulu</h3>
+            <div class="en-name">Top of the Class: Rainbow School of Magic</div>
+            <div class="meta"><span class="chip test">Test · Testing</span><span>Simülasyon · Simulation · 4+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.topoftheclass" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Büyü okulunda öğrenci hayatı: derslere gir, mini oyunlarla büyü öğren, arkadaş edin ve sınıfın birincisi olmak için yarış.</p>
+          <p class="en">Student life at a school of magic: go to class, learn spells through mini-games, make friends and race to be top of the class.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show1.jpg" alt="Sınıfın En İyisi ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show2.jpg" alt="Sınıfın En İyisi ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show3.jpg" alt="Sınıfın En İyisi ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show4.jpg" alt="Sınıfın En İyisi ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show5.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show5.jpg" alt="Sınıfın En İyisi ekran 5" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show6.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show6.jpg" alt="Sınıfın En İyisi ekran 6" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show7.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/top-of-the-class_show7.jpg" alt="Sınıfın En İyisi ekran 7" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="alti-yuz-yil">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/6yuzyil_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Altı Yüz Yıl: Osmanlı</h3>
+            <div class="en-name">Six Hundred Years: Ottoman</div>
+            <div class="meta"><span class="chip test">Test · Testing</span><span>Tarih · History · 13+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.altiyuzyil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">1299'dan 1922'ye 36 padişahla altı yüz yıl. Her bölümde tarihin bir dönüm noktasında tahttasın: kararını ver, kuşatmaları, deniz savaşlarını ve seferleri mini oyunlarla yaşa, padişah kartlarını topla.</p>
+          <p class="en">Six hundred years with 36 sultans, from 1299 to 1922. Each chapter puts you on the throne at a turning point: make the call, play the sieges, sea battles and campaigns as mini-games and collect the Sultan cards.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show1.jpg" alt="Altı Yüz Yıl ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show2.jpg" alt="Altı Yüz Yıl ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show3.jpg" alt="Altı Yüz Yıl ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/img/alti-yuz-yil_show4.jpg" alt="Altı Yüz Yıl ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/alti-yuz-yil_shot2_full.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/alti-yuz-yil_shot2.jpg?v=2" alt="Altı Yüz Yıl ekran" loading="lazy"></button>
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/alti-yuz-yil_wide.jpg?v=2"><img src="https://cemgoken.cemgoken.workers.dev/games/alti-yuz-yil_wide.jpg?v=2" alt="Altı Yüz Yıl yatay ekran" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="beedrop">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>BeeDrop</h3>
+            <div class="en-name">BeeDrop</div>
+            <div class="meta"><span class="chip test">Test · Testing</span><span>Bulmaca · Puzzle · 4+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.beedrop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Petekte arı bulmacası: her renge, satıra ve çapraza tek arı, arılar birbirine değmez. Pilot arı Ace ile 7 bahçe ve 1000'den fazla bölüm.</p>
+          <p class="en">A honeycomb bee puzzle: one bee per colour, row and diagonal, and no two bees touch. Seven gardens and over 1000 levels with Ace the pilot bee.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-video="https://cemgoken.cemgoken.workers.dev/games/beedrop_opening.mp4?v=2" aria-label="BeeDrop açılış videosu"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_opening_poster.jpg" alt="" loading="lazy"><span class="play"></span><span class="tag">Açılış · Opening</span></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/beedrop_shot2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_shot2.jpg" alt="BeeDrop ekran" loading="lazy"></button>
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/beedrop_wide.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_wide.jpg" alt="BeeDrop yatay ekran" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/beedrop_store1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_store1.jpg" alt="BeeDrop ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/beedrop_store2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_store2.jpg" alt="BeeDrop ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/beedrop_store3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_store3.jpg" alt="BeeDrop ekran 3" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/beedrop_store4.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_store4.jpg" alt="BeeDrop ekran 4" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/beedrop_store5.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/beedrop_store5.jpg" alt="BeeDrop ekran 5" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="booby-trap-inc">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Booby Trap Inc.</h3>
+            <div class="en-name">Booby Trap Inc.</div>
+            <div class="meta"><span class="chip live">Yayında · Live</span><span>Macera · Adventure · 13+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.cemgoken.boobytrapinc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>İndir · Download</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Tuzaklarla dolu izometrik zindanda kukuletalı hırsızı portaldan hazineye ulaştır. Karolardaki sayılardan tuzakların yerini tahmin et, mini oyunlarla tuzaklardan kurtul. Diğer oyuncuların hayaletleri nerede yakalandıklarını gösterir; sonra kendi tuzak odanı kur ve günlük odalara meydan oku.</p>
+          <p class="en">Guide a hooded thief from the portal to the treasure through a trap-filled isometric dungeon. Read the numbers on the tiles to guess where the traps are and escape them in quick mini-games. Other players' ghosts show where they got caught; then build a trap room of your own and take on the daily rooms.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_shot1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_shot1.jpg" alt="Booby Trap Inc. ana menü" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_shot2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_shot2.jpg" alt="Booby Trap Inc. zindan" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_shot3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_shot3.jpg" alt="Booby Trap Inc. oda kurma" loading="lazy"></button>
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_wide.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/booby-trap-inc_wide.jpg" alt="Booby Trap Inc. yatay ekran" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="shadows-of-the-nile">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Shadows of the Nile</h3>
+            <div class="en-name">Shadows of the Nile: Tactics</div>
+            <div class="meta"><span class="chip test">Test · Testing</span><span>Strateji · Strategy · 13+</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.shadowsofthenile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Antik Mısır harabelerinde sıra tabanlı gizlilik. Paralı ekibini Nil'den feluka ile sızdır, Anubis muhafızlarını ve mumyaları atlat, d20 zarıyla riskini al ve parlayan lahdi yağmala.</p>
+          <p class="en">Turn-based stealth in ancient Egyptian ruins. Slip your mercenary squad in by felucca from the Nile, get past Anubis guards and mummies, roll the d20 on risky moves and loot the glowing sarcophagus.</p>
+        </div>
+        <div class="strip">
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_shot1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_shot1.jpg" alt="Shadows of the Nile ekran 1" loading="lazy"></button>
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_shot2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_shot2.jpg" alt="Shadows of the Nile ekran 2" loading="lazy"></button>
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_shot3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_shot3.jpg" alt="Shadows of the Nile ekran 3" loading="lazy"></button>
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_wide.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/shadows-of-the-nile_wide.jpg" alt="Shadows of the Nile sahne" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="feature" id="wordpot">
+        <div class="head">
+          <img src="https://cemgoken.cemgoken.workers.dev/games/wordpot_icon.jpg" alt="" width="256" height="256">
+          <div class="names">
+            <h3>Wordpot</h3>
+            <div class="en-name">Wordpot: Word Tube Puzzle</div>
+            <div class="meta"><span class="chip test">Test · Testing</span><span>Kelime · Word</span></div>
+          </div>
+        </div>
+        <div class="stores">
+          <span class="badge off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><path d="M10 18.5h4"/></svg><span><small>Yakında · Coming soon</small><b>App Store</b></span></span>
+          <a class="badge" href="https://play.google.com/apps/testing/com.cemgoken.wordpot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Test sürümü · Test build</small><b>Google Play</b></span></a>
+        </div>
+        <div class="desc">
+          <p class="tr">Kasa şifre çarkı gibi dönen borulara her tur rastgele harfler düşer. Boruları kaydır, kilit bandında kelimeyi yakala, puan topla; kilit açıldıkça yeni borular gelir ve bant yükselir. Büyük harfli, rahat okunan, sakin bir kelime oyunu.</p>
+          <p class="en">Random letters drop into tubes that spin like a safe's combination dial. Slide the tubes, catch a word on the lock band and score; every lock you open adds a tube and raises the band. A calm word game with big, easy-to-read letters.</p>
+        </div>
+        <div class="strip">
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/wordpot_shot1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/wordpot_shot1.jpg" alt="Wordpot oyun ekranı" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/wordpot_store1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/wordpot_store1.jpg" alt="Wordpot ekran 1" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/wordpot_store2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/wordpot_store2.jpg" alt="Wordpot ekran 2" loading="lazy"></button>
+          <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/wordpot_store3.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/wordpot_store3.jpg" alt="Wordpot ekran 3" loading="lazy"></button>
+          <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/wordpot_wide.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/wordpot_wide.jpg" alt="Wordpot kapak" loading="lazy"></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="atolye">
+    <div class="wrap">
+      <div class="sec-title"><h2><span class="tr">Atölyede</span> · <span class="en">In the workshop</span></h2></div>
+      <div class="grid">
+
+        <article class="card" id="chain-reactor">
+          <div class="art"><img src="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_logo.png" alt="Chain Reactor logosu" loading="lazy"></div>
+          <div class="body">
+            <div class="head"><img src="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_icon.jpg" alt="" width="256" height="256"><div class="names"><h3>Chain Reactor</h3><div class="en-name">Chain Reactor</div></div></div>
+            <div class="desc">
+              <p class="tr">Parçaları yerleştir, düğmeye bas: bombalar, roketler, yaylar ve dominolarla zincirleme tepkiyi hedefe ulaştır.</p>
+              <p class="en">Place the parts and press go: bombs, rockets, springs and dominoes carry the chain reaction to the goal.</p>
+            </div>
+            <div class="mini">
+              <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_shot1.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_shot1.jpg" alt="Chain Reactor ekran 1" loading="lazy"></button>
+              <button class="frame" data-img="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_shot2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_shot2.jpg" alt="Chain Reactor ekran 2" loading="lazy"></button>
+              <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_wide.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/chain-reactor_wide.jpg" alt="Chain Reactor yatay ekran" loading="lazy"></button>
+            </div>
+          </div>
+        </article>
+
+
+
+        <article class="card" id="bug-rescue">
+          <div class="art"><img src="https://cemgoken.cemgoken.workers.dev/games/bug-rescue_art.jpg" alt="Bug Rescue" loading="lazy" style="border-radius:22px;height:100%;width:auto;aspect-ratio:1;min-height:0"></div>
+          <div class="body">
+            <div class="head"><img src="https://cemgoken.cemgoken.workers.dev/games/bug-rescue_icon.jpg" alt="" width="256" height="256"><div class="names"><h3>Bug Rescue</h3><div class="en-name">Bug Rescue</div></div></div>
+            <div class="desc">
+              <p class="tr">Pilot arı Ace tuzağa düşmüş böcekleri kurtarıyor. Uçan orman adalarında ve parlayan mantarlı mağaralarda kütükleri it, makas ve kürekle yol aç.</p>
+              <p class="en">Ace the pilot bee rescues trapped bugs. Push logs and clear the way with scissors and a shovel across floating forest islands and glowing mushroom caves.</p>
+            </div>
+            <div class="mini">
+              <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/bug-rescue_wide.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/bug-rescue_wide.jpg" alt="Bug Rescue orman" loading="lazy"></button>
+              <button class="frame wide" data-img="https://cemgoken.cemgoken.workers.dev/games/bug-rescue_wide2.jpg"><img src="https://cemgoken.cemgoken.workers.dev/games/bug-rescue_wide2.jpg" alt="Bug Rescue Ace" loading="lazy"></button>
+            </div>
+          </div>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+  <section id="support" style="padding-block:8px 32px">
+    <div class="wrap">
+      <div class="card" style="padding:18px 20px">
+        <h2 style="margin:0 0 8px">Destek · Support</h2>
+        <p class="tr" style="margin:0 0 6px">Oyunlarımızla ilgili soru, satın alma, iade veya hata bildirimi için <a href="mailto:osmancemgoken@gmail.com?subject=Oyun%20destek">osmancemgoken@gmail.com</a> adresine oyunun adını ve cihazınızı yazın. En geç 2 iş günü içinde yanıt veriyoruz.</p>
+        <p class="en" style="margin:0 0 10px">For questions, purchases, refunds or bug reports about any of our games, email <a href="mailto:osmancemgoken@gmail.com?subject=Game%20support">osmancemgoken@gmail.com</a> with the game name and your device. We reply within 2 business days.</p>
+        <p style="margin:0"><a href="../support.html">Support &amp; FAQ / Destek ve SSS</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../privacy-tr.html">Gizlilik Politikası</a></p>
+        <p style="margin:10px 0 0;color:var(--muted);font-size:14px">Cem Göken, individual developer — brand Cem Goken Game Studio · 9 Eylül Mah. Ata Cad. No:12-17 D:8, 35670 Menemen / İzmir, Türkiye</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Cem Goken Game Studio · <a href="#support">Destek · Support</a> · <a href="../privacy.html">Gizlilik · Privacy</a></div>
+</footer>
+
+<div class="viewer" id="viewer" hidden>
+  <button class="close" id="viewer-close" aria-label="Kapat">×</button>
+  <div id="viewer-body"></div>
+</div>
+
+<script>
+
+(function () {
+  var viewer = document.getElementById('viewer');
+  var body = document.getElementById('viewer-body');
+  var closing = 0, g = null;
+  function close() {
+    if (viewer.hidden || closing) return;
+    body.querySelectorAll('video').forEach(function (v) { v.pause(); });
+    viewer.classList.remove('show');
+    closing = setTimeout(function () { closing = 0; body.innerHTML = ''; viewer.hidden = true; viewer.style.opacity = ''; g = null; }, 260);
+  }
+  function show() {
+    clearTimeout(closing); closing = 0;
+    viewer.style.opacity = ''; viewer.hidden = false;
+    void viewer.offsetWidth; viewer.classList.add('show');
+  }
+  // gallery: swipe between the shots of the same game; swiping past the first or last one closes it
+  function gallery(el) {
+    var scope = el.closest('article') || document;
+    var list = [].slice.call(scope.querySelectorAll('[data-img],[data-video]'));
+    var i = Math.max(0, list.indexOf(el));
+    var gal = document.createElement('div'); gal.className = 'gal';
+    var track = document.createElement('div'); track.className = 'track';
+    list.forEach(function (b) {
+      var sl = document.createElement('div'); sl.className = 'slide';
+      if (b.dataset.video) {
+        var vd = document.createElement('video');
+        vd.src = b.dataset.video; vd.controls = true; vd.playsInline = true; vd.preload = 'metadata';
+        var po = b.querySelector('img'); if (po) vd.poster = po.getAttribute('src');
+        sl.appendChild(vd);
+      } else {
+        var im = document.createElement('img'); im.src = b.dataset.img; im.alt = ''; im.draggable = false;
+        sl.appendChild(im);
+      }
+      track.appendChild(sl);
+    });
+    gal.appendChild(track);
+    var count = document.createElement('div'); count.className = 'count';
+    if (list.length > 1) list.forEach(function () { count.appendChild(document.createElement('i')); });
+    gal.appendChild(count);
+    var prev = document.createElement('button'); prev.className = 'nav prev'; prev.setAttribute('aria-label', 'Önceki'); prev.textContent = '‹';
+    var next = document.createElement('button'); next.className = 'nav next'; next.setAttribute('aria-label', 'Sonraki'); next.textContent = '›';
+    if (list.length > 1) { gal.appendChild(prev); gal.appendChild(next); }
+    body.appendChild(gal);
+    g = { gal: gal, track: track, n: list.length, i: i, count: count };
+    place(false);
+    prev.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+    next.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+    var d = null;
+    gal.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.nav') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      d = { x: e.clientX, y: e.clientY, t: Date.now(), dx: 0, dy: 0, axis: null, moved: false, id: e.pointerId };
+      cur().style.transition = 'none';
+      track.classList.remove('anim'); gal.classList.add('drag');
+      try { gal.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    gal.addEventListener('pointermove', function (e) {
+      if (!d || e.pointerId !== d.id) return;
+      d.dx = e.clientX - d.x; d.dy = e.clientY - d.y;
+      if (!d.axis && (Math.abs(d.dx) > 8 || Math.abs(d.dy) > 8)) d.axis = Math.abs(d.dy) > Math.abs(d.dx) ? 'y' : 'x';
+      if (!d.axis) return;
+      d.moved = true;
+      if (d.axis === 'y') {
+        var ky = Math.min(1, Math.abs(d.dy) / gal.clientHeight);
+        cur().style.transform = 'translateY(' + d.dy + 'px) scale(' + (1 - ky * 0.25).toFixed(3) + ')';
+        viewer.style.opacity = String(1 - ky * 0.9);
+        return;
+      }
+      var edge = (g.i === 0 && d.dx > 0) || (g.i === g.n - 1 && d.dx < 0);
+      setX(d.dx);
+      if (edge) {
+        var k = Math.min(1, Math.abs(d.dx) / gal.clientWidth);
+        viewer.style.opacity = String(1 - k * 0.85);
+        cur().style.transform = 'scale(' + (1 - k * 0.15).toFixed(3) + ')';
+      }
+    });
+    function end(e) {
+      if (!d || e.pointerId !== d.id) return;
+      gal.classList.remove('drag');
+      var dx = d.dx, dy = d.dy, axis = d.axis, w = gal.clientWidth, dt = Math.max(1, Date.now() - d.t), moved = d.moved;
+      d = null;
+      cur().style.transition = '';
+      if (!moved) { if (e.type === 'pointerup' && !e.target.closest('img,video')) close(); return; }
+      if (axis === 'y') {
+        if (Math.abs(dy) > gal.clientHeight * 0.15 || Math.abs(dy) / dt > 0.5) { flyY(dy < 0 ? -1 : 1); return; }
+        cur().style.transform = ''; viewer.style.opacity = '';
+        return;
+      }
+      var v = Math.abs(dx) / dt;
+      var go = Math.abs(dx) > w * 0.18 || v > 0.5, dir = dx < 0 ? 1 : -1;
+      if (go && ((dir < 0 && g.i === 0) || (dir > 0 && g.i === g.n - 1))) { flyOut(dir); return; }
+      viewer.style.opacity = ''; cur().style.transform = '';
+      if (go) g.i += dir;
+      place(true);
+    }
+    gal.addEventListener('pointerup', end);
+    gal.addEventListener('pointercancel', end);
+  }
+  function flyY(dir) {
+    var s = cur();
+    s.style.transform = 'translateY(' + (dir * 70) + 'vh) scale(.75)'; s.style.opacity = '0';
+    viewer.style.opacity = '';
+    close();
+  }
+  function cur() { return g.track.children[g.i]; }
+  function setX(dx) { g.track.style.transform = 'translateX(calc(' + (-g.i * 100) + '% + ' + dx + 'px))'; }
+  function place(anim) {
+    g.track.classList.toggle('anim', !!anim);
+    setX(0);
+    [].forEach.call(g.count.children, function (c, k) { c.classList.toggle('on', k === g.i); });
+    [].forEach.call(g.track.children, function (sl, k) {
+      var v = sl.querySelector('video'); if (!v) return;
+      if (k === g.i) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause();
+    });
+  }
+  function step(dir) {
+    if (!g) return;
+    var n = g.i + dir;
+    if (n < 0 || n >= g.n) { flyOut(dir); return; }
+    g.i = n; place(true);
+  }
+  function flyOut(dir) {
+    var s = cur();
+    g.track.classList.add('anim');
+    g.track.style.transform = 'translateX(calc(' + (-g.i * 100) + '% + ' + (-dir * 60) + '%))';
+    s.style.transform = 'scale(.82)'; s.style.opacity = '0';
+    viewer.style.opacity = '';
+    close();
+  }
+  function open(el) {
+    body.innerHTML = ''; g = null;
+    gallery(el);
+    show();
+  }
+  document.addEventListener('click', function (e) {
+    if (!viewer.hidden) {
+      if (e.target === viewer || e.target.id === 'viewer-close') close();
+      return;
+    }
+    var t = e.target.closest('[data-video],[data-img]');
+    if (t) open(t);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (viewer.hidden || !g) return;
+    if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+  });
+  // home-screen web app: when the page is opened or brought back, check for a newer build and reload
+  var build = (document.querySelector('meta[name=build]') || {}).content, checking = false;
+  function checkUpdate() {
+    if (checking || !build || !window.fetch) return;
+    checking = true;
+    fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = /<meta name="build" content="([^"]+)"/.exec(t);
+      if (m && m[1] !== build) location.replace(location.pathname + '?r=' + Date.now());
+    }).catch(function () {}).then(function () { checking = false; });
+  }
+  if (/[?&]r=\d/.test(location.search)) history.replaceState(null, '', location.pathname);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(); });
+  window.addEventListener('pageshow', checkUpdate);
+  checkUpdate();
+  // mark the game you jumped to (and its icon in the shelf)
+  function mark(id) {
+    document.querySelectorAll('.here').forEach(function (n) { n.classList.remove('here'); });
+    var t = id && document.getElementById(id);
+    if (!t) return;
+    t.classList.add('here');
+    var a = document.querySelector('.shelf a[href="#' + id + '"]');
+    if (a) a.classList.add('here');
+  }
+  // the mark fades after 3 s; if the pointer is on the card, it stays until the pointer leaves
+  var timer = null;
+  function clearSoon(el) {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (el.matches(':hover')) {
+        el.addEventListener('mouseleave', function () { mark(null); }, { once: true });
+      } else mark(null);
+    }, 3000);
+  }
+  document.querySelectorAll('.shelf a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var id = a.getAttribute('href').slice(1);
+      mark(id);
+      var t = document.getElementById(id);
+      if (t) clearSoon(t);
+    });
+  });
+  // phone: shelf behaves like a stacked card slider, the centred icon is the biggest
+  var ul = document.querySelector('.shelf ul'), phone = window.matchMedia('(max-width: 699px)'), raf = 0;
+  function shelf() {
+    raf = 0;
+    var lis = ul.querySelectorAll('li');
+    if (!phone.matches) { lis.forEach(function (li) { li.style.transform = li.style.opacity = li.style.zIndex = ''; li.classList.remove('on'); }); return; }
+    var c = ul.scrollLeft + ul.clientWidth / 2;
+    lis.forEach(function (li) {
+      var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - c) / li.offsetWidth;
+      li.style.transform = 'scale(' + Math.max(0.55, 1.15 - 0.3 * d).toFixed(3) + ')';
+      li.style.opacity = Math.max(0.35, 1 - 0.28 * d).toFixed(2);
+      li.style.zIndex = String(100 - Math.round(d * 10));
+      li.classList.toggle('on', d < 0.5);
+    });
+  }
+  function shelfSoon() { if (!raf) raf = requestAnimationFrame(shelf); }
+  ul.addEventListener('scroll', shelfSoon, { passive: true });
+  window.addEventListener('resize', shelfSoon);
+  ul.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (phone.matches) a.parentNode.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
+  });
+  // mouse: drag the slider left/right (touch already swipes natively)
+  var drag = null, moved = false;
+  ul.addEventListener('pointerdown', function (e) {
+    if (!phone.matches || e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: ul.scrollLeft }; moved = false;
+    ul.style.scrollSnapType = 'none'; ul.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) moved = true;
+    ul.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', function () {
+    if (!drag) return;
+    drag = null; ul.style.cursor = '';
+    var c = ul.scrollLeft + ul.clientWidth / 2, best = null, bd = 1e9;
+    ul.querySelectorAll('li').forEach(function (li) { var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - c); if (d < bd) { bd = d; best = li; } });
+    if (best) ul.scrollTo({ left: best.offsetLeft + best.offsetWidth / 2 - ul.clientWidth / 2, behavior: 'smooth' });
+    setTimeout(function () { ul.style.scrollSnapType = ''; }, 400);
+  });
+  ul.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
+  ul.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  if (phone.matches) { var l1 = ul.querySelectorAll('li')[1]; if (l1) ul.scrollLeft = l1.offsetLeft + l1.offsetWidth / 2 - ul.clientWidth / 2; }
+  shelf();
+  // sticky menu: the section you are in turns orange (scrolling, menu taps and icon jumps alike)
+  var menu = document.querySelector('.menu'), links = document.querySelectorAll('.menu a'), spyRaf = 0;
+  function spy() {
+    spyRaf = 0;
+    var line = menu.getBoundingClientRect().bottom + 24, cur = null;
+    links.forEach(function (a) { var sec = document.querySelector(a.getAttribute('href')); if (sec && sec.getBoundingClientRect().top <= line) cur = a; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = links[links.length - 1];
+    links.forEach(function (a) { a.classList.toggle('on', a === cur); });
+  }
+  window.addEventListener('scroll', function () { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+  // always open at the top of the page (no jump to a section, no restored scroll)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  window.addEventListener('load', function () { if (!location.hash) window.scrollTo(0, 0); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !viewer.hidden) close(); });
+})();
+</script>
+
+<!-- woe showcase -->
+</body>
+</html>
