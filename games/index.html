@@ -114,7 +114,7 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 .stage .dock{position:relative;display:block;height:100%;padding:0;border:0;box-shadow:none;overflow:visible;touch-action:none;background:radial-gradient(ellipse 62% 50% at 62% 50%,rgba(12,7,2,.5),rgba(12,7,2,.28) 55%,transparent 78%)}
 .stage .dk{position:absolute;left:50%;top:50%;width:64px;margin:-32px 0 0 -40px;transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .45s;will-change:transform}
 .stage .dk img{width:64px;transform:none!important;box-shadow:0 6px 14px rgba(0,0,0,.4)}.stage .dk span,.stage .dk i{display:none}
-.mbody .msg{padding-bottom:26px}.mbody .bM{top:36px;left:14px}.mbody .phoneBox{justify-content:flex-end;padding-right:6px}.mbody .phone{width:min(150px,40vw)}.mbody .phone.land{width:min(330px,80vw)}.mbody .phoneBox:has(.land){justify-content:center;padding:92px 0 0}}
+.mbody .msg{padding-bottom:26px}.mbody .bM{top:34px;left:12px}.mbody .phoneBox{justify-content:flex-end;padding-right:6px}.mbody .phone{width:min(150px,40vw)}.mbody .phone.land{width:min(330px,80vw)}.mbody .phoneBox:has(.land){justify-content:center;padding:26px 0 0}.mbody .msg:has(.land) .bM{flex-direction:row;width:auto}.mbody .msg:has(.land) .bM .st{width:min(112px,28vw)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -220,7 +220,7 @@ function soon(){const t=T[L],row=S.map((g,i)=>`<button class="sc" data-i="${i}">
 /* game window */
 function openM(i,dir){i=((i%S.length)+S.length)%S.length;curM=i;const g=S[i],t=T[L];if(!mOpen)lastF=document.activeElement;$('mrib').textContent=t.soonH;
  const btn=['a','g'].map(s=>`<span class="st off" aria-disabled="true">${s==='a'?AP:GP}<span><small>${t.soonB}</small><b>${s==='a'?'App Store':'Google Play'}</b></span></span>`).join('');
- $('mbody').innerHTML=`<img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="sg msg"><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${g.t?t.test:t.work}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="btns bM">${btn}</div><div class="phone${g.o==='l'?' land':''}"><div class="screen"><img src="img2/${g.nl?`n-${g.k}-${L}`:`y-${g.k}`}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div>`;
+ $('mbody').innerHTML=`<img class="wm" src="img2/b-${g.k}.jpg" alt="" aria-hidden="true"><div class="sg msg"><div class="btns bM">${btn}</div><div class="txt"><div class="tag"><span>${esc(g[L][0])}</span><span>${g.t?t.test:t.work}</span></div><h1>${esc(nm(g.n))}</h1><p>${esc(g[L][1])}</p><ul class="facts">${g[L][2].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="btns bD">${btn}</div></div><div class="phoneBox"><div class="phone${g.o==='l'?' land':''}"><div class="screen"><img src="img2/${g.nl?`n-${g.k}-${L}`:`y-${g.k}`}.jpg" alt=""></div><img class="badge" src="img2/i-${g.k}.jpg" alt=""><div class="glare"></div></div></div></div>`;
  const sg=$('mbody').querySelector('.msg');if(dir&&!rm){sg.style.transition='none';sg.style.transform=`translateX(${dir*60}%)`;sg.style.opacity=0;void sg.offsetWidth;sg.style.transition='transform .4s cubic-bezier(.22,.8,.24,1),opacity .3s';sg.style.transform='';sg.style.opacity=''}
  if(mOpen)return;$('modal').hidden=false;void $('modal').offsetWidth;$('modal').classList.add('in');mOpen=true;document.body.style.overflow='hidden';$('mx').focus();clearTimeout(timer)}
 function closeM(){if(!mOpen)return;$('modal').classList.remove('in');mOpen=false;document.body.style.overflow='';setTimeout(()=>{if(!mOpen)$('modal').hidden=true},250);lastF?.focus?.();arm()}
@@ -253,7 +253,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-165222';
+{const VER='20261201-165355';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
