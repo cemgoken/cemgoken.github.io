@@ -105,8 +105,8 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 .mx{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;background:var(--deep);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 @media(max-width:560px){header .wrap{flex-wrap:nowrap;gap:10px}header .wrap{gap:8px}header img{height:auto;max-height:52px;width:100%}nav{flex-wrap:nowrap;gap:9px;font-size:13px}.lang button{padding:3px 6px;min-height:30px;font-size:12px}}
 @media(max-width:760px){.stage{min-height:calc(var(--vh,100svh) - var(--hh,64px));display:flex;flex-direction:column}.vp{flex:1;display:flex}.strip{width:100%}.slide{display:flex}.slide>.sg{flex:1;align-content:start}
-.sg{display:flex;flex-direction:column;align-items:stretch;padding-block:14px 96px;gap:14px;text-align:left}.phoneBox{order:-1;position:relative;justify-content:center;align-items:center;flex:1 1 auto;min-height:0}.txt h1{display:flex;align-items:flex-end}.phone{width:min(178px,46vw)}.badge{width:56px;height:56px;left:-20px;bottom:30px}
-.txt{gap:10px}.txt h1{font-size:40px}.txt p{max-width:none;font-size:17px}.bD{display:none}.bM{display:flex;flex-direction:column;gap:8px;padding-top:0;position:absolute;left:0;top:0;z-index:2;width:min(92px,23vw)}
+.sg{position:relative;display:flex;flex-direction:column;align-items:stretch;padding-block:14px 96px;gap:14px;text-align:left}.phoneBox{order:-1;position:static;justify-content:center;align-items:center;flex:1 1 auto;min-height:0}.txt h1{display:flex;align-items:flex-end}.phone{width:min(178px,46vw)}.badge{width:56px;height:56px;left:-20px;bottom:30px}
+.txt{gap:10px}.txt h1{font-size:40px}.txt p{max-width:none;font-size:17px}.bD{display:none}.bM{display:flex;flex-direction:column;gap:8px;padding-top:0;position:absolute;left:0;top:14px;z-index:2;width:min(92px,23vw)}
 .bM .st{min-height:44px;padding:0 6px;gap:5px;box-shadow:0 3px 0 rgba(0,0,0,.25)}.bM .st b{font-size:12px;white-space:nowrap}.bM .st small{font-size:9px;white-space:nowrap}.bM svg{width:14px;height:14px;flex-shrink:0}
 .arrows{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px);left:16px}
 .stage .dockW{position:absolute;z-index:4;right:-26px;top:30%;margin:0;padding:0;width:118px;height:330px;max-width:none}
@@ -165,9 +165,9 @@ const S=[
  {k:'bug-rescue',n:'Bug Rescue',t:0,o:'l',tr:['Macera','Pilot arı Ace kütükleri itip araçları kullanarak kapana kısılan böcekleri kurtarır.',['Orman adaları','Mantar mağaraları','Bulmaca']],en:['Adventure','Pilot bee Ace pushes logs and uses tools to rescue trapped bugs.',['Forest islands','Mushroom caves','Puzzle']]}
 ];
 const T={tr:{nGames:'Oyunlar',nSoon:'Yakında',nHelp:'Destek',soonH:'Yakında',soonS:'Atölyeden çıkmak üzere',help:'Soru ya da sorun mu var?',faq:'Destek ve SSS',priv:'Gizlilik',test:'Testte',work:'Atölyede',dl:'Hemen indir',soonB:'Çok yakında',prev:'Önceki',next:'Sonraki'},
- en:{nGames:'Games',nSoon:'Coming soon',nHelp:'Support',soonH:'Coming soon',soonS:'Almost out of the workshop',help:'Questions or problems?',faq:'Support & FAQ',priv:'Privacy',test:'In testing',work:'In the workshop',dl:'Get it on',soonB:'Coming soon',prev:'Previous',next:'Next'}};
+ en:{nGames:'Games',nSoon:'Soon',nHelp:'Support',soonH:'Coming soon',soonS:'Almost out of the workshop',help:'Questions or problems?',faq:'Support & FAQ',priv:'Privacy',test:'In testing',work:'In the workshop',dl:'Get it on',soonB:'Coming soon',prev:'Previous',next:'Next'}};
 const DUR=6000,N=G.length,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let curM=0,mOpen=false,lastF=null,L='tr',cur=0,pos=1,timer=null,paused=false,gy=false;
+let dc=0,curM=0,mOpen=false,lastF=null,L='tr',cur=0,pos=1,timer=null,paused=false,gy=false;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nm=x=>typeof x==='string'?x:x[L];
 const stage=document.querySelector('.stage'),strip=$('strip'),vp=$('vp');
@@ -182,9 +182,9 @@ strip.addEventListener('transitionend',e=>{if(e.target===strip)norm()});
 function phoneNow(){return strip.children[pos]?.querySelector('.phone')}
 function go(n,instant){norm();void strip.offsetWidth;const d=n-cur;pos+=d;cur=((n%N)+N)%N;place(!instant&&!rm);marks();arm()}
 function arc(){const dw=document.querySelector('.dockW'),its=[...$('dock').children],mob=dw.parentNode===stage;const Y=[0,42,78,106],X=[0,9,24,42],S=[1,.78,.6,.46],O=[1,.62,.34,.12];
- its.forEach((b,j)=>{if(!mob){b.style.cssText='';return}let d=j-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.min(3,Math.abs(d)),sg=Math.sign(d);b.style.transform=`translate(${X[a]}px,${sg*Y[a]}px) scale(${S[a]})`;b.style.opacity=O[a];b.style.zIndex=10-a;b.style.pointerEvents=a>2?'none':''});
+ its.forEach((b,j)=>{if(!mob){b.style.cssText='';return}let d=j-dc;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.min(3,Math.abs(d)),sg=Math.sign(d);b.style.transform=`translate(${X[a]}px,${sg*Y[a]}px) scale(${S[a]})`;b.style.opacity=O[a];b.style.zIndex=10-a;b.style.pointerEvents=a>2?'none':''});
  if(mob){const pb=strip.children[pos]?.querySelector('.phoneBox');if(pb){const r=pb.getBoundingClientRect(),sr=stage.getBoundingClientRect();dw.style.top=Math.max(0,r.top-sr.top+r.height/2-dw.offsetHeight/2)+'px'}}else dw.style.top=''}
-function marks(){arc();$('dock').querySelectorAll('.dk').forEach((b,j)=>{b.classList.remove('on');b.setAttribute('aria-selected',j===cur);if(j===cur){void b.offsetWidth;b.classList.add('on');if(paused)b.classList.add('paused')}})}
+function marks(){dc=cur;arc();$('dock').querySelectorAll('.dk').forEach((b,j)=>{b.classList.remove('on');b.setAttribute('aria-selected',j===cur);if(j===cur){void b.offsetWidth;b.classList.add('on');if(paused)b.classList.add('paused')}})}
 function arm(){clearTimeout(timer);if(!rm&&!paused&&!mOpen)timer=setTimeout(()=>go(cur+1),DUR)}
 function dock(){$('dock').innerHTML=G.map((g,i)=>`<button class="dk" role="tab" data-i="${i}" aria-label="${esc(nm(g.n))}"><img src="img2/i-${g.k}.jpg" alt=""><span>${esc(nm(g.n))}</span><i></i></button>`).join('');
  document.documentElement.style.setProperty('--dur',DUR+'ms');
@@ -237,8 +237,8 @@ function lang(l){L=l;document.documentElement.lang=l;$('lTR').classList.toggle('
  $('pv').setAttribute('aria-label',T[l].prev);$('nx').setAttribute('aria-label',T[l].next);pos=cur+1;build();dock();soon();marks();arm();try{localStorage.setItem('cg-lang',l)}catch(e){}}
 {const dw=document.querySelector('.dockW'),mq=matchMedia('(max-width:760px)');const pd=()=>{if(mq.matches){if(dw.parentNode!==stage)stage.appendChild(dw)}else if(dw.parentNode===stage)stage.after(dw);arc()};pd();mq.addEventListener('change',pd);addEventListener('resize',arc);
  let y0=null,mv=false;dw.addEventListener('pointerdown',e=>{if(dw.parentNode!==stage)return;y0=e.clientY;mv=false;e.stopPropagation()});
- dw.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>34){mv=true;go(cur+(dy<0?1:-1));y0=e.clientY}});
- const up=()=>{y0=null};dw.addEventListener('pointerup',up);dw.addEventListener('pointercancel',up);
+ dw.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>34){mv=true;dc=((dc+(dy<0?1:-1))%N+N)%N;arc();y0=e.clientY;clearTimeout(timer)}});
+ const up=()=>{if(y0===null)return;y0=null;if(mv&&dc!==cur){let d=dc-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;go(cur+d)}else if(mv)arm()};dw.addEventListener('pointerup',up);dw.addEventListener('pointercancel',up);
  dw.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)}
 $('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
 const hh=()=>{const s=document.documentElement.style;s.setProperty('--hh',document.querySelector('header').offsetHeight+'px');s.setProperty('--vh',innerHeight+'px')};hh();addEventListener('resize',hh);
@@ -252,7 +252,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-153548';
+{const VER='20261201-153852';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
