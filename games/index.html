@@ -114,7 +114,7 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}
 .stage .dock{position:relative;display:block;height:100%;padding:0;border:0;box-shadow:none;overflow:visible;touch-action:none;background:radial-gradient(ellipse 62% 50% at 62% 50%,rgba(12,7,2,.5),rgba(12,7,2,.28) 55%,transparent 78%)}
 .stage .dk{position:absolute;left:50%;top:50%;width:64px;margin:-32px 0 0 -40px;transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .45s;will-change:transform}
 .stage .dk img{width:64px;transform:none!important;box-shadow:0 6px 14px rgba(0,0,0,.4)}.stage .dk span,.stage .dk i{display:none}
-.mbody .msg{padding-bottom:26px}.mbody .bM{top:34px;left:12px}.mbody .phoneBox{justify-content:center;padding-right:0}.mbody .tag{margin-top:24px}.mbody .phone{width:min(150px,40vw)}.mbody .phone.land{width:min(330px,80vw)}.mbody .phoneBox:has(.land){justify-content:center;padding:26px 0 0}.mbody .msg:has(.land) .bM{flex-direction:row;width:auto}.mbody .msg:has(.land) .bM .st{width:min(112px,28vw)}}
+.mbody .msg{padding-bottom:26px}.mbody .bM{top:34px;left:12px}.mbody .phoneBox{justify-content:center;padding-right:0}.mbody .tag{margin-top:24px}.mbody .phone.land .badge{width:88px;height:88px;left:-18px;bottom:-14px;border-radius:20px}.mbody .phone{width:min(150px,40vw)}.mbody .phone.land{width:min(330px,80vw)}.mbody .phoneBox:has(.land){justify-content:center;padding:26px 0 0}.mbody .msg:has(.land) .bM{flex-direction:row;width:auto}.mbody .msg:has(.land) .bM .st{width:min(112px,28vw)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -253,7 +253,7 @@ function loop(){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v*devicePixelRati
 let saved='tr';try{saved=localStorage.getItem('cg-lang')||(navigator.language||'').slice(0,2)}catch(e){}
 lang(saved==='en'?'en':'tr');loop();
 /* kendini güncelle: yeni sürüm yüklenince sayfa (ana ekran simgesi dahil) kendiliğinden yenilenir */
-{const VER='20261201-165634';
+{const VER='20261201-165647';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
