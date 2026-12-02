@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>relay</title><body>aktarılıyor…
-<script>
-(async()=>{const f=new URLSearchParams(location.search).get('f');try{const b=await (await fetch(f)).blob();(window.opener||parent).postMessage({relay:1,name:f.split('/').pop(),blob:b},'*');document.body.textContent='tamam';setTimeout(()=>window.close(),500);}catch(e){document.body.textContent='HATA '+e;}})();
-</script>
