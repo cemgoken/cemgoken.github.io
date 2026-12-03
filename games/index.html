@@ -268,5 +268,14 @@ lang(saved==='en'?'en':'tr');loop();
 
 }
 </script>
+<script>
+(function(){try{var q=new URLSearchParams(location.search),k=q.get('k');
+if(!k){var r=document.referrer||'';k=/instagram/.test(r)?'ig':/youtube|youtu\.be/.test(r)?'yt':/tiktok/.test(r)?'tt':/facebook/.test(r)?'fb':'';}
+if(!k||sessionStorage.getItem('say'))return;sessionStorage.setItem('say',1);
+fetch('https://cem-sosyal.cemgoken.workers.dev/say?k='+encodeURIComponent(k),{mode:'no-cors',keepalive:true});
+document.querySelectorAll('a[href*="play.google.com/store/apps"]').forEach(function(a){if(a.href.indexOf('referrer=')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'referrer='+encodeURIComponent('utm_source='+k+'&utm_medium=bio');});
+document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function(a){if(a.href.indexOf('ct=')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'ct='+k;});
+}catch(e){}})();
+</script>
 </body>
 </html>
