@@ -1,0 +1,12 @@
+name: Sosyal yorum kontrolu
+# Her 5 dakikada cem-sosyal Worker'ina yeni yorum var mi diye sorar; varsa Worker ntfy bildirimi atar.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl -s --max-time 60 https://cem-sosyal.cemgoken.workers.dev/yorum-kontrol || true
