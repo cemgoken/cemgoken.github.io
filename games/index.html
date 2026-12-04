@@ -277,5 +277,17 @@ document.querySelectorAll('a[href*="play.google.com/store/apps"]').forEach(funct
 document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function(a){if(a.href.indexOf('ct=')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'ct='+k;});
 }catch(e){}})();
 </script>
+<script id="cgKaynak">
+/* 4 Ara 2026: sosyal medya -> magaza takibi. Kaynak: ?k=ig|tt|yt|fb, yoksa yonlendiren site. Magaza tiklamalari robot /git uzerinden sayilir. */
+(function(){var R='https://store-status.cemgoken.workers.dev/git',K='site';
+try{var q=new URLSearchParams(location.search).get('k');if(q&&/^[a-z0-9_-]{1,12}$/.test(q)){K=q}else{var s=sessionStorage.getItem('cgk');if(s){K=s}else{var r=(document.referrer||'').toLowerCase();
+if(/instagram\./.test(r))K='ig';else if(/tiktok\./.test(r))K='tt';else if(/youtube\.|youtu\.be/.test(r))K='yt';else if(/facebook\.|fb\.me/.test(r))K='fb';else if(/google\./.test(r))K='arama';else if(r&&r.indexOf('cemgoken.github.io')<0)K='diger'}}
+sessionStorage.setItem('cgk',K)}catch(e){}
+try{if(!sessionStorage.getItem('cgz')){sessionStorage.setItem('cgz','1');new Image().src=R+'z?k='+encodeURIComponent(K)+'&t='+Date.now()}}catch(e){}
+function yak(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
+if(!/^https:\/\/(apps\.apple\.com|play\.google\.com)\//.test(h))return;
+a.href=R+'?k='+encodeURIComponent(K)+'&u='+encodeURIComponent(h);setTimeout(function(){a.href=h},1500)}
+document.addEventListener('click',yak,true);document.addEventListener('auxclick',yak,true);})();
+</script>
 </body>
 </html>
