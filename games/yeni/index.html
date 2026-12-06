@@ -46,7 +46,8 @@ h2{margin:24px 0 10px;font-size:15px;color:#A8968A}
 .md .btn{width:100%;min-height:50px;font-size:17px}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 footer{padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#8F7C6B}
-@media(min-width:760px){ul{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.feat{height:300px}}
+@media(min-width:760px){.w{max-width:980px}ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.feat{height:320px}}
+.two{display:flex;gap:6px;flex:none}.two .btn{min-width:84px;font-size:14px}.md .two{width:100%}.md .two .btn{flex:1}
 </style>
 </head>
 <body>
@@ -93,6 +94,11 @@ const ua=navigator.userAgent;
 const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isAnd=/Android/i.test(ua);
 let L=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
+const desk=!isIOS&&!isAnd;
+function btns(g,t,big){
+ if(!desk){const u=isIOS?g[3]:g[4],ic=isIOS?AP:GP;return u?`<a class="btn" href="${u}" target="_blank" rel="noopener">${ic}${t.dl}</a>`:`<span class="btn off">${t.soon}</span>`}
+ const one=(u,ic)=>u?`<a class="btn" href="${u}" target="_blank" rel="noopener" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.dl}</a>`:`<span class="btn off" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.soon}</span>`;
+ return `<span class="two">${one(g[3],AP)}${one(g[4],GP)}</span>`}
 function render(){
  const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x;
  document.documentElement.lang=L;
@@ -100,11 +106,11 @@ function render(){
  document.getElementById('lg').textContent=L==='tr'?'EN':'TR';
  const pick=g=>isIOS?g[3]:isAnd?g[4]:(g[3]||g[4]);
  const icon=g=>isIOS?AP:isAnd?GP:(g[3]?AP:GP);
- const rows=G.map(g=>({g,u:pick(g)})).sort((a,b)=>(!a.u)-(!b.u));
- document.getElementById('sub').textContent=t.all+(isIOS?' · App Store':isAnd?' · Google Play':'');
- document.getElementById('list').innerHTML=rows.map(({g,u})=>`<li><button class="gb" data-k="${g[0]}"><img src="../img2/i-${g[0]}.jpg" alt=""><span class="grow"><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></button>${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">${icon(g)}${t.dl}</a>`:`<span class="btn off">${t.soon}</span>`}</li>`).join('');
+ const rows=G.map(g=>({g,u:pick(g)})).sort((a,b)=>desk?0:(!a.u)-(!b.u));
+ document.getElementById('sub').textContent=t.all+(isIOS?' · App Store':isAnd?' · Google Play':' · App Store · Google Play');
+ document.getElementById('list').innerHTML=rows.map(({g,u})=>`<li><button class="gb" data-k="${g[0]}"><img src="../img2/i-${g[0]}.jpg" alt=""><span class="grow"><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></button>${btns(g,t)}</li>`).join('');
  const f=G[0],fu=pick(f);document.getElementById('feat').href=fu;
- document.getElementById('featBtn').innerHTML=icon(f)+t.dl;
+ const fb=document.getElementById('featBtn');if(desk){fb.outerHTML=`<span id="featBtn">${btns(f,t)}</span>`;document.getElementById('feat').removeAttribute('href')}else fb.innerHTML=icon(f)+t.dl;
 }
 document.getElementById('lg').onclick=()=>{L=L==='tr'?'en':'tr';render()};
 render();
@@ -112,7 +118,7 @@ function closeM(){document.getElementById('ov').classList.remove('on');document.
 function openM(k){
  const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x,g=G.find(x=>x[0]===k),d=D[k][L==='tr'?0:1];
  const u=isIOS?g[3]:isAnd?g[4]:(g[3]||g[4]),ic=isIOS?AP:isAnd?GP:(g[3]?AP:GP);
- document.getElementById('md').innerHTML=`<button class="x" aria-label="Kapat">×</button><div class="shot"><img src="../img2/n-${k}-${L}.jpg" alt=""></div><div class="in"><div class="hd"><img src="../img2/i-${k}.jpg" alt=""><span><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></div><p>${d[0]}</p><div class="chips">${d[1].map(c=>`<span>${c}</span>`).join('')}</div>${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">${ic}${t.dl}</a>`:`<span class="btn off">${t.soon}</span>`}</div>`;
+ document.getElementById('md').innerHTML=`<button class="x" aria-label="Kapat">×</button><div class="shot"><img src="../img2/n-${k}-${L}.jpg" alt=""></div><div class="in"><div class="hd"><img src="../img2/i-${k}.jpg" alt=""><span><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></div><p>${d[0]}</p><div class="chips">${d[1].map(c=>`<span>${c}</span>`).join('')}</div>${btns(g,t)}</div>`;
  document.getElementById('ov').classList.add('on');document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
  document.querySelector('#md .x').onclick=closeM;
 }
