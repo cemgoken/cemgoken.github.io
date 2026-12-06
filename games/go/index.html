@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cem Goken Games</title>
+<style>
+html,body{margin:0;height:100%;background:#10182b;color:#fff;font-family:system-ui,-apple-system,sans-serif}
+body{display:flex;align-items:center;justify-content:center;text-align:center}
+img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+p{opacity:.75;font-size:15px;margin-top:16px}
+</style>
+</head>
+<body>
+<div><img id="ic" alt=""><p id="m">Mağazaya yönlendiriliyor…</p></div>
+<script>
+/* Akıllı indirme linki (6 Ara 2026).
+   Kullanım: /games/go/?o=<oyun>&k=<kaynak>   (k: ig, tt, yt, fb …)
+   iPhone/iPad -> oyun App Store'da yayındaysa App Store
+   Android     -> oyun Google Play'de yayındaysa Google Play
+   Diğer tüm durumlar (bilgisayar, mağazada yok, hata) -> sitedeki oyun penceresi.
+   Mağaza tıklaması robot /git üzerinden kaynağıyla sayılır.
+   YENİ OYUN: Apple ID'sini AID'e ekle (Play durumu cem-site-durum'dan otomatik gelir). */
+var AID={'glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
+var R='https://store-status.cemgoken.workers.dev/git';
+var q=new URLSearchParams(location.search),o=(q.get('o')||'').toLowerCase(),k=q.get('k')||'site';
+if(!/^[a-z0-9_-]{1,12}$/.test(k))k='site';
+if(!/^[a-z0-9-]{1,40}$/.test(o))o='';
+var ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/i.test(ua);
+if((navigator.language||'tr').toLowerCase().indexOf('tr')!==0)document.getElementById('m').textContent='Opening the store…';
+if(o)document.getElementById('ic').src='../img2/i-'+o+'.jpg';else document.getElementById('ic').style.display='none';
+var bitti=false;
+function site(){if(bitti)return;bitti=true;location.replace('../?k='+encodeURIComponent(k)+(o?'&oyun='+encodeURIComponent(o):''))}
+function magaza(u){if(bitti)return;bitti=true;location.replace(R+'?k='+encodeURIComponent(k)+'&u='+encodeURIComponent(u))}
+setTimeout(site,3500);
+if(!o||(!isIOS&&!isAnd)){site()}
+else if(isIOS){
+ var id=AID[o];
+ if(!id){site()}else{
+  window.__go=function(r){try{var ok=(r.results||[]).some(function(x){return String(x.trackId)===id});ok?magaza('https://apps.apple.com/app/id'+id):site()}catch(e){site()}};
+  var s=document.createElement('script');s.src='https://itunes.apple.com/lookup?country=tr&id='+id+'&callback=__go&t='+Date.now();s.onerror=site;document.head.appendChild(s)}
+}else{
+ fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){d&&d[o]?magaza(d[o]):site()}).catch(site)
+}
+</script>
+</body>
+</html>

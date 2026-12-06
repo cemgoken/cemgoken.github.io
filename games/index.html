@@ -148,6 +148,8 @@ function openM(k){
  md.ontouchend=()=>{md.style.transition='';if(dik&&Math.abs(dy)>110){md.style.transform=`translateY(${dy>0?'100vh':'-100vh'})`;setTimeout(()=>{closeM();md.style.transform=''},180)}else md.style.transform='';y0=null};
 }
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)openM(b.dataset.k)});
+/* ?oyun=<slug>: akıllı linkten gelen ziyaretçide o oyunun penceresi açılır */
+{try{const oy=new URLSearchParams(location.search).get('oyun');if(oy&&D[oy]&&G.find(g=>g[0]===oy))setTimeout(()=>openM(oy),350)}catch(e){}}
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 /* mağaza durumu kendiliğinden: App Store (iTunes) + Google Play (cem-site-durum servisi) */
@@ -156,7 +158,7 @@ const ap=()=>{const sc=document.createElement('script');sc.src='https://itunes.a
 const gp=async()=>{try{const r=await fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'});if(!r.ok)return;const d=await r.json();let ch=false;G.forEach(g=>{if(!(g[0] in d))return;const u=d[g[0]]||'';if(g[4]!==u){g[4]=u;ch=true}});if(ch)render()}catch(e){}};
 const both=()=>{ap();gp()};setTimeout(both,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)both()});setInterval(both,600000);
 /* kendini güncelle: yeni sürüm yüklenince sayfa kendiliğinden yenilenir */
-{const VER='20261206-2200';
+{const VER='20261206-2310';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
