@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#140E09">
+<title>Cem Goken Game Studio — Ücretsiz Oyunlar</title>
+<style>
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(../baloo-2-latin-800-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#140E09;color:#FFF6EC;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:720px;margin:0 auto;padding:0 16px}
+header{height:60px;display:flex;align-items:center;justify-content:space-between}
+header img{height:34px}
+.lang{font-size:12px;font-weight:700;color:#C9B8A6;background:none;border:0;padding:12px 0 12px 12px;cursor:pointer}
+.feat{display:block;position:relative;height:210px;border-radius:20px;overflow:hidden;background:#0B1420;margin-top:4px}
+.feat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px;background:rgba(10,8,6,.86)}
+.bar img{width:48px;height:48px;border-radius:12px}
+.grow{flex:1;min-width:0}.grow b{display:block;font-size:17px}.grow span{font-size:12px;color:#C9B8A6}
+.btn{flex:none;min-width:96px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;background:#F6B24A;color:#140E09;border-radius:10px;font-weight:800;font-size:15px}
+.btn svg{width:17px;height:17px}
+.btn.off{background:#2A1E14;color:#8F7C6B;font-weight:700;font-size:14px}
+h1{margin:22px 0 2px;font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800}
+.sub{margin:0;font-size:13px;color:#A8968A}
+ul{list-style:none;margin:6px 0 0;padding:0}
+li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #2A1E14}
+li>img{width:62px;height:62px;border-radius:15px;flex:none}
+li .grow b{font-size:17px;line-height:1.2}li .grow span{font-size:13px;color:#A8968A}
+h2{margin:24px 0 10px;font-size:15px;color:#A8968A}
+.soon{display:flex;gap:16px}.soon img{width:56px;height:56px;border-radius:14px;opacity:.8}
+footer{padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#8F7C6B}
+@media(min-width:760px){ul{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.feat{height:300px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><img src="../img2/logo.png" alt="Cem Goken Game Studio"><button class="lang" id="lg">EN</button></header>
+<a class="feat" id="feat"><img src="../img2/b-where-on-earth.jpg" alt=""><span class="bar"><img src="../img2/i-where-on-earth.jpg" alt=""><span class="grow"><b>Where on Earth?</b><span data-t="week">Haftanın oyunu</span></span><span class="btn" id="featBtn"></span></span></a>
+<h1 data-t="title">Oyunlarımız</h1>
+<p class="sub" id="sub"></p>
+<ul id="list"></ul>
+<h2 data-t="soonH">Yakında geliyor</h2>
+<div class="soon"><img src="../img2/i-alti-yuz-yil.jpg" alt="Altı Yüz Yıl"><img src="../img2/i-chain-reactor.jpg" alt="Chain Reactor"><img src="../img2/i-bug-rescue.jpg" alt="Bug Rescue"></div>
+<footer><a href="../../support.html" data-t="help">Destek</a><a href="../../privacy-tr.html" data-t="priv">Gizlilik</a><span>© 2026 Cem Goken Game Studio</span></footer>
+</div>
+<script>
+const AP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>';
+const GP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.3v17.4c0 .5.5.8.9.6L15 12 4.9 2.7c-.4-.2-.9.1-.9.6zM16.3 13.2l2.6 2.4-11.6 6.6 9-9zM16.3 10.8l-9-9 11.6 6.6-2.6 2.4zM20.2 9.3l-2.7 1.6L20 12l-2.5 1.1 2.7 1.6c.9-.5.9-1.9 0-2.4z"/></svg>';
+const A='https://apps.apple.com/app/id',P='https://play.google.com/store/apps/details?id=com.cemgoken.';
+const G=[
+['where-on-earth','Where on Earth?',['Bilgi','Trivia'],A+'6824315201',P+'whereonearth'],
+['glowtide','Glowtide',['Bulmaca','Puzzle'],A+'6823693307',P+'glowtide'],
+['beedrop','BeeDrop',['Bulmaca','Puzzle'],A+'6827347851',''],
+['spaghetti-engineer',['Spagetti Mühendisi','Spaghetti Engineer'],['Fizik bulmaca','Physics puzzle'],'',P+'spagettimuhendisi'],
+['magnevo','Magnevo',['Bulmaca','Puzzle'],A+'6822681736',''],
+['wordpot','Wordpot',['Kelime','Word'],A+'6837828696',''],
+['letters-numbers','Letters & Numbers',['Kelime','Word'],'',P+'lettersnumbers'],
+['shadows-of-the-nile','Shadows of the Nile',['Strateji','Strategy'],A+'6833105127',''],
+['booby-trap-inc','Booby Trap Inc.',['Macera','Adventure'],'',P+'boobytrapinc'],
+['top-of-the-class','Rainbow Spell School',['Simülasyon','Simulation'],'',P+'topoftheclass']];
+const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz'},
+en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free'}};
+const ua=navigator.userAgent;
+const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAnd=/Android/i.test(ua);
+let L=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
+function render(){
+ const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x;
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ document.getElementById('lg').textContent=L==='tr'?'EN':'TR';
+ const pick=g=>isIOS?g[3]:isAnd?g[4]:(g[3]||g[4]);
+ const icon=g=>isIOS?AP:isAnd?GP:(g[3]?AP:GP);
+ const rows=G.map(g=>({g,u:pick(g)})).sort((a,b)=>(!a.u)-(!b.u));
+ document.getElementById('sub').textContent=t.all+(isIOS?' · App Store':isAnd?' · Google Play':'');
+ document.getElementById('list').innerHTML=rows.map(({g,u})=>`<li><img src="../img2/i-${g[0]}.jpg" alt=""><span class="grow"><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span>${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">${icon(g)}${t.dl}</a>`:`<span class="btn off">${t.soon}</span>`}</li>`).join('');
+ const f=G[0],fu=pick(f);document.getElementById('feat').href=fu;
+ document.getElementById('featBtn').innerHTML=icon(f)+t.dl;
+}
+document.getElementById('lg').onclick=()=>{L=L==='tr'?'en':'tr';render()};
+render();
+</script>
+</body>
+</html>
