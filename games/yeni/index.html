@@ -36,14 +36,22 @@ h2{margin:24px 0 10px;font-size:15px;color:#A8968A}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:12px}
 .ov.on{display:flex}
 .md{position:relative;width:100%;max-width:420px;max-height:calc(100dvh - 24px);background:#21170F;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.md .shot{flex:1 1 auto;min-height:0;background:#0B0805;display:flex;align-items:center;justify-content:center}
-.md .shot img{max-width:100%;max-height:52dvh;object-fit:contain;display:block}
 .md .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:none}
 .md .hd{display:flex;align-items:center;gap:12px}.md .hd img{width:52px;height:52px;border-radius:12px}
 .md .hd b{display:block;font-size:19px}.md .hd span{font-size:13px;color:#F6B24A;font-weight:700}
 .md p{margin:0;font-size:15px;line-height:1.45;color:#D9C9B7}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;font-weight:600;color:#E9DCCD;background:#2E2117;border-radius:6px;padding:5px 8px}
 .md .btn{width:100%;min-height:50px;font-size:17px}
+.gal{position:relative;flex:1 1 auto;min-height:0;background:#0B0805}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.trk::-webkit-scrollbar{display:none}
+.trk img{flex:0 0 100%;width:100%;height:52dvh;object-fit:contain;scroll-snap-align:center}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i.on{background:#F6B24A}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer;display:none}
+.ar.l{left:8px}.ar.r{right:8px}
+@media(hover:hover){.ar{display:block}}
+.md{transition:transform .2s}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 footer{padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#8F7C6B}
 @media(min-width:760px){.w{max-width:980px}ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.feat{height:320px}}
@@ -88,6 +96,7 @@ const D={
 'shadows-of-the-nile':[['Mısır harabelerinde sıra tabanlı gizlilik; her hamlede d20 zarı.',['Sıra tabanlı','Gizlilik','d20 zarı']],['Turn-based stealth in Egyptian ruins, with a d20 roll on every move.',['Turn-based','Stealth','d20 rolls']]],
 'booby-trap-inc':[['Tuzaklarla dolu zindanda hırsızı hazineye ulaştır.',['İzometrik zindan','Tuzak kur','Hırsızı kaçır']],['Sneak a thief through a dungeon packed with traps.',['Isometric dungeon','Set traps','Sneak the thief']]],
 'top-of-the-class':[['Gökkuşağı Büyü Okulu’nda ders, mini oyun ve arkadaşlarla okul hayatı.',['Büyü okulu','Mini oyunlar','Arkadaşlar']],['School life at the Rainbow School of Magic: lessons, mini-games and friends.',['Magic school','Mini-games','Friends']]]};
+const N={'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
 const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz'},
 en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free'}};
 const ua=navigator.userAgent;
@@ -118,9 +127,17 @@ function closeM(){document.getElementById('ov').classList.remove('on');document.
 function openM(k){
  const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x,g=G.find(x=>x[0]===k),d=D[k][L==='tr'?0:1];
  const u=isIOS?g[3]:isAnd?g[4]:(g[3]||g[4]),ic=isIOS?AP:isAnd?GP:(g[3]?AP:GP);
- document.getElementById('md').innerHTML=`<button class="x" aria-label="Kapat">×</button><div class="shot"><img src="../img2/n-${k}-${L}.jpg" alt=""></div><div class="in"><div class="hd"><img src="../img2/i-${k}.jpg" alt=""><span><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></div><p>${d[0]}</p><div class="chips">${d[1].map(c=>`<span>${c}</span>`).join('')}</div>${btns(g,t)}</div>`;
+ document.getElementById('md').innerHTML=`<button class="x" aria-label="Kapat">×</button><div class="gal"><div class="trk" id="trk">${Array.from({length:N[k]},(_,i)=>`<img src="g/${k}/${L}_${i+1}.jpg" alt="" ${i?'loading="lazy"':''}>`).join('')}</div><button class="ar l" aria-label="Önceki">‹</button><button class="ar r" aria-label="Sonraki">›</button><div class="dots" id="dots">${Array.from({length:N[k]},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div><div class="in"><div class="hd"><img src="../img2/i-${k}.jpg" alt=""><span><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></div><p>${d[0]}</p><div class="chips">${d[1].map(c=>`<span>${c}</span>`).join('')}</div>${btns(g,t)}</div>`;
  document.getElementById('ov').classList.add('on');document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
  document.querySelector('#md .x').onclick=closeM;
+ const trk=document.getElementById('trk'),ds=[...document.querySelectorAll('#dots i')],md=document.getElementById('md');
+ const go=d=>trk.scrollBy({left:d*trk.clientWidth,behavior:'smooth'});
+ md.querySelector('.ar.l').onclick=()=>go(-1);md.querySelector('.ar.r').onclick=()=>go(1);
+ trk.onscroll=()=>{const i=Math.round(trk.scrollLeft/trk.clientWidth);ds.forEach((d,j)=>d.classList.toggle('on',j===i))};
+ let y0=null,x0=0,dy=0,dik=null;
+ md.ontouchstart=e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;dik=null;md.style.transition='none'};
+ md.addEventListener('touchmove',e=>{if(y0===null)return;const ddy=e.touches[0].clientY-y0,ddx=e.touches[0].clientX-x0;if(dik===null&&(Math.abs(ddy)>8||Math.abs(ddx)>8))dik=Math.abs(ddy)>Math.abs(ddx);if(dik){dy=ddy;md.style.transform=`translateY(${dy}px)`;e.preventDefault()}},{passive:false});
+ md.ontouchend=()=>{md.style.transition='';if(dik&&Math.abs(dy)>110){md.style.transform=`translateY(${dy>0?'100vh':'-100vh'})`;setTimeout(()=>{closeM();md.style.transform=''},180)}else md.style.transform='';y0=null};
 }
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)openM(b.dataset.k)});
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeM()});
