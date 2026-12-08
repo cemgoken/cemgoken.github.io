@@ -73,7 +73,7 @@ var AP=[['youtube','YouTube'],['tarayici','Tarayıcı'],['netflix','Netflix'],['
 function $(i){return document.getElementById(i)}
 function toast(s){var m=$('msg');m.textContent=s;m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){m.style.opacity=0},1600)}
 function c(cmd,a){if(!K){toast('Bağlantı bilgisi yok');return}
- fetch('https://ntfy.sh/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).then(function(){toast('Gönderildi')}).catch(function(){toast('Gönderilemedi')})}
+ fetch('https://ntfy.185-87-253-64.sslip.io/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).then(function(){toast('Gönderildi')}).catch(function(){toast('Gönderilemedi')})}
 function ms(t){var v=$('mi').value.trim();if(!v)return;c(t,v);$('mi').value=''}
 function kg(){var v=$('kno').value.replace(/\D/g,'');if(v){c('kanal',v);$('kno').value=''}}
 function yz(){var v=$('yi').value;if(!v)return;c('yaz',v);$('yi').value=''}
@@ -113,7 +113,7 @@ function show(d){var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw
  mute=!!d.sessiz;$('sz').className='mt'+(mute?' on':'');if(!vdrag)setVol(Math.min(VMAX,d.ses||0));
  kil=!!d.kilit;
  if(d.engel&&mod!=='kilit'){sel={};d.engel.forEach(function(x){sel[x]=true});$('kc').textContent=d.engel.length||''}}
-function ev(){if(!Dt)return;var es=new EventSource('https://ntfy.sh/'+Dt+'/sse?since=12h');
+function ev(){if(!Dt)return;var es=new EventSource('https://ntfy.185-87-253-64.sslip.io/'+Dt+'/sse?since=12h');
  es.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.event!=='message')return;
   if(m.attachment&&m.attachment.url){$('oi').src=m.attachment.url;$('oi').style.display='block';$('ot').textContent='Dokun, kapat';return}
   show(JSON.parse(m.message))}catch(x){}};
