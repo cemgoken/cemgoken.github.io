@@ -262,7 +262,7 @@ async def handle(o):
             if not u.startswith("https://ntfy.185-87-253-64.sslip.io/file/"): raise RuntimeError("resim adresi gecersiz")
             prev = (await S.info()).get("uyg")
             IZIN.update({"id": "com.webos.app.browser", "seen": False, "t": time.time()})
-            await S.call("ssap://system.launcher/open", {"target": u})
+            await S.call("ssap://system.launcher/open", {"target": "https://cemgoken.github.io/goster.html#" + urllib.parse.quote(u, safe="")})
             asyncio.create_task(resim_don(prev, int(o.get("s", 12))))
         elif c == "durum": pass
         else: log("bilinmeyen komut", c); return
