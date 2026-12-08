@@ -123,6 +123,25 @@ async def durum(extra=None):
     if extra: d.update(extra)
     await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], d)
 
+CEVAP = [0]
+async def uyari_izle(prev):
+    son = time.time() + 600
+    while time.time() < son:
+        await asyncio.sleep(2)
+        try:
+            f = await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")
+            if f.get("appId") == "com.webos.app.browser":
+                await asyncio.sleep(3)
+                try: await S.call("ssap://system.launcher/close", {"id": "com.webos.app.browser"})
+                except Exception: pass
+                CEVAP[0] = 0
+                if prev and prev != "com.webos.app.browser":
+                    try: await S.call("ssap://system.launcher/launch", {"id": prev})
+                    except Exception: pass
+                return
+        except Exception: pass
+    CEVAP[0] = 0
+
 async def resim_don(prev, s):
     await asyncio.sleep(max(5, min(s, 60)))
     try: await S.call("ssap://system.launcher/close", {"id": "com.webos.app.browser"})
@@ -145,7 +164,18 @@ async def handle(o):
         elif c == "sessiz": await S.call("ssap://audio/setMute", {"mute": str(o.get("a", "ac")) != "kapa"})
         elif c == "kapat": await S.call("ssap://system/turnOff")
         elif c == "ac": await asyncio.get_event_loop().run_in_executor(None, wol)
-        elif c == "uyari": await S.call("ssap://system.notifications/createAlert", {"message": str(o.get("m", ""))[:300], "buttons": [{"label": "Tamam"}]})
+        elif c == "uyari":
+            bl = [str(x)[:20] for x in (o.get("b") or []) if str(x).strip()][:2]
+            if not bl: await S.call("ssap://system.notifications/createAlert", {"message": str(o.get("m", ""))[:300], "buttons": [{"label": "Tamam"}]})
+            else:
+                prev = (await S.info()).get("uyg")
+                bt = []
+                for lbl in bl:
+                    u = NTFY + CFG["komut"][:-1] + "c/publish?title=TV+cevabi&message=" + urllib.parse.quote(lbl)
+                    bt.append({"label": lbl, "onClick": "luna://com.webos.applicationManager/open", "params": {"target": u}})
+                CEVAP[0] = time.time() + 600
+                await S.call("ssap://system.notifications/createAlert", {"message": str(o.get("m", ""))[:300], "buttons": bt})
+                asyncio.create_task(uyari_izle(prev))
         elif c == "goruntu":
             r = await S.call("ssap://tv/executeOneShot")
             u = r.get("imageUri")
@@ -274,7 +304,7 @@ async def watcher():
                     IZIN["seen"] = True; continue
                 if IZIN["seen"] or time.time() - IZIN["t"] > 20: IZIN["id"] = None
                 else: continue
-            if ID2AD.get(app) in st["engel"]:
+            if ID2AD.get(app) in st["engel"] and not (app == "com.webos.app.browser" and time.time() < CEVAP[0]):
                 await S.call("ssap://system.launcher/close", {"id": app})
                 await S.call("ssap://system.notifications/createToast", {"message": "Su an kapali"})
                 await S.call("ssap://system.launcher/launch", {"id": "com.webos.app.home"})
