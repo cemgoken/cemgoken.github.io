@@ -23,7 +23,7 @@ button{flex:1;border:0;border-radius:14px;font-weight:700;color:#fff;-webkit-tap
 // Süreli izin: cevap konusuna "IZIN <bitiş unix sn>" yazılır; "IZIN KAPAT" izni bitirir.
 const $=i=>document.getElementById(i);
 let D={};try{let h=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');D=JSON.parse(decodeURIComponent(escape(atob(h))))}catch(e){}
-const C='https://ntfy.sh/'+(D.c||''),SEQ=D.s||'',DUR=D.m==='durum';
+const C='https://ntfy.185-87-253-64.sslip.io/'+(D.c||''),SEQ=D.s||'',DUR=D.m==='durum';
 const saat=u=>new Date(u*1000).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
 const simdi=()=>Math.floor(Date.now()/1000);
 async function post(x){const r=await fetch(C,{method:'POST',body:x});if(!r.ok)throw 0}
