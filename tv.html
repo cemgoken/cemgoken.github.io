@@ -98,7 +98,7 @@ function pkAc(m){mod=m;var h='';
  if(m==='ac'){$('ph').textContent='Hangi uygulama açılsın?';$('pb').style.display='none';
   AP.concat([['canli','Canlı TV'],['ana','Ana ekran']]).forEach(function(a){h+='<button onclick="op(\''+a[0]+'\')">'+a[1]+'</button>'})}
  else if(m==='kanal'){$('ph').textContent='Kanal seç';$('pb').style.display='none';
-  KN.forEach(function(a){h+='<button onclick="kk(\''+a[0]+'\')">'+a[0]+' '+a[1]+'</button>'})}
+  KN.forEach(function(a){h+='<button onclick="kk(\''+a[0]+'\')">'+a[1]+'</button>'})}
  else{$('ph').textContent='Kilitlenecek uygulamaları seç';$('pb').style.display='block';
   AP.forEach(function(a){h+='<button class="c'+(sel[a[0]]?' s':'')+'" onclick="tg(\''+a[0]+'\')">'+a[1]+'</button>'})}
  $('pl').innerHTML=h;$('pk').style.display='flex'}
