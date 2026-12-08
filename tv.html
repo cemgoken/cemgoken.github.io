@@ -1,61 +1,67 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TV"><title>TV</title>
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TV"><meta name="theme-color" content="#0a0d12"><title>TV</title>
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden}
-body{background:#0f1115;color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;padding:max(10px,env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
-#st{background:#1a1d24;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;min-height:58px}
-#st b{font-size:19px}#st span{font-size:14px;color:#8a93a3;display:block;margin-top:2px}
-#dot{width:14px;height:14px;border-radius:50%;background:#555}.on #dot{background:#1f9d55}.off #dot{background:#c0392b}
-.g{display:grid;gap:6px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
-button{border:0;border-radius:11px;background:#262b35;color:#f2f2f2;font-size:15px;font-weight:600;padding:11px 2px}
-button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{background:#2a4a7a}
-.l{font-size:11px;color:#8a93a3;letter-spacing:.05em;text-transform:uppercase}
-.m{display:flex;gap:6px}.m input{flex:1;min-width:0;border:0;border-radius:11px;background:#1a1d24;color:#fff;font-size:16px;padding:0 12px;height:42px}
-#kno{min-width:0;border:0;border-radius:11px;background:#1a1d24;color:#fff;font-size:17px;text-align:center;padding:0 4px}
-#k.a{background:#1d6b42}
-#alt{margin-top:auto;display:grid;grid-template-columns:1fr 70px 70px;gap:6px}
-#kp{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:7}
-#kp .in{background:#1a1d24;width:100%;border-radius:18px 18px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
-#pad{height:150px;border-radius:12px;background:#262b35;display:flex;align-items:center;justify-content:center;color:#8a93a3;font-size:14px;touch-action:none}
-#msg{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+:root{--bg:#0a0d12;--s1:#121821;--s2:#1a2230;--ln:#263145;--tx:#eef2f7;--mu:#7d8aa0;--ac:#2ad4c0;--gn:#22b573;--rd:#e5484d;--am:#f5a524}
+body{background:radial-gradient(120% 60% at 50% 0%,#14202e 0%,var(--bg) 60%);color:var(--tx);font-family:-apple-system,system-ui,"Segoe UI",sans-serif;padding:max(10px,env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.l{font-size:10px;letter-spacing:.16em;color:var(--mu);text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px}.l::after{content:"";flex:1;height:1px;background:var(--ln)}
+#st{position:relative;background:var(--s1);border:1px solid var(--ln);padding:11px 14px 11px 18px;display:flex;justify-content:space-between;align-items:center;min-height:64px}
+#st::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mu)}#st.on::before{background:var(--ac)}#st.off::before{background:var(--rd)}
+#st b{font-size:20px;letter-spacing:.01em;display:block}#st span{font-size:12px;color:var(--mu);display:block;margin-top:3px}
+#dot{width:12px;height:12px;border-radius:50%;background:#555}.on #dot{background:var(--ac);box-shadow:0 0 0 4px #2ad4c01f,0 0 12px var(--ac)}.off #dot{background:var(--rd)}
+.g{display:grid;gap:6px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+button{border:1px solid var(--ln);border-radius:0;background:var(--s2);color:var(--tx);font-size:14px;font-weight:600;padding:0 4px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit}
+button:active{filter:brightness(1.4);transform:translateY(1px)}
+.seg{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:0;border:1px solid var(--ln)}.seg button{border:0;border-right:1px solid var(--ln);min-height:46px;font-size:16px;background:var(--s1)}.seg button:last-child{border-right:0}.seg #sz{background:var(--s2);font-size:13px}
+.tile{flex-direction:column;min-height:62px;font-size:12px;gap:5px;background:var(--s1)}
+.tile.gr{border-color:#1b6e4a;color:#5fe3a1}.tile.rd{border-color:#7a2a2d;color:#ff8a8e}.tile.ac{border-color:#1f6b63;color:var(--ac)}
+.m{display:flex}.m input,#kno,#yi{flex:1;min-width:0;border:1px solid var(--ln);border-radius:0;background:var(--s1);color:#fff;font-size:16px;padding:0 12px;height:44px;font-family:inherit;outline:0}.m input:focus,#kno:focus,#yi:focus{border-color:var(--ac)}
+.pri{background:var(--ac);color:#04201c;border-color:var(--ac);font-weight:800;letter-spacing:.04em}
+.wide{min-height:48px;background:var(--s1);border-color:#1f6b63;color:var(--ac);letter-spacing:.04em}
+.kb{aspect-ratio:1;flex-direction:column;font-size:38px;font-weight:300;gap:0;background:var(--s1)}.kb small{font-size:11px;letter-spacing:.14em;color:var(--mu);font-weight:700;text-transform:uppercase}
+#alt{margin-top:auto;display:grid;grid-template-columns:1fr 64px 92px;gap:6px}
+#k{background:var(--s1);color:var(--mu);font-size:13px;letter-spacing:.06em;text-transform:uppercase}#k.a{background:#2b1c05;border-color:var(--am);color:var(--am)}
+.ic{background:var(--s1);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#msg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000d;border:1px solid var(--ln);padding:8px 14px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 #ov{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
-#ov img{max-width:96%;max-height:75%;border-radius:8px}#ov .t{color:#8a93a3;font-size:15px}
-#pk{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:6}
-#pk .in{background:#1a1d24;width:100%;border-radius:18px 18px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
-#pk .h{font-size:16px;font-weight:700;margin-bottom:2px}
-.c.s{background:#8e2b20;color:#fff}.c.s::before{content:"✓ "}
-.sq{padding:0;font-size:14px}
-.kb{aspect-ratio:1;font-size:20px}
+#ov img{max-width:96%;max-height:75%;border:1px solid var(--ln)}#ov .t{color:var(--mu);font-size:14px}
+#pk,#kp{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:6}#kp{z-index:7}
+#pk .in,#kp .in{background:var(--s1);border-top:2px solid var(--ac);width:100%;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:800}
+.c.s{background:#2b1c05;border-color:var(--am);color:var(--am)}.c.s::before{content:"✓"}
+#pl button{min-height:52px}
+.dp{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:6px;justify-content:center}
+.dp button{border-radius:50%;min-height:0;font-size:20px}.dp .ok{background:var(--ac);color:#04201c;border-color:var(--ac);font-weight:800;font-size:16px}
+#pad{height:96px;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);border:1px dashed var(--ln);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.08em;touch-action:none;text-transform:uppercase}
 </style></head><body>
 <div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><div id="dot"></div></div>
 <div class="l">Ses</div>
-<div class="g g5"><button onclick="c('ses','-5')">−5</button><button onclick="c('ses','-1')">−1</button><button id="sz" onclick="mut()">Sessiz</button><button onclick="c('ses','+1')">+1</button><button onclick="c('ses','+5')">+5</button></div>
+<div class="seg"><button onclick="c('ses','-5')">−5</button><button onclick="c('ses','-1')">−1</button><button id="sz" onclick="mut()">Sessiz</button><button onclick="c('ses','+1')">+1</button><button onclick="c('ses','+5')">+5</button></div>
 <div class="l">Güç ve ekran</div>
-<div class="g g4"><button class="gr" onclick="c('ac')">TV aç</button><button class="r" onclick="c('kapat')">TV kapat</button><button class="b" onclick="shot()">Görüntü</button><button class="r" onclick="c('uygkapat',cur)">Uyg. kapat</button></div>
+<div class="g g4"><button id="pw" class="tile gr" style="grid-column:span 2" onclick="c(tvOn?'kapat':'ac')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span id="pwt">TV aç</span></button><button class="tile ac" onclick="shot()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="5" width="18" height="12"/><path d="M8 21h8M12 17v4"/></svg>Görüntü</button><button class="tile" onclick="c('uygkapat',cur)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 5l14 14M19 5L5 19"/></svg>Açık uyg. kapat</button></div>
 <div class="l">Mesaj</div>
 <div class="m"><input id="mi" placeholder="Ekrana yazı…" enterkeyhint="send"></div>
-<div class="g g2"><button class="b" onclick="ms('mesaj')">Yazı gönder (küçük, kendiliğinden kapanır)</button><button class="b" onclick="ms('uyari')">Pencere gönder (Tamam'a basılana kadar durur)</button></div>
+<div class="g g2"><button class="ic" onclick="ms('mesaj')">Küçük yazı</button><button class="ic" onclick="ms('uyari')">Pencere</button></div>
 <div class="l">Uygulama</div>
-<button class="b" onclick="pkAc('ac')">Uygulama aç (tüm programlar)</button>
+<button class="wide" onclick="pkAc('ac')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>UYGULAMA AÇ</button>
 <div class="l">Canlı TV kanal</div>
-<div class="g" style="grid-template-columns:1fr 70px 58px"><input id="kno" inputmode="numeric" pattern="[0-9]*" placeholder="No gir" enterkeyhint="go" style="height:46px"><button class="b" onclick="kg()">Git</button><button class="sq" onclick="pkAc('kanal')">★</button></div>
-<div class="g g2" style="width:250px;margin:0 auto"><button class="sq kb" onclick="c('kanal','-')">Kanal −</button><button class="sq kb" onclick="c('kanal','+')">Kanal +</button></div>
-<div id="alt"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit: …</button><button class="b sq" id="ks" onclick="pkAc('kilit')">Seç</button><button class="sq" onclick="$('kp').style.display='flex'">Kumanda</button></div>
+<div style="display:grid;grid-template-columns:1fr 78px 56px;gap:6px"><input id="kno" inputmode="numeric" pattern="[0-9]*" placeholder="Kanal no" enterkeyhint="go"><button class="pri" onclick="kg()">GİT</button><button class="ic" style="font-size:22px;color:var(--am)" onclick="pkAc('kanal')">★</button></div>
+<div class="g g2" style="width:252px;margin:0 auto"><button class="kb" onclick="c('kanal','-')">−<small>Kanal</small></button><button class="kb" onclick="c('kanal','+')">+<small>Kanal</small></button></div>
+<div id="alt"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit</button><button class="ic" id="ks" onclick="pkAc('kilit')">Seç</button><button class="ic" onclick="$('kp').style.display='flex'">Kumanda</button></div>
 <div id="kp" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="h">Kumanda</div>
 <div class="m"><input id="yi" placeholder="TV klavyesine yaz…" enterkeyhint="send"></div>
-<div class="g g3"><button class="b" onclick="yz()">Yaz</button><button onclick="c('sil','1')">Sil</button><button onclick="c('enter')">Enter</button></div>
-<div class="g g3"><button class="sq" style="visibility:hidden">.</button><button onclick="c('tus','UP')">▲</button><button onclick="c('tus','HOME')">Ana</button></div>
-<div class="g g3"><button onclick="c('tus','LEFT')">◀</button><button class="b" onclick="c('tus','ENTER')">OK</button><button onclick="c('tus','RIGHT')">▶</button></div>
-<div class="g g3"><button onclick="c('tus','BACK')">Geri</button><button onclick="c('tus','DOWN')">▼</button><button onclick="c('tikla')">Tıkla</button></div>
-<div id="pad">Fare: parmağını sürükle, dokun = tıkla</div>
-<button class="b" onclick="$('kp').style.display='none'">Kapat</button></div></div>
+<div class="g g3"><button class="pri" onclick="yz()">YAZ</button><button onclick="c('sil','1')">Sil</button><button onclick="c('enter')">Enter</button></div>
+<div class="dp"><span></span><button onclick="c('tus','UP')">▲</button><span></span><button onclick="c('tus','LEFT')">◀</button><button class="ok" onclick="c('tus','ENTER')">OK</button><button onclick="c('tus','RIGHT')">▶</button><span></span><button onclick="c('tus','DOWN')">▼</button><span></span></div>
+<div class="g g3"><button onclick="c('tus','BACK')">Geri</button><button onclick="c('tus','HOME')">Ana</button><button onclick="c('tikla')">Tıkla</button></div>
+<div id="pad">Fare · sürükle · dokun = tıkla</div>
+<button onclick="$('kp').style.display='none'">Kapat</button></div></div>
 <div id="msg"></div>
 <div id="ov" onclick="this.style.display='none'"><div class="t" id="ot">Ekran görüntüsü alınıyor…</div><img id="oi" alt=""></div>
-<div id="pk" onclick="if(event.target===this)pkKapat()"><div class="in"><div class="h" id="ph"></div><div class="g g3" id="pl"></div><button class="b" id="pb" onclick="pkKapat()">Bitti</button></div></div>
+<div id="pk" onclick="if(event.target===this)pkKapat()"><div class="in"><div class="h" id="ph"></div><div class="g g3" id="pl"></div><button class="pri" id="pb" onclick="pkKapat()">BİTTİ</button></div></div>
 <script>
 var H={};try{H=JSON.parse(atob(location.hash.slice(1)))}catch(e){}
-var K=H.k,Dt=H.d,cur='',kil=false,mute=false,sel={},mod='';
+var tvOn=false,K=H.k,Dt=H.d,cur='',kil=false,mute=false,sel={},mod='';
 var AP=[['youtube','YouTube'],['tarayici','Tarayıcı'],['netflix','Netflix'],['prime','Prime'],['disney','Disney+'],['spotify','Spotify'],['hbo','HBO Max'],['tod','TOD'],['iptv','IPTV'],['oyun','Oyun'],['appletv','Apple TV'],['tvplus','TV+']];
 function $(i){return document.getElementById(i)}
 function toast(s){var m=$('msg');m.textContent=s;m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){m.style.opacity=0},1600)}
@@ -85,12 +91,12 @@ function kk(n){$('pk').style.display='none';c('kanal',n)}
 function op(k){$('pk').style.display='none';if(k==='ana')c('ana');else c('uygulama',k)}
 function tg(k){sel[k]=!sel[k];pkAc('kilit')}
 function pkKapat(){$('pk').style.display='none';if(mod==='kilit'){var l=AP.filter(function(a){return sel[a[0]]}).map(function(a){return a[0]});c('kilit','uygulamalar '+l.join(' '))}mod=''}
-function show(d){var s=$('st');s.className=d.acik?'on':'off';
+function show(d){var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pwt').textContent=tvOn?'TV kapat':'TV aç';$('pw').className='tile '+(tvOn?'rd':'gr');
  if(!d.acik){$('t1').textContent='TV kapalı';$('t2').textContent='Yenilemek için dokun'}
  else{cur=d.uyg||'';$('t1').textContent='TV açık · '+(d.uygAd||'?');$('t2').textContent='Ses '+d.ses+(d.sessiz?' (sessiz)':'')+' · '+cur}
  mute=!!d.sessiz;$('sz').textContent=mute?'Sesi aç':'Sessiz';
- kil=!!d.kilit;var k=$('k');k.textContent='Kilit: '+(kil?'AÇIK (kapat)':'kapalı (aç)');k.className=kil?'a':'';
- if(d.engel&&mod!=='kilit'){sel={};d.engel.forEach(function(x){sel[x]=true});$('ks').textContent='Seç ('+d.engel.length+')'}}
+ kil=!!d.kilit;var k=$('k');k.textContent=kil?'Kilit açık · kapat':'Kilit kapalı · aç';k.className=kil?'a':'';
+ if(d.engel&&mod!=='kilit'){sel={};d.engel.forEach(function(x){sel[x]=true});$('ks').textContent='Seç '+d.engel.length}}
 function ev(){if(!Dt)return;var es=new EventSource('https://ntfy.sh/'+Dt+'/sse?since=12h');
  es.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.event!=='message')return;
   if(m.attachment&&m.attachment.url){$('oi').src=m.attachment.url;$('oi').style.display='block';$('ot').textContent='Dokun, kapat';return}
