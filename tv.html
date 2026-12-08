@@ -21,8 +21,8 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 .wide{min-height:48px;background:var(--s1);border-color:#1f6b63;color:var(--ac);letter-spacing:.04em}
 .kb{border-radius:50%;aspect-ratio:1;flex-direction:column;font-size:38px;font-weight:300;gap:0;background:var(--s1)}.kb small{font-size:11px;letter-spacing:.14em;color:var(--mu);font-weight:700;text-transform:uppercase}
 #alt{margin-top:auto;display:flex;justify-content:flex-end;gap:6px}
-.sqb{width:46px;min-height:46px;padding:0;position:relative}.sqb small{position:absolute;top:2px;right:4px;font-size:10px;color:var(--am);font-weight:800}
-.pwb{border-radius:22px;min-height:38px;padding:0 18px;font-size:13px;font-weight:800;letter-spacing:.04em;flex:0 0 auto}.pwb.gr{background:#12402c;border-color:var(--gn);color:#6ff0b0}.pwb.rd{background:#4a1518;border-color:var(--rd);color:#ff9a9d}
+.sqb svg{width:26px;height:26px}.sqb{width:55px;min-height:55px;padding:0;position:relative}.sqb small{position:absolute;top:2px;right:4px;font-size:10px;color:var(--am);font-weight:800}
+.pwb{border-radius:50%;width:46px;height:46px;min-height:46px;padding:0;font-size:13px;font-weight:800;letter-spacing:.04em;flex:0 0 auto}.pwb.gr{background:#12402c;border-color:var(--gn);color:#6ff0b0}.pwb.rd{background:#4a1518;border-color:var(--rd);color:#ff9a9d}
 #k{background:var(--s1);color:var(--mu);font-size:13px;letter-spacing:.06em;text-transform:uppercase}#k.a{background:#2b1c05;border-color:var(--am);color:var(--am)}
 .ic{background:var(--s1);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 #msg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000d;border:1px solid var(--ln);padding:8px 14px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
@@ -37,7 +37,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 .dp button{border-radius:50%;min-height:0;font-size:20px}.dp .ok{background:var(--ac);color:#04201c;border-color:var(--ac);font-weight:800;font-size:16px}
 #pad{height:96px;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);border:1px dashed var(--ln);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.08em;touch-action:none;text-transform:uppercase;user-select:none;-webkit-user-select:none;cursor:crosshair}
 </style></head><body>
-<div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><button id="pw" class="pwb gr" onclick="event.stopPropagation();c(tvOn?'kapat':'ac')"><span id="pwt">TV aç</span></button></div>
+<div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><button id="pw" class="pwb gr" onclick="event.stopPropagation();c(tvOn?'kapat':'ac')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></div>
 <div class="l">Ses</div>
 <div class="seg"><button onclick="c('ses','-5')">−5</button><button onclick="c('ses','-1')">−1</button><button id="sz" onclick="mut()">Sessiz</button><button onclick="c('ses','+1')">+1</button><button onclick="c('ses','+5')">+5</button></div>
 <div class="l">Güç ve ekran</div>
@@ -95,7 +95,7 @@ function kk(n){$('pk').style.display='none';c('kanal',n)}
 function op(k){$('pk').style.display='none';if(k==='ana')c('ana');else c('uygulama',k)}
 function tg(k){sel[k]=!sel[k];pkAc('kilit')}
 function pkKapat(){$('pk').style.display='none';if(mod==='kilit'){var l=AP.filter(function(a){return sel[a[0]]}).map(function(a){return a[0]});c('kilit','uygulamalar '+l.join(' '));c('kilit',l.length?'ac':'kapa')}mod=''}
-function show(d){var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pwt').textContent=tvOn?'TV kapat':'TV aç';$('pw').className='pwb '+(tvOn?'rd':'gr');
+function show(d){var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw').title=tvOn?'TV kapat':'TV aç';$('pw').className='pwb '+(tvOn?'rd':'gr');
  if(!d.acik){$('t1').textContent='TV kapalı';$('t2').textContent='Yenilemek için dokun'}
  else{cur=d.uyg||'';$('t1').textContent='TV açık · '+(d.uygAd||'?');$('t2').textContent='Ses '+d.ses+(d.sessiz?' (sessiz)':'')+' · '+cur}
  mute=!!d.sessiz;$('sz').textContent=mute?'Sesi aç':'Sessiz';
