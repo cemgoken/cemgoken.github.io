@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TV"><title>TV</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden}
+body{background:#0f1115;color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+#st{background:#1a1d24;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;min-height:64px}
+#st b{font-size:20px}#st span{font-size:14px;color:#8a93a3;display:block;margin-top:3px}
+#dot{width:14px;height:14px;border-radius:50%;background:#555}.on #dot{background:#1f9d55}.off #dot{background:#c0392b}
+.g{display:grid;gap:8px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+button{border:0;border-radius:12px;background:#262b35;color:#f2f2f2;font-size:16px;font-weight:600;padding:14px 4px}
+button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{background:#2a4a7a}
+.l{font-size:12px;color:#8a93a3;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+.m{display:flex;gap:8px}.m input{flex:1;min-width:0;border:0;border-radius:12px;background:#1a1d24;color:#fff;font-size:16px;padding:0 12px}
+.m button{padding:14px 18px}#k.a{background:#1d6b42}
+#msg{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s}
+</style></head><body>
+<div id="st" class="off"><div><b id="t1">Bağlanıyor…</b><span id="t2"></span></div><div id="dot"></div></div>
+<div class="l">Ses</div>
+<div class="g g3"><button onclick="c('ses','-5')">Ses −</button><button onclick="c('sessiz','ac')">Sessiz</button><button onclick="c('ses','+5')">Ses +</button></div>
+<div class="g g2"><button onclick="c('sessiz','kapa')">Sesi aç</button><button onclick="c('durum')">Yenile</button></div>
+<div class="l">Güç</div>
+<div class="g g2"><button class="gr" onclick="c('ac')">TV'yi aç</button><button class="r" onclick="c('kapat')">TV'yi kapat</button></div>
+<div class="l">Mesaj</div>
+<div class="m"><input id="mi" placeholder="Ekrana yazı…" enterkeyhint="send"><button class="b" onclick="ms()">Gönder</button></div>
+<div class="l">Uygulama aç</div>
+<div class="g g3">
+<button onclick="c('uygulama','youtube')">YouTube</button><button onclick="c('uygulama','netflix')">Netflix</button><button onclick="c('uygulama','tarayici')">Tarayıcı</button>
+<button onclick="c('uygulama','prime')">Prime</button><button onclick="c('uygulama','disney')">Disney+</button><button onclick="c('uygulama','spotify')">Spotify</button>
+<button onclick="c('ana')">Ana ekran</button><button onclick="c('uygulama','canli')">Canlı TV</button><button class="r" onclick="c('uygkapat',cur)">Açığı kapat</button></div>
+<div class="l">Kilit (YouTube + Tarayıcı)</div>
+<div class="g g2"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit: …</button><button onclick="c('kilit','uygulamalar youtube tarayici')">Kilit listesi: YT+Tarayıcı</button></div>
+<div id="msg"></div>
+<script>
+var H={};try{H=JSON.parse(atob(location.hash.slice(1)))}catch(e){}
+var K=H.k,Dt=H.d,cur='',kil=false;
+function $(i){return document.getElementById(i)}
+function toast(s){var m=$('msg');m.textContent=s;m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){m.style.opacity=0},1600)}
+function c(cmd,a){if(!K){toast('Bağlantı bilgisi yok');return}
+ fetch('https://ntfy.sh/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).then(function(){toast('Gönderildi')}).catch(function(){toast('Gönderilemedi')})}
+function ms(){var v=$('mi').value.trim();if(!v)return;c('mesaj',v);$('mi').value=''}
+$('mi').addEventListener('keydown',function(e){if(e.key==='Enter')ms()});
+function show(d){var s=$('st');s.className=d.acik?'on':'off';
+ if(!d.acik){$('t1').textContent='TV kapalı';$('t2').textContent=''}
+ else{cur=d.uyg||'';$('t1').textContent='TV açık · '+(d.uygAd||'?');$('t2').textContent='Ses '+d.ses+(d.sessiz?' (sessiz)':'')}
+ kil=!!d.kilit;var k=$('k');k.textContent='Kilit: '+(kil?'AÇIK':'kapalı');k.className=kil?'a':''}
+function ev(){if(!Dt)return;var es=new EventSource('https://ntfy.sh/'+Dt+'/sse?since=12h');
+ es.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.event==='message')show(JSON.parse(m.message))}catch(x){}};
+ es.onerror=function(){}}
+ev();if(K)c('durum');
+document.addEventListener('visibilitychange',function(){if(!document.hidden)c('durum')});
+</script></body></html>
