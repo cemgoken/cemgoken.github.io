@@ -58,6 +58,32 @@ h2{margin:24px 0 10px;font-size:15px;color:#A8968A}
 footer{padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#8F7C6B}
 @media(min-width:760px){.w{max-width:980px}ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.feat{height:320px}}
 .two{display:flex;gap:6px;flex:none}.two .btn{min-width:84px;font-size:14px}.md .two{width:100%}.md .two .btn{flex:1}
+
+/* YENI STIL (8 Ara 2026): yelpaze galeri, magaza durumu, diger oyunlar */
+.ov{background:rgba(8,5,3,.5);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);align-items:flex-end;padding:10px}
+@media(min-width:560px){.ov{align-items:center}}
+.md{max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.md::-webkit-scrollbar{display:none}
+.gal{flex:none;padding:52px 0 26px;background:radial-gradient(120% 90% at 50% 35%,#3a2616,#0B0805)}
+.trk{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:auto}
+.trk .sp{flex:none;width:0}
+.trk img{flex:none;width:auto;height:min(46dvh,430px);max-width:none;margin:0 -16px;border-radius:14px;object-fit:contain;scroll-snap-align:center;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .12s linear,opacity .12s linear}
+.swp{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;font-weight:700;color:#F6B24A;pointer-events:none;text-shadow:0 1px 6px #000;transition:opacity .4s}
+.swp.off{opacity:0}
+.dots{bottom:10px}
+.btn.off.rev{background:#35260F;color:#F6B24A}
+.stat{display:flex;gap:8px}
+.pl{flex:1;display:flex;flex-direction:column;gap:3px;font-size:12px;color:#A8968A;background:#2E2117;border-radius:10px;padding:9px 11px}
+.pl svg{width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:5px}
+.pl b{font-size:13px;display:flex;align-items:center;gap:6px}
+.pl b::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.pl.live b{color:#7BD88F}.pl.rev b{color:#F6B24A}.pl.soon b{color:#8F7C6B}
+.oth h3{margin:6px 0 8px;font-size:13px;color:#A8968A;font-weight:700}
+.ostr{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.ostr::-webkit-scrollbar{display:none}
+.ostr button{flex:none;width:64px;background:none;border:0;padding:0;color:#D9C9B7;font:inherit;text-align:center;cursor:pointer}
+.ostr img{width:60px;height:60px;border-radius:14px;display:block;margin:0 auto 5px}
+.ostr span{display:block;font-size:11px;line-height:1.2;max-height:2.4em;overflow:hidden}
 </style>
 </head>
 <body>
@@ -102,8 +128,8 @@ const D={
 'alti-yuz-yil':[['1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],['From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]],
 'top-of-the-class':[['Gökkuşağı Büyü Okulu’nda ders, mini oyun ve arkadaşlarla okul hayatı.',['Büyü okulu','Mini oyunlar','Arkadaşlar']],['School life at the Rainbow School of Magic: lessons, mini-games and friends.',['Magic school','Mini-games','Friends']]]};
 const N={'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
-const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz'},
-en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free'}};
+const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz',live:'Yayında',rev:'Onay aşamasında',more:'Diğer oyunlar',swp:'Kaydırarak diğer görselleri gör ›'},
+en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free',live:'Live',rev:'In review',more:'More games',swp:'Swipe for more screenshots ›'}};
 let REF='';try{const q=new URLSearchParams(location.search).get('k'),r=document.referrer||'';REF=q||(/instagram/.test(r)?'ig':/youtube|youtu\.be/.test(r)?'yt':/tiktok/.test(r)?'tt':/facebook|fb\.me/.test(r)?'fb':/google\./.test(r)?'google':/whatsapp|wa\.me/.test(r)?'whatsapp':/cemgoken\.github\.io/.test(r)?'':r?'site':'direkt');if(REF&&!sessionStorage.getItem('say')){sessionStorage.setItem('say',1);fetch('https://cem-sosyal.cemgoken.workers.dev/say?k='+encodeURIComponent(REF),{mode:'no-cors',keepalive:true})}}catch(e){}
 const tag=u=>!u||!REF?u:u+(u.includes('?')?'&':'?')+(u.includes('apple.com')?'ct='+REF:'referrer='+encodeURIComponent('utm_source='+REF+'&utm_medium=bio'));
 const ua=navigator.userAgent;
@@ -111,9 +137,12 @@ const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navig
 const isAnd=/Android/i.test(ua);
 let L=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
 const desk=!isIOS&&!isAnd;
+const S={'spaghetti-engineer':{ap:1}};/* onay asamasindaki magaza: {ap:1} App Store, {gp:1} Google Play. Yayina girince kendiliginden 'Yayinda' olur */
+const st=(g,pl)=>(pl==='ap'?g[3]:g[4])?'live':(S[g[0]]&&S[g[0]][pl]?'rev':'soon');
+const lbl=(s,t)=>s==='live'?t.live:s==='rev'?t.rev:t.soon;
 function btns(g,t,big){
- if(!desk){const u=isIOS?g[3]:g[4],ic=isIOS?AP:GP;return u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener">${ic}${t.dl}</a>`:`<span class="btn off">${t.soon}</span>`}
- const one=(u,ic)=>u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.dl}</a>`:`<span class="btn off" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.soon}</span>`;
+ if(!desk){const u=isIOS?g[3]:g[4],ic=isIOS?AP:GP;return u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,isIOS?'ap':'gp')}">${lbl(st(g,isIOS?'ap':'gp'),t)}</span>`}
+ const one=(u,ic)=>u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,ic===AP?'ap':'gp')}" title="${ic===AP?'App Store':'Google Play'}">${ic}${lbl(st(g,ic===AP?'ap':'gp'),t)}</span>`;
  return `<span class="two">${one(g[3],AP)}${one(g[4],GP)}</span>`}
 function render(){
  const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x;
@@ -135,16 +164,24 @@ function closeM(){document.getElementById('ov').classList.remove('on');document.
 function openM(k){
  const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x,g=G.find(x=>x[0]===k),d=D[k][L==='tr'?0:1];
  const u=isIOS?g[3]:isAnd?g[4]:(g[3]||g[4]),ic=isIOS?AP:isAnd?GP:(g[3]?AP:GP);
- document.getElementById('md').innerHTML=`<button class="x" aria-label="Kapat">×</button><div class="gal"><div class="trk" id="trk">${(N[k]?Array.from({length:N[k]},(_,i)=>`g/${k}/${L}_${i+1}.jpg`):[`img2/n-${k}-${L}.jpg`]).map((src,i)=>`<img src="${src}" alt="" ${i?'loading="lazy"':''}>`).join('')}</div><button class="ar l" aria-label="Önceki">‹</button><button class="ar r" aria-label="Sonraki">›</button><div class="dots" id="dots">${Array.from({length:N[k]||1},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div><div class="in"><div class="hd"><img src="img2/i-${k}.jpg" alt=""><span><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></div><p>${d[0]}</p><div class="chips">${d[1].map(c=>`<span>${c}</span>`).join('')}</div>${btns(g,t)}</div>`;
+ document.getElementById('md').innerHTML=`<button class="x" aria-label="Kapat">×</button><div class="gal"><div class="trk" id="trk">${(N[k]?Array.from({length:N[k]},(_,i)=>`g/${k}/${L}_${i+1}.jpg`):[`img2/n-${k}-${L}.jpg`]).map((src,i)=>`<img src="${src}" alt="">`).join('')}</div><button class="ar l" aria-label="Önceki">‹</button><button class="ar r" aria-label="Sonraki">›</button><div class="swp" id="swp">${t.swp}</div><div class="dots" id="dots">${Array.from({length:N[k]||1},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div><div class="in"><div class="hd"><img src="img2/i-${k}.jpg" alt=""><span><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></div><p>${d[0]}</p><div class="chips">${d[1].map(c=>`<span>${c}</span>`).join('')}</div>${btns(g,t)}<div class="stat"><span class="pl ${st(g,'ap')}">${AP}App Store<b>${lbl(st(g,'ap'),t)}</b></span><span class="pl ${st(g,'gp')}">${GP}Google Play<b>${lbl(st(g,'gp'),t)}</b></span></div><div class="oth"><h3>${t.more}</h3><div class="ostr">${G.filter(x=>x[0]!==k&&D[x[0]]).map(x=>`<button data-o="${x[0]}"><img src="img2/i-${x[0]}.jpg" alt=""><span>${nm(x[1])}</span></button>`).join('')}</div></div></div>`;
  document.getElementById('ov').classList.add('on');document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
  document.querySelector('#md .x').onclick=closeM;
  const trk=document.getElementById('trk'),ds=[...document.querySelectorAll('#dots i')],md=document.getElementById('md');
  const go=d=>trk.scrollBy({left:d*trk.clientWidth,behavior:'smooth'});
  md.querySelector('.ar.l').onclick=()=>go(-1);md.querySelector('.ar.r').onclick=()=>go(1);
- trk.onscroll=()=>{const i=Math.round(trk.scrollLeft/trk.clientWidth);ds.forEach((d,j)=>d.classList.toggle('on',j===i))};
+ const ims=[...trk.querySelectorAll('img')];
+ const fan=()=>{const c=trk.scrollLeft+trk.clientWidth/2;let best=0,bd=1e9;ims.forEach((im,j)=>{const w=im.offsetWidth||200,m=im.offsetLeft+w/2,t=(m-c)/(w*.85),a=Math.min(Math.abs(t),1.6);if(Math.abs(m-c)<bd){bd=Math.abs(m-c);best=j}im.style.transform=`translateX(${-t*10}px) scale(${1-Math.min(a,1)*.12}) rotate(${Math.max(-1.6,Math.min(1.6,t))*3.2}deg)`;im.style.opacity=1-Math.min(a,1)*.4;im.style.zIndex=20-Math.round(a*5)});ds.forEach((d,j)=>d.classList.toggle('on',j===best));return best};
+ const pad=()=>{const w=(ims[0]&&ims[0].offsetWidth)||0;if(!w)return;const p=Math.max(0,(trk.clientWidth-w)/2+16);trk.querySelectorAll('.sp').forEach(s=>s.style.width=p+'px');fan()};
+ trk.insertAdjacentHTML('afterbegin','<i class="sp"></i>');trk.insertAdjacentHTML('beforeend','<i class="sp"></i>');
+ ims.forEach(im=>{if(im.complete)pad();else im.addEventListener('load',pad,{once:true})});pad();setTimeout(pad,300);setTimeout(pad,900);
+ let moved=false;trk.onscroll=()=>{const b=fan();if(b>0||trk.scrollLeft>40){if(!moved){moved=true;const s=document.getElementById('swp');if(s)s.classList.add('off')}}};
+ /* acilista kucuk bir kaydirma ipucu: ilk gorsel hafifce saga kayip geri gelir */
+ if(ims.length>1)setTimeout(()=>{if(moved)return;trk.style.scrollSnapType='none';trk.scrollTo({left:trk.scrollLeft+70,behavior:'smooth'});setTimeout(()=>{trk.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>{trk.style.scrollSnapType=''},500)},520)},1100);
+ md.querySelectorAll('.ostr button').forEach(b=>b.onclick=()=>{md.scrollTop=0;openM(b.dataset.o)});
  let y0=null,x0=0,dy=0,dik=null;
  md.ontouchstart=e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;dik=null;md.style.transition='none'};
- md.addEventListener('touchmove',e=>{if(y0===null)return;const ddy=e.touches[0].clientY-y0,ddx=e.touches[0].clientX-x0;if(dik===null&&(Math.abs(ddy)>8||Math.abs(ddx)>8))dik=Math.abs(ddy)>Math.abs(ddx);if(dik){dy=ddy;md.style.transform=`translateY(${dy}px)`;e.preventDefault()}},{passive:false});
+ md.addEventListener('touchmove',e=>{if(y0===null)return;const ddy=e.touches[0].clientY-y0,ddx=e.touches[0].clientX-x0;if(dik===null&&(Math.abs(ddy)>8||Math.abs(ddx)>8))dik=Math.abs(ddy)>Math.abs(ddx);if(dik&&md.scrollTop<=0&&ddy>0){dy=ddy;md.style.transform=`translateY(${dy}px)`;e.preventDefault()}},{passive:false});
  md.ontouchend=()=>{md.style.transition='';if(dik&&Math.abs(dy)>110){md.style.transform=`translateY(${dy>0?'100vh':'-100vh'})`;setTimeout(()=>{closeM();md.style.transform=''},180)}else md.style.transform='';y0=null};
 }
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)openM(b.dataset.k)});
@@ -158,7 +195,7 @@ const ap=()=>{const sc=document.createElement('script');sc.src='https://itunes.a
 const gp=async()=>{try{const r=await fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'});if(!r.ok)return;const d=await r.json();let ch=false;G.forEach(g=>{if(!(g[0] in d))return;const u=d[g[0]]||'';if(g[4]!==u){g[4]=u;ch=true}});if(ch)render()}catch(e){}};
 const both=()=>{ap();gp()};setTimeout(both,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)both()});setInterval(both,600000);
 /* kendini güncelle: yeni sürüm yüklenince sayfa kendiliğinden yenilenir */
-{const VER='20261206-2310';
+{const VER='20261208-2200';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
