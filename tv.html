@@ -13,6 +13,76 @@ button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{backgro
 .l{font-size:11px;color:#8a93a3;letter-spacing:.05em;text-transform:uppercase}
 .m{display:flex;gap:6px}.m input{flex:1;min-width:0;border:0;border-radius:11px;background:#1a1d24;color:#fff;font-size:16px;padding:0 12px}
 .c{font-size:13px;padding:9px 2px}.c.s{background:#8e2b20;color:#fff}
+#k.a{background:#1d6b42}#kno{min-width:0;border:0;border-radius:11px;background:#1a1d24;color:#fff;font-size:17px;text-align:center;padding:0 4px}
+#msg{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+#ov{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
+#ov img{max-width:96%;max-height:75%;border-radius:8px}#ov .t{color:#8a93a3;font-size:15px}
+</style></head><body>
+<div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><div id="dot"></div></div>
+<div class="l">Ses</div>
+<div class="g g5"><button onclick="c('ses','-5')">−5</button><button onclick="c('ses','-1')">−1</button><button id="sz" onclick="mut()">Sessiz</button><button onclick="c('ses','+1')">+1</button><button onclick="c('ses','+5')">+5</button></div>
+<div class="l">Güç ve ekran</div>
+<div class="g g4"><button class="gr" onclick="c('ac')">TV aç</button><button class="r" onclick="c('kapat')">TV kapat</button><button class="b" onclick="shot()">Görüntü</button><button class="r" onclick="c('uygkapat',cur)">Uyg. kapat</button></div>
+<div class="l">Mesaj</div>
+<div class="m"><input id="mi" placeholder="Ekrana yazı…" enterkeyhint="send"></div>
+<div class="g g2"><button class="b" onclick="ms('mesaj')">Yazı gönder (küçük, kendiliğinden kapanır)</button><button class="b" onclick="ms('uyari')">Pencere gönder (Tamam'a basılana kadar durur)</button></div>
+<div class="l">Uygulama aç</div>
+<div class="g g4">
+<button onclick="c('uygulama','youtube')">YouTube</button><button onclick="c('uygulama','netflix')">Netflix</button><button onclick="c('uygulama','tarayici')">Tarayıcı</button><button onclick="c('uygulama','spotify')">Spotify</button>
+<button onclick="c('uygulama','prime')">Prime</button><button onclick="c('uygulama','disney')">Disney+</button><button class="b" onclick="c('uygulama','canli')">Canlı TV</button><button onclick="c('ana')">Ana ekran</button></div>
+<div class="l">Canlı TV kanal</div>
+<div class="g g4" style="grid-template-columns:1fr 1.2fr 1fr 1fr"><button onclick="c('kanal','-')">Kanal −</button><input id="kno" inputmode="numeric" pattern="[0-9]*" placeholder="No" enterkeyhint="go"><button class="b" onclick="kg()">Git</button><button onclick="c('kanal','+')">Kanal +</button></div>
+<div class="l">Kilit: kırmızı olanlar kilitlenir (dokunarak seç)</div>
+<div class="g g4" id="ch"></div>
+<div class="g g2"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit: …</button><button class="b" onclick="listeGonder()">Seçimi kaydet</button></div>
+<div id="msg"></div>
+<div id="ov" onclick="this.style.display='none'"><div class="t" id="ot">Ekran görüntüsü alınıyor…</div><img id="oi" alt=""></div>
+<script>
+var H={};try{H=JSON.parse(atob(location.hash.slice(1)))}catch(e){}
+var K=H.k,Dt=H.d,cur='',kil=false,mute=false,sel={};
+var AP=[['youtube','YouTube'],['tarayici','Tarayıcı'],['netflix','Netflix'],['prime','Prime'],['disney','Disney+'],['spotify','Spotify'],['hbo','HBO Max'],['tod','TOD'],['iptv','IPTV'],['oyun','Oyun'],['appletv','Apple TV'],['tvplus','TV+']];
+function $(i){return document.getElementById(i)}
+function toast(s){var m=$('msg');m.textContent=s;m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){m.style.opacity=0},1600)}
+function c(cmd,a){if(!K){toast('Bağlantı bilgisi yok');return}
+ fetch('https://ntfy.sh/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).then(function(){toast('Gönderildi')}).catch(function(){toast('Gönderilemedi')})}
+function ms(t){var v=$('mi').value.trim();if(!v)return;c(t,v);$('mi').value=''}
+function kg(){var v=$('kno').value.replace(/\D/g,'');if(v){c('kanal',v);$('kno').value=''}}
+function mut(){c('sessiz',mute?'kapa':'ac')}
+function shot(){$('ot').textContent='Ekran görüntüsü alınıyor…';$('oi').style.display='none';$('ov').style.display='flex';c('goruntu')}
+function build(){var h='';AP.forEach(function(a){h+='<button class="c'+(sel[a[0]]?' s':'')+'" onclick="tg(\''+a[0]+'\')">'+a[1]+'</button>'});$('ch').innerHTML=h}
+function tg(k){sel[k]=!sel[k];build()}
+function listeGonder(){var l=AP.filter(function(a){return sel[a[0]]}).map(function(a){return a[0]});c('kilit','uygulamalar '+l.join(' '))}
+function show(d){var s=$('st');s.className=d.acik?'on':'off';
+ if(!d.acik){$('t1').textContent='TV kapalı';$('t2').textContent='Yenilemek için dokun'}
+ else{cur=d.uyg||'';$('t1').textContent='TV açık · '+(d.uygAd||'?');$('t2').textContent='Ses '+d.ses+(d.sessiz?' (sessiz)':'')+' · '+cur}
+ mute=!!d.sessiz;$('sz').textContent=mute?'Sesi aç':'Sessiz';
+ kil=!!d.kilit;var k=$('k');k.textContent='Kilit: '+(kil?'AÇIK (kapat)':'kapalı (aç)');k.className=kil?'a':'';
+ if(d.engel){sel={};d.engel.forEach(function(x){sel[x]=true});build()}}
+function ev(){if(!Dt)return;var es=new EventSource('https://ntfy.sh/'+Dt+'/sse?since=12h');
+ es.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.event!=='message')return;
+  if(m.attachment&&m.attachment.url){$('oi').src=m.attachment.url;$('oi').style.display='block';$('ot').textContent='Dokun, kapat';return}
+  show(JSON.parse(m.message))}catch(x){}};
+ es.onerror=function(){}}
+$('kno').addEventListener('keydown',function(e){if(e.key==='Enter')kg()});
+$('mi').addEventListener('keydown',function(e){if(e.key==='Enter')ms('mesaj')});
+build();ev();if(K)c('durum');
+document.addEventListener('visibilitychange',function(){if(!document.hidden)c('durum')});
+</script></body></html>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TV"><title>TV</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden}
+body{background:#0f1115;color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif;padding:max(10px,env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
+#st{background:#1a1d24;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;min-height:58px}
+#st b{font-size:19px}#st span{font-size:14px;color:#8a93a3;display:block;margin-top:2px}
+#dot{width:14px;height:14px;border-radius:50%;background:#555}.on #dot{background:#1f9d55}.off #dot{background:#c0392b}
+.g{display:grid;gap:6px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+button{border:0;border-radius:11px;background:#262b35;color:#f2f2f2;font-size:15px;font-weight:600;padding:11px 2px}
+button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{background:#2a4a7a}
+.l{font-size:11px;color:#8a93a3;letter-spacing:.05em;text-transform:uppercase}
+.m{display:flex;gap:6px}.m input{flex:1;min-width:0;border:0;border-radius:11px;background:#1a1d24;color:#fff;font-size:16px;padding:0 12px}
+.c{font-size:13px;padding:9px 2px}.c.s{background:#8e2b20;color:#fff}
 #k.a{background:#1d6b42}
 #msg{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
 #ov{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
