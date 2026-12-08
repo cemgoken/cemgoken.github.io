@@ -141,10 +141,11 @@ let L=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
 const desk=!isIOS&&!isAnd;
 const S={'spaghetti-engineer':{ap:1}};/* onay asamasindaki magaza: {ap:1} App Store, {gp:1} Google Play. Yayina girince kendiliginden 'Yayinda' olur */
 const st=(g,pl)=>(pl==='ap'?g[3]:g[4])?'live':(S[g[0]]&&S[g[0]][pl]?'rev':'soon');
+const lbs=(s,t)=>s==='rev'?(L==='tr'?'Onayda':'Review'):lbl(s,t);
 const lbl=(s,t)=>s==='live'?t.live:s==='rev'?t.rev:t.soon;
 function btns(g,t,big){
- if(!desk){const u=isIOS?g[3]:g[4],ic=isIOS?AP:GP;return u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,isIOS?'ap':'gp')}">${lbl(st(g,isIOS?'ap':'gp'),t)}</span>`}
- const one=(u,ic)=>u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,ic===AP?'ap':'gp')}" title="${ic===AP?'App Store':'Google Play'}">${ic}${lbl(st(g,ic===AP?'ap':'gp'),t)}</span>`;
+ if(!desk){const u=isIOS?g[3]:g[4],ic=isIOS?AP:GP;return u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,isIOS?'ap':'gp')}">${lbs(st(g,isIOS?'ap':'gp'),t)}</span>`}
+ const one=(u,ic)=>u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,ic===AP?'ap':'gp')}" title="${ic===AP?'App Store':'Google Play'}">${ic}${lbs(st(g,ic===AP?'ap':'gp'),t)}</span>`;
  return `<span class="two">${one(g[3],AP)}${one(g[4],GP)}</span>`}
 function render(){
  const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x;
@@ -197,7 +198,7 @@ const ap=()=>{const sc=document.createElement('script');sc.src='https://itunes.a
 const gp=async()=>{try{const r=await fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'});if(!r.ok)return;const d=await r.json();let ch=false;G.forEach(g=>{if(!(g[0] in d))return;const u=d[g[0]]||'';if(g[4]!==u){g[4]=u;ch=true}});if(ch)render()}catch(e){}};
 const both=()=>{ap();gp()};setTimeout(both,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)both()});setInterval(both,600000);
 /* kendini güncelle: yeni sürüm yüklenince sayfa kendiliğinden yenilenir */
-{const VER='20261208-2215';
+{const VER='20261208-2230';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
