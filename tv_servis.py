@@ -355,6 +355,11 @@ P.addEventListener("touchmove",function(e){e.preventDefault();var t=e.touches[0]
 if(e.touches.length>=2){sc+=dy;var k=Math.trunc(sc/6);if(k){s({c:"kaydir",x:0,y:k});sc-=k*6}}
 else{var sp=Math.hypot(dx,dy),g=1.6+Math.min(sp/10,2);ax+=dx*g;ay+=dy*g;q()}},{passive:false});
 P.addEventListener("touchend",function(e){e.preventDefault();if(e.touches.length==0){if(n==1&&mv<8&&Date.now()-t0<300)s({c:"tikla"});sc=0;n=0}},{passive:false});
+var md=false;
+P.addEventListener("mousedown",function(e){md=true;lx=e.clientX;ly=e.clientY;mv=0;t0=Date.now()});
+window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=1.6+Math.min(sp/10,2);ax+=dx*g;ay+=dy*g;q()});
+window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)s({c:"tikla"})});
+P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:e.deltaY>0?3:-3})},{passive:false});
 Array.prototype.forEach.call(document.querySelectorAll("#bar button"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
 </script></body></html>'''
 def yerel_ip():
