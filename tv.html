@@ -35,8 +35,8 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 #msg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000d;border:1px solid var(--ln);padding:8px 14px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 #ov{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
 #ov img{max-width:96%;max-height:75%;border:1px solid var(--ln)}#ov .t{color:var(--mu);font-size:14px}
-#pk,#kp{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:6}#kp{z-index:7}
-#pk .in,#kp .in{background:var(--s1);border-top:2px solid var(--ac);width:100%;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#pk,#kp,#mw{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:6}#kp{z-index:7}
+#pk .in,#kp .in,#mw .in{background:var(--s1);border-top:2px solid var(--ac);width:100%;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:800}
 .c.s{background:#2b1c05;border-color:var(--am);color:var(--am)}.c.s::before{content:"✓"}
 #pl button{min-height:52px}
@@ -49,8 +49,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 <div style="flex:1 1 0;max-height:50px;min-height:0"></div>
 <div class="gp" style="display:flex;gap:8px;justify-content:center;margin-top:20px"><button class="tile ac" style="width:84px;height:84px;min-height:0;flex:0 0 84px;font-size:11px;line-height:1.2;text-align:center;gap:6px" onclick="shot()"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="5" width="18" height="12"/><path d="M8 21h8M12 17v4"/></svg>Görüntü</button><button class="tile ac" style="width:84px;height:84px;min-height:0;flex:0 0 84px;font-size:11px;line-height:1.2;text-align:center;gap:6px" onclick="c('uygkapat',cur)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 5l14 14M19 5L5 19"/></svg>Açık uyg. kapat</button><button class="tile ac" style="width:84px;height:84px;min-height:0;flex:0 0 84px;font-size:11px;line-height:1.2;text-align:center;gap:6px" onclick="pkAc('ac')"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Uyg. aç</button></div>
 <div style="flex:1 1 0;max-height:100px;min-height:0"></div>
-<div class="m gp" style="margin-top:20px;width:75%;margin-left:auto;margin-right:auto"><input id="mi" placeholder="Ekrana yazı…" enterkeyhint="send"></div>
-<div class="g g2" style="width:50%;margin:0 auto"><button class="ic" onclick="ms('mesaj')">Küçük yazı</button><button class="ic" onclick="ms('uyari')">Pencere</button></div>
+<div class="gp" style="display:flex;gap:8px;justify-content:center;margin-top:20px"><button class="tile ac" style="width:84px;height:84px;min-height:0;flex:0 0 84px;font-size:11px;line-height:1.2;text-align:center;gap:6px" onclick="mwAc()"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M7 9h10M7 12h6"/></svg>Ekrana yaz&#305;</button></div>
 
 <div style="flex:1 1 0;max-height:200px;min-height:0"></div>
 <div class="g g2" style="width:252px;margin:12px auto 0"><button class="kb" onclick="c('kanal','-')">−<small>Kanal</small></button><button class="kb" onclick="c('kanal','+')">+<small>Kanal</small></button></div>
@@ -65,6 +64,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 <button onclick="$('kp').style.display='none'">Kapat</button></div></div>
 <div id="msg"></div>
 <div id="ov" onclick="this.style.display='none'"><div class="t" id="ot">Ekran görüntüsü alınıyor…</div><img id="oi" alt=""></div>
+<div id="mw" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="m"><input id="mi" placeholder="Ekrana yaz&#305;..." enterkeyhint="send"></div><div class="g g2"><button class="ic" onclick="ms('mesaj')">K&#252;&#231;&#252;k yaz&#305;</button><button class="ic" onclick="ms('uyari')">Pencere</button></div><button class="pri" onclick="$('mw').style.display='none'">KAPAT</button></div></div>
 <div id="pk" onclick="if(event.target===this)pkKapat()"><div class="in"><div class="h" id="ph"></div><div class="g g3" id="pl"></div><button class="pri" id="pb" onclick="pkKapat()">BİTTİ</button></div></div>
 <script>
 var H={};try{H=JSON.parse(atob(location.hash.slice(1)))}catch(e){}
@@ -74,7 +74,7 @@ function $(i){return document.getElementById(i)}
 function toast(s){var m=$('msg');m.textContent=s;m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){m.style.opacity=0},1600)}
 function c(cmd,a){if(!K){toast('Bağlantı bilgisi yok');return}
  fetch('https://ntfy.185-87-253-64.sslip.io/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).then(function(){toast('Gönderildi')}).catch(function(){toast('Gönderilemedi')})}
-function ms(t){var v=$('mi').value.trim();if(!v)return;c(t,v);$('mi').value=''}
+function mwAc(){$('mw').style.display='flex';setTimeout(function(){$('mi').focus()},60)}function ms(t){var v=$('mi').value.trim();if(!v)return;c(t,v);$('mi').value='';$('mw').style.display='none'}
 function kg(){var v=$('kno').value.replace(/\D/g,'');if(v){c('kanal',v);$('kno').value=''}}
 function yz(){var v=$('yi').value;if(!v)return;c('yaz',v);$('yi').value=''}
 (function(){var P=$('pad'),sx,sy,ax=0,ay=0,mv=false,lt=0,down=false;
