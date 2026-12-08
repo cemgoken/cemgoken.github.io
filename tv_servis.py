@@ -447,7 +447,7 @@ async def watcher():
                 else: continue
             if ID2AD.get(app) in st["engel"] and not (app == "com.webos.app.browser" and time.time() < CEVAP[0]):
                 await S.call("ssap://system.launcher/close", {"id": app})
-                await S.call("ssap://system.notifications/createToast", {"message": "Su an kapali"})
+                await S.call("ssap://system.notifications/createToast", {"message": "Kilidi kaldırmak için lütfen cemgoken ile iletişime geçin 😎"})
                 await S.call("ssap://system.launcher/launch", {"id": "com.webos.app.home"})
                 log("engellendi", app)
         except Exception: await asyncio.sleep(5)
