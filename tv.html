@@ -26,6 +26,7 @@ button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{backgro
 #pk .h{font-size:16px;font-weight:700;margin-bottom:2px}
 .c.s{background:#8e2b20;color:#fff}.c.s::before{content:"✓ "}
 .sq{padding:0;font-size:14px}
+.kb{aspect-ratio:1;font-size:20px}
 </style></head><body>
 <div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><div id="dot"></div></div>
 <div class="l">Ses</div>
@@ -38,7 +39,8 @@ button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{backgro
 <div class="l">Uygulama</div>
 <button class="b" onclick="pkAc('ac')">Uygulama aç (tüm programlar)</button>
 <div class="l">Canlı TV kanal</div>
-<div class="g" style="grid-template-columns:1fr 1.2fr 1fr 1fr"><button onclick="c('kanal','-')">Kanal −</button><input id="kno" inputmode="numeric" pattern="[0-9]*" placeholder="No" enterkeyhint="go"><button class="b" onclick="kg()">Git</button><button onclick="c('kanal','+')">Kanal +</button></div>
+<div class="g" style="grid-template-columns:1fr 70px 58px"><input id="kno" inputmode="numeric" pattern="[0-9]*" placeholder="No gir" enterkeyhint="go" style="height:46px"><button class="b" onclick="kg()">Git</button><button class="sq" onclick="pkAc('kanal')">★</button></div>
+<div class="g g2" style="width:250px;margin:0 auto"><button class="sq kb" onclick="c('kanal','-')">Kanal −</button><button class="sq kb" onclick="c('kanal','+')">Kanal +</button></div>
 <div id="alt"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit: …</button><button class="b sq" id="ks" onclick="pkAc('kilit')">Seç</button><button class="sq" onclick="$('kp').style.display='flex'">Kumanda</button></div>
 <div id="kp" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="h">Kumanda</div>
 <div class="m"><input id="yi" placeholder="TV klavyesine yaz…" enterkeyhint="send"></div>
@@ -73,9 +75,13 @@ function shot(){$('ot').textContent='Ekran görüntüsü alınıyor…';$('oi').
 function pkAc(m){mod=m;var h='';
  if(m==='ac'){$('ph').textContent='Hangi uygulama açılsın?';$('pb').style.display='none';
   AP.concat([['canli','Canlı TV'],['ana','Ana ekran']]).forEach(function(a){h+='<button onclick="op(\''+a[0]+'\')">'+a[1]+'</button>'})}
+ else if(m==='kanal'){$('ph').textContent='Kanal seç';$('pb').style.display='none';
+  KN.forEach(function(a){h+='<button onclick="kk(\''+a[0]+'\')">'+a[0]+' '+a[1]+'</button>'})}
  else{$('ph').textContent='Kilitlenecek uygulamaları seç';$('pb').style.display='block';
   AP.forEach(function(a){h+='<button class="c'+(sel[a[0]]?' s':'')+'" onclick="tg(\''+a[0]+'\')">'+a[1]+'</button>'})}
  $('pl').innerHTML=h;$('pk').style.display='flex'}
+var KN=[['22','Kanal D'],['23','Show TV'],['24','Star TV'],['25','ATV'],['26','TRT1'],['28','TV8'],['29','NOW'],['36','TLC'],['47','TV 8,5'],['54','GZT']];
+function kk(n){$('pk').style.display='none';c('kanal',n)}
 function op(k){$('pk').style.display='none';if(k==='ana')c('ana');else c('uygulama',k)}
 function tg(k){sel[k]=!sel[k];pkAc('kilit')}
 function pkKapat(){$('pk').style.display='none';if(mod==='kilit'){var l=AP.filter(function(a){return sel[a[0]]}).map(function(a){return a[0]});c('kilit','uygulamalar '+l.join(' '))}mod=''}
