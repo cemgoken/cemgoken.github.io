@@ -123,6 +123,15 @@ async def durum(extra=None):
     if extra: d.update(extra)
     await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], d)
 
+async def resim_don(prev, s):
+    await asyncio.sleep(max(5, min(s, 60)))
+    try: await S.call("ssap://system.launcher/close", {"id": "com.webos.app.browser"})
+    except Exception: pass
+    IZIN["id"] = None
+    if prev and prev != "com.webos.app.browser":
+        try: await S.call("ssap://system.launcher/launch", {"id": prev})
+        except Exception: pass
+
 async def handle(o):
     c = o.get("c", ""); log("komut", o)
     try:
@@ -205,6 +214,13 @@ async def handle(o):
             S.ws = None; PTR[0] = None
             try: await S.call("ssap://system.notifications/createToast", {"message": "Eslestirme: Evet de"}, 40)
             finally: FP[0] = False
+        elif c == "resim":
+            u = str(o.get("u", ""))
+            if not u.startswith("https://ntfy.185-87-253-64.sslip.io/file/"): raise RuntimeError("resim adresi gecersiz")
+            prev = (await S.info()).get("uyg")
+            IZIN.update({"id": "com.webos.app.browser", "seen": False, "t": time.time()})
+            await S.call("ssap://system.launcher/open", {"target": u})
+            asyncio.create_task(resim_don(prev, int(o.get("s", 12))))
         elif c == "durum": pass
         else: log("bilinmeyen komut", c); return
         if c == "ac": await asyncio.sleep(1)
@@ -222,7 +238,11 @@ def listener(loop, q):
                 except Exception: continue
                 since = max(since, m.get("time", since))
                 if m.get("event") == "message":
-                    loop.call_soon_threadsafe(q.put_nowait, parse(m.get("message", "")))
+                    at = m.get("attachment")
+                    if at and at.get("url"):
+                        loop.call_soon_threadsafe(q.put_nowait, {"c": "resim", "u": at["url"], "s": 12})
+                    else:
+                        loop.call_soon_threadsafe(q.put_nowait, parse(m.get("message", "")))
         except Exception as e:
             log("dinleme", type(e).__name__, e); time.sleep(5)
 
