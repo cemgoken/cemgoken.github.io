@@ -35,7 +35,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 #pl button{min-height:52px}
 .dp{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:6px;justify-content:center}
 .dp button{border-radius:50%;min-height:0;font-size:20px}.dp .ok{background:var(--ac);color:#04201c;border-color:var(--ac);font-weight:800;font-size:16px}
-#pad{height:96px;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);border:1px dashed var(--ln);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.08em;touch-action:none;text-transform:uppercase}
+#pad{height:96px;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);border:1px dashed var(--ln);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.08em;touch-action:none;text-transform:uppercase;user-select:none;-webkit-user-select:none;cursor:crosshair}
 </style></head><body>
 <div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><button id="pw" class="pwb gr" onclick="event.stopPropagation();c(tvOn?'kapat':'ac')"><span id="pwt">TV aç</span></button></div>
 <div class="l">Ses</div>
@@ -72,11 +72,13 @@ function c(cmd,a){if(!K){toast('Bağlantı bilgisi yok');return}
 function ms(t){var v=$('mi').value.trim();if(!v)return;c(t,v);$('mi').value=''}
 function kg(){var v=$('kno').value.replace(/\D/g,'');if(v){c('kanal',v);$('kno').value=''}}
 function yz(){var v=$('yi').value;if(!v)return;c('yaz',v);$('yi').value=''}
-(function(){var P=$('pad'),sx,sy,ax=0,ay=0,mv=false,lt=0;
+(function(){var P=$('pad'),sx,sy,ax=0,ay=0,mv=false,lt=0,down=false;
  function fl(){if(ax||ay){c('fare',Math.round(ax*2)+' '+Math.round(ay*2));ax=ay=0;lt=Date.now()}}
- P.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=false;e.preventDefault()},{passive:false});
- P.addEventListener('touchmove',function(e){var t=e.touches[0];ax+=t.clientX-sx;ay+=t.clientY-sy;sx=t.clientX;sy=t.clientY;if(Math.abs(ax)+Math.abs(ay)>4)mv=true;if(Date.now()-lt>900)fl();e.preventDefault()},{passive:false});
- P.addEventListener('touchend',function(e){if(mv)fl();else c('tikla');e.preventDefault()},{passive:false});
+ P.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sy=e.clientY;mv=false;try{P.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+ P.addEventListener('pointermove',function(e){if(!down)return;ax+=e.clientX-sx;ay+=e.clientY-sy;sx=e.clientX;sy=e.clientY;if(Math.abs(ax)+Math.abs(ay)>4)mv=true;if(Date.now()-lt>900)fl();e.preventDefault()});
+ P.addEventListener('pointerup',function(e){if(!down)return;down=false;if(mv)fl();else c('tikla');e.preventDefault()});
+ P.addEventListener('pointercancel',function(){down=false});
+ P.addEventListener('selectstart',function(e){e.preventDefault()});
  $('yi').addEventListener('keydown',function(e){if(e.key==='Enter')yz()})})();
 function mut(){c('sessiz',mute?'kapa':'ac')}
 function shot(){$('ot').textContent='Ekran görüntüsü alınıyor…';$('oi').style.display='none';$('ov').style.display='flex';c('goruntu')}
