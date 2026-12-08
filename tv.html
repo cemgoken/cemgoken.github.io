@@ -35,8 +35,8 @@ button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{backgro
 <div class="l">Mesaj</div>
 <div class="m"><input id="mi" placeholder="Ekrana yazı…" enterkeyhint="send"></div>
 <div class="g g2"><button class="b" onclick="ms('mesaj')">Yazı gönder (küçük, kendiliğinden kapanır)</button><button class="b" onclick="ms('uyari')">Pencere gönder (Tamam'a basılana kadar durur)</button></div>
-<div class="l">Uygulama aç</div>
-<div class="g g5"><button onclick="c('uygulama','youtube')">YouTube</button><button onclick="c('uygulama','netflix')">Netflix</button><button class="b" onclick="c('uygulama','canli')">Canlı TV</button><button onclick="c('ana')">Ana ekran</button><button class="b sq" onclick="pkAc('ac')">Tümü</button></div>
+<div class="l">Uygulama</div>
+<button class="b" onclick="pkAc('ac')">Uygulama aç (tüm programlar)</button>
 <div class="l">Canlı TV kanal</div>
 <div class="g" style="grid-template-columns:1fr 1.2fr 1fr 1fr"><button onclick="c('kanal','-')">Kanal −</button><input id="kno" inputmode="numeric" pattern="[0-9]*" placeholder="No" enterkeyhint="go"><button class="b" onclick="kg()">Git</button><button onclick="c('kanal','+')">Kanal +</button></div>
 <div id="alt"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit: …</button><button class="b sq" id="ks" onclick="pkAc('kilit')">Seç</button><button class="sq" onclick="$('kp').style.display='flex'">Kumanda</button></div>
