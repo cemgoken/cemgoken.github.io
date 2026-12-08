@@ -45,7 +45,7 @@ def guncelle():
 
 def wol():
     mac = bytes.fromhex(CFG["mac"].replace(":", "").replace("-", ""))
-    pk = b"\xff"*6 + mac*16
+    pk = b"\u00ff"*6 + mac*16
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
     for ip in ("255.255.255.255", "192.168.1.255"):
         for port in (9, 7):
@@ -353,14 +353,14 @@ function q(){if(!pend){pend=true;requestAnimationFrame(fl)}}
 P.addEventListener("touchstart",function(e){e.preventDefault();n=e.touches.length;lx=e.touches[0].clientX;ly=e.touches[0].clientY;if(n==1){t0=Date.now();mv=0}else{mv=99}},{passive:false});
 P.addEventListener("touchmove",function(e){e.preventDefault();var t=e.touches[0],dx=t.clientX-lx,dy=t.clientY-ly;lx=t.clientX;ly=t.clientY;mv+=Math.abs(dx)+Math.abs(dy);
 if(e.touches.length>=2){sc+=dy;var k=Math.trunc(sc/6);if(k){s({c:"kaydir",x:0,y:k});sc-=k*6}}
-else{var sp=Math.hypot(dx,dy),g=G*(1+Math.min(sp/20,1));ax+=dx*g;ay+=dy*g;q()}},{passive:false});
+else{var sp=Math.hypot(dx,dy),g=1+(2*G-1)*Math.pow(Math.min(sp/30,1),2);ax+=dx*g;ay+=dy*g;q()}},{passive:false});
 P.addEventListener("touchend",function(e){e.preventDefault();if(e.touches.length==0){if(n==1&&mv<8&&Date.now()-t0<300)s({c:"tikla"});sc=0;n=0}},{passive:false});
 var G=3.5;try{var gs=parseFloat(localStorage.getItem("g"));if(gs>0)G=gs}catch(e){}
 function gset(m){G=Math.max(1,Math.min(20,G*m));try{localStorage.setItem("g",G)}catch(e){}tp.textContent="HIZ "+G.toFixed(1)}
 document.getElementById("gm").onclick=function(){gset(0.8)};document.getElementById("gp").onclick=function(){gset(1.25)};
 var md=false;
 P.addEventListener("mousedown",function(e){md=true;lx=e.clientX;ly=e.clientY;mv=0;t0=Date.now()});
-window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=G*(1+Math.min(sp/20,1));ax+=dx*g;ay+=dy*g;q()});
+window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=1+(2*G-1)*Math.pow(Math.min(sp/30,1),2);ax+=dx*g;ay+=dy*g;q()});
 window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)s({c:"tikla"})});
 P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:e.deltaY>0?3:-3})},{passive:false});
 Array.prototype.forEach.call(document.querySelectorAll("#bar button[data-t]"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
