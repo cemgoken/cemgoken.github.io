@@ -4,7 +4,8 @@ D = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(D, "tv_config.json")))
 KEYF = os.path.join(D, "tv_key.json"); STF = os.path.join(D, "tv_state.json"); LOG = os.path.join(D, "tv_servis.log")
 HOST = CFG["host"]; NTFY = "https://ntfy.sh/"
-PERMS = ["LAUNCH","LAUNCH_WEBAPP","APP_TO_APP","CLOSE","TEST_OPEN","TEST_PROTECTED","CONTROL_AUDIO","CONTROL_DISPLAY","CONTROL_INPUT_MEDIA_PLAYBACK","CONTROL_INPUT_TV","CONTROL_POWER","CONTROL_TV_SCREEN","READ_APP_STATUS","READ_CURRENT_CHANNEL","READ_INPUT_DEVICE_LIST","READ_NETWORK_STATE","READ_RUNNING_APPS","WRITE_NOTIFICATION_TOAST","READ_POWER_STATE","READ_SETTINGS","READ_INSTALLED_APPS","CONTROL_TV_STANDBY","CONTROL_TV_POWER"]
+PERMS = ["LAUNCH","LAUNCH_WEBAPP","APP_TO_APP","CLOSE","TEST_OPEN","TEST_PROTECTED","CONTROL_AUDIO","CONTROL_DISPLAY","CONTROL_INPUT_MEDIA_PLAYBACK","CONTROL_INPUT_TV","CONTROL_POWER","CONTROL_TV_SCREEN","READ_APP_STATUS","READ_CURRENT_CHANNEL","READ_INPUT_DEVICE_LIST","READ_NETWORK_STATE","READ_RUNNING_APPS","WRITE_NOTIFICATION_TOAST","READ_POWER_STATE","READ_SETTINGS","READ_INSTALLED_APPS","CONTROL_TV_STANDBY","CONTROL_TV_POWER","CONTROL_INPUT_TEXT","CONTROL_MOUSE_AND_KEYBOARD","CONTROL_INPUT_JOYSTICK"]
+FP = [False]
 APPS = {"youtube":"youtube.leanback.v4","netflix":"netflix","prime":"amazon","disney":"com.disney.disneyplus-prod","hbo":"com.wbd.stream","tod":"tr.tv.tod.smarttv","tvplus":"com.tvplus.app","spotify":"spotify-beehive","tarayici":"com.webos.app.browser","appletv":"com.apple.appletv","iptv":"com.iptvsmarters.pro.original","oyun":"com.twin.app.gamingportal","ana":"com.webos.app.home","canli":"com.webos.app.livetv"}
 ID2AD = {v:k for k,v in APPS.items()}
 
@@ -58,7 +59,7 @@ class Svc:
     async def connect(self):
         sc = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); sc.check_hostname = False; sc.verify_mode = ssl.CERT_NONE
         ws = await websockets.connect(f"wss://{HOST}:3001", ssl=sc, open_timeout=6, ping_interval=None)
-        reg = {"forcePairing": False, "pairingType": "PROMPT", "manifest": {"manifestVersion": 1, "appVersion": "1.1", "permissions": PERMS}}
+        reg = {"forcePairing": FP[0], "pairingType": "PROMPT", "manifest": {"manifestVersion": 1, "appVersion": "1.1", "permissions": PERMS}}
         try: reg["client-key"] = json.load(open(KEYF))["key"]
         except Exception: pass
         await ws.send(json.dumps({"type": "register", "id": "reg", "payload": reg}))
@@ -191,6 +192,15 @@ async def handle(o):
         elif c == "kaydir":
             v = str(o.get("a", o.get("m", ""))).split()
             await ptr("type:scroll\ndx:%d\ndy:%d\n\n" % (int(float(v[0])), int(float(v[1]))))
+        elif c == "eslestir":
+            FP[0] = True
+            try: os.remove(KEYF)
+            except Exception: pass
+            try: await S.ws.close()
+            except Exception: pass
+            S.ws = None; PTR[0] = None
+            try: await S.call("ssap://system.notifications/createToast", {"message": "Eslestirme: Evet de"}, 40)
+            finally: FP[0] = False
         elif c == "durum": pass
         else: log("bilinmeyen komut", c); return
         if c == "ac": await asyncio.sleep(1)
