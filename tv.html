@@ -14,7 +14,10 @@ button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{backgro
 .m{display:flex;gap:6px}.m input{flex:1;min-width:0;border:0;border-radius:11px;background:#1a1d24;color:#fff;font-size:16px;padding:0 12px;height:42px}
 #kno{min-width:0;border:0;border-radius:11px;background:#1a1d24;color:#fff;font-size:17px;text-align:center;padding:0 4px}
 #k.a{background:#1d6b42}
-#alt{margin-top:auto;display:grid;grid-template-columns:1fr 70px;gap:6px}
+#alt{margin-top:auto;display:grid;grid-template-columns:1fr 70px 70px;gap:6px}
+#kp{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:7}
+#kp .in{background:#1a1d24;width:100%;border-radius:18px 18px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#pad{height:150px;border-radius:12px;background:#262b35;display:flex;align-items:center;justify-content:center;color:#8a93a3;font-size:14px;touch-action:none}
 #msg{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 #ov{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
 #ov img{max-width:96%;max-height:75%;border-radius:8px}#ov .t{color:#8a93a3;font-size:15px}
@@ -36,7 +39,15 @@ button:active{opacity:.6}.r{background:#8e2b20}.gr{background:#1d6b42}.b{backgro
 <div class="g g5"><button onclick="c('uygulama','youtube')">YouTube</button><button onclick="c('uygulama','netflix')">Netflix</button><button class="b" onclick="c('uygulama','canli')">Canlı TV</button><button onclick="c('ana')">Ana ekran</button><button class="b sq" onclick="pkAc('ac')">Tümü</button></div>
 <div class="l">Canlı TV kanal</div>
 <div class="g" style="grid-template-columns:1fr 1.2fr 1fr 1fr"><button onclick="c('kanal','-')">Kanal −</button><input id="kno" inputmode="numeric" pattern="[0-9]*" placeholder="No" enterkeyhint="go"><button class="b" onclick="kg()">Git</button><button onclick="c('kanal','+')">Kanal +</button></div>
-<div id="alt"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit: …</button><button class="b sq" id="ks" onclick="pkAc('kilit')">Seç</button></div>
+<div id="alt"><button id="k" onclick="c('kilit',kil?'kapa':'ac')">Kilit: …</button><button class="b sq" id="ks" onclick="pkAc('kilit')">Seç</button><button class="sq" onclick="$('kp').style.display='flex'">Kumanda</button></div>
+<div id="kp" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="h">Kumanda</div>
+<div class="m"><input id="yi" placeholder="TV klavyesine yaz…" enterkeyhint="send"></div>
+<div class="g g3"><button class="b" onclick="yz()">Yaz</button><button onclick="c('sil','1')">Sil</button><button onclick="c('enter')">Enter</button></div>
+<div class="g g3"><button class="sq" style="visibility:hidden">.</button><button onclick="c('tus','UP')">▲</button><button onclick="c('tus','HOME')">Ana</button></div>
+<div class="g g3"><button onclick="c('tus','LEFT')">◀</button><button class="b" onclick="c('tus','ENTER')">OK</button><button onclick="c('tus','RIGHT')">▶</button></div>
+<div class="g g3"><button onclick="c('tus','BACK')">Geri</button><button onclick="c('tus','DOWN')">▼</button><button onclick="c('tikla')">Tıkla</button></div>
+<div id="pad">Fare: parmağını sürükle, dokun = tıkla</div>
+<button class="b" onclick="$('kp').style.display='none'">Kapat</button></div></div>
 <div id="msg"></div>
 <div id="ov" onclick="this.style.display='none'"><div class="t" id="ot">Ekran görüntüsü alınıyor…</div><img id="oi" alt=""></div>
 <div id="pk" onclick="if(event.target===this)pkKapat()"><div class="in"><div class="h" id="ph"></div><div class="g g3" id="pl"></div><button class="b" id="pb" onclick="pkKapat()">Bitti</button></div></div>
@@ -50,6 +61,13 @@ function c(cmd,a){if(!K){toast('Bağlantı bilgisi yok');return}
  fetch('https://ntfy.sh/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).then(function(){toast('Gönderildi')}).catch(function(){toast('Gönderilemedi')})}
 function ms(t){var v=$('mi').value.trim();if(!v)return;c(t,v);$('mi').value=''}
 function kg(){var v=$('kno').value.replace(/\D/g,'');if(v){c('kanal',v);$('kno').value=''}}
+function yz(){var v=$('yi').value;if(!v)return;c('yaz',v);$('yi').value=''}
+(function(){var P=$('pad'),sx,sy,ax=0,ay=0,mv=false,lt=0;
+ function fl(){if(ax||ay){c('fare',Math.round(ax*2)+' '+Math.round(ay*2));ax=ay=0;lt=Date.now()}}
+ P.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=false;e.preventDefault()},{passive:false});
+ P.addEventListener('touchmove',function(e){var t=e.touches[0];ax+=t.clientX-sx;ay+=t.clientY-sy;sx=t.clientX;sy=t.clientY;if(Math.abs(ax)+Math.abs(ay)>4)mv=true;if(Date.now()-lt>900)fl();e.preventDefault()},{passive:false});
+ P.addEventListener('touchend',function(e){if(mv)fl();else c('tikla');e.preventDefault()},{passive:false});
+ $('yi').addEventListener('keydown',function(e){if(e.key==='Enter')yz()})})();
 function mut(){c('sessiz',mute?'kapa':'ac')}
 function shot(){$('ot').textContent='Ekran görüntüsü alınıyor…';$('oi').style.display='none';$('ov').style.display='flex';c('goruntu')}
 function pkAc(m){mod=m;var h='';
