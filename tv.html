@@ -41,7 +41,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 .c.s{background:#2b1c05;border-color:var(--am);color:var(--am)}.c.s::before{content:"✓"}
 #pl button{min-height:52px}
 .dp{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:6px;justify-content:center}
-.dp button{border-radius:50%;min-height:0;font-size:20px}.dp .ok{background:var(--ac);color:#04201c;border-color:var(--ac);font-weight:800;font-size:16px}
+.dp button{border-radius:50%;min-height:0;font-size:20px}.dp .cb{font-size:11px;font-weight:700;padding:0;background:var(--s1)}.dp .ok{background:var(--ac);color:#04201c;border-color:var(--ac);font-weight:800;font-size:16px}
 #pad{height:200px;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);border:1px dashed var(--ln);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.08em;touch-action:none;text-transform:uppercase;user-select:none;-webkit-user-select:none;cursor:crosshair}
 </style></head><body>
 <div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><button id="pw" class="pwb gr" onclick="event.stopPropagation();c(tvOn?'kapat':'ac')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></div>
@@ -56,10 +56,9 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 <div style="text-align:center"><button onclick="pkAc('kanal')" style="background:none;border:0;color:var(--am);font-size:34px;min-height:44px;width:60px;margin:0 auto">★</button></div>
 <div id="alt"><button class="ic sqb" id="ks" onclick="pkAc('kilit')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><small id="kc"></small></button><button class="ic sqb" onclick="$('kp').style.display='flex'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="7" y="2" width="10" height="20"/><circle cx="12" cy="8" r="1.5"/><path d="M10 13h4M10 16h4"/></svg></button></div>
 <div id="kp" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="h">Kumanda</div>
-<div class="m"><input id="yi" placeholder="TV klavyesine yaz…" enterkeyhint="send"></div>
-<div class="g g3"><button class="pri" onclick="yz()">YAZ</button><button onclick="c('sil','1')">Sil</button><button onclick="c('enter')">Enter</button></div>
-<div class="dp"><span></span><button onclick="c('tus','UP')">▲</button><span></span><button onclick="c('tus','LEFT')">◀</button><button class="ok" onclick="c('tus','ENTER')">OK</button><button onclick="c('tus','RIGHT')">▶</button><span></span><button onclick="c('tus','DOWN')">▼</button><span></span></div>
-<div class="g g3"><button onclick="c('tus','BACK')">Geri</button><button onclick="c('tus','HOME')">Ana</button><button onclick="c('tikla')">Tıkla</button></div>
+<div class="m" style="position:relative"><input id="yi" placeholder="TV klavyesine yaz…" enterkeyhint="send" autocomplete="off" style="padding-right:46px"><button id="yx" onclick="yx()" style="position:absolute;right:0;top:0;bottom:0;width:44px;min-height:0;padding:0;border:0;background:none;font-size:24px;color:var(--mu)">&times;</button></div>
+<div class="dp"><button class="cb" onclick="c('tus','HOME')">Ana</button><button onclick="c('tus','UP')">▲</button><button class="cb" onclick="c('hdmi')">HDMI</button><button onclick="c('tus','LEFT')">◀</button><button class="ok" onclick="c('tus','ENTER')">OK</button><button onclick="c('tus','RIGHT')">▶</button><button class="cb" onclick="c('tus','BACK')">Geri</button><button onclick="c('tus','DOWN')">▼</button><button class="cb" onclick="c('tus','MENU')">Ayarlar</button></div>
+<div class="g"><button onclick="c('tikla')">Tıkla</button></div>
 <button id="yr" style="display:none" onclick="if(YR)location.href=YR">Ak&#305;c&#305; fare (evde, ayn&#305; Wi-Fi)</button><div id="pad">Fare · sürükle · dokun = tıkla</div>
 <button onclick="$('kp').style.display='none'">Kapat</button></div></div>
 <div id="msg"></div>
@@ -76,6 +75,10 @@ function c(cmd,a){if(!K){toast('Bağlantı bilgisi yok');return}
  fetch('https://ntfy.185-87-253-64.sslip.io/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).then(function(){toast('Gönderildi')}).catch(function(){toast('Gönderilemedi')})}
 function rs(f){if(!f)return;var im=new Image();im.onload=function(){var m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cv.toBlob(function(b){toast('Resim g\u00f6nderiliyor');fetch('https://ntfy.185-87-253-64.sslip.io/'+K,{method:'PUT',body:b,headers:{'Filename':'r.jpg','Title':'tv-resim-'+$('rsn').value}}).then(function(){toast('Resim g\u00f6nderildi')}).catch(function(){toast('G\u00f6nderilemedi')})},'image/jpeg',.82);$('mw').style.display='none'};im.onerror=function(){toast('Resim a\u00e7\u0131lamad\u0131')};im.src=URL.createObjectURL(f)}function mwAc(){$('mw').style.display='flex';setTimeout(function(){$('mi').focus()},60)}function ms(t){var v=$('mi').value.trim();if(!v)return;c(t,v);$('mi').value='';$('mw').style.display='none'}
 function kg(){var v=$('kno').value.replace(/\D/g,'');if(v){c('kanal',v);$('kno').value=''}}
+var LV='';function cq(cmd,a){if(!K)return;fetch('https://ntfy.185-87-253-64.sslip.io/'+K,{method:'POST',body:JSON.stringify({c:cmd,a:a||'',m:a||''})}).catch(function(){})}
+function yx(){var i=$('yi');i.value='';LV='';cq('sil','200');i.focus()}
+function yl(){var v=$('yi').value;if(v===LV)return;if(v.indexOf(LV)===0)cq('yaz',v.slice(LV.length));else if(LV.indexOf(v)===0)cq('sil',String(LV.length-v.length));else{cq('sil',String(LV.length||1));cq('yaz',v)}LV=v}
+document.getElementById('yi').addEventListener('input',yl);
 function yz(){var v=$('yi').value;if(!v)return;c('yaz',v);$('yi').value=''}
 (function(){var P=$('pad'),sx,sy,ax=0,ay=0,mv=false,lt=0,down=false;
  function fl(){if(ax||ay){c('fare',Math.round(ax*2)+' '+Math.round(ay*2));ax=ay=0;lt=Date.now()}}
@@ -84,7 +87,7 @@ function yz(){var v=$('yi').value;if(!v)return;c('yaz',v);$('yi').value=''}
  P.addEventListener('pointerup',function(e){if(!down)return;down=false;if(mv)fl();else c('tikla');e.preventDefault()});
  P.addEventListener('pointercancel',function(){down=false});
  P.addEventListener('selectstart',function(e){e.preventDefault()});
- $('yi').addEventListener('keydown',function(e){if(e.key==='Enter')yz()})})();
+ $('yi').addEventListener('keydown',function(e){if(e.key==='Enter')cq('enter')})})();
 var YR='';(function(){var I=document.getElementById('oi');I.addEventListener('click',function(e){e.stopPropagation();var r=I.getBoundingClientRect();var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c('tiklaxy',x.toFixed(4)+' '+y.toFixed(4));document.getElementById('ot').textContent='T\u0131kland\u0131...';setTimeout(function(){c('goruntu')},2500)})})();var VMAX=60,vdrag=false;
 function setVol(v){v=Math.max(0,Math.min(VMAX,v));var q=v/VMAX*100;$('vth').style.left=q+'%';$('vfill').style.width=q+'%';$('vth').textContent=v}
 (function(){var B=$('vbar');function val(e){var r=B.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*VMAX)}
