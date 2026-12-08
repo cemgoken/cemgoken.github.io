@@ -3,7 +3,7 @@ import websockets
 D = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(D, "tv_config.json")))
 KEYF = os.path.join(D, "tv_key.json"); STF = os.path.join(D, "tv_state.json"); LOG = os.path.join(D, "tv_servis.log")
-HOST = CFG["host"]; NTFY = "https://ntfy.sh/"
+HOST = CFG["host"]; NTFY = "https://ntfy.185-87-253-64.sslip.io/"
 PERMS = ["LAUNCH","LAUNCH_WEBAPP","APP_TO_APP","CLOSE","TEST_OPEN","TEST_PROTECTED","CONTROL_AUDIO","CONTROL_DISPLAY","CONTROL_INPUT_MEDIA_PLAYBACK","CONTROL_INPUT_TV","CONTROL_POWER","CONTROL_TV_SCREEN","READ_APP_STATUS","READ_CURRENT_CHANNEL","READ_INPUT_DEVICE_LIST","READ_NETWORK_STATE","READ_RUNNING_APPS","WRITE_NOTIFICATION_TOAST","READ_POWER_STATE","READ_SETTINGS","READ_INSTALLED_APPS","CONTROL_TV_STANDBY","CONTROL_TV_POWER","CONTROL_INPUT_TEXT","CONTROL_MOUSE_AND_KEYBOARD","CONTROL_INPUT_JOYSTICK"]
 FP = [False]
 APPS = {"youtube":"youtube.leanback.v4","netflix":"netflix","prime":"amazon","disney":"com.disney.disneyplus-prod","hbo":"com.wbd.stream","tod":"tr.tv.tod.smarttv","tvplus":"com.tvplus.app","spotify":"spotify-beehive","tarayici":"com.webos.app.browser","appletv":"com.apple.appletv","iptv":"com.iptvsmarters.pro.original","oyun":"com.twin.app.gamingportal","ana":"com.webos.app.home","canli":"com.webos.app.livetv"}
