@@ -116,8 +116,9 @@ def parse(t):
     p = t.split(None, 1); c = p[0].lower() if p else ""; a = p[1] if len(p) > 1 else ""
     return {"c": c, "m": a, "a": a}
 
+SON = [None]
 async def durum(extra=None):
-    d = await S.info(); d["t"] = int(time.time()); d["kilit"] = lstate()["kilit"]; d["engel"] = lstate()["engel"]
+    d = await S.info(); SON[0] = (d.get("acik"), d.get("ses"), d.get("sessiz"), d.get("uyg")); d["t"] = int(time.time()); d["kilit"] = lstate()["kilit"]; d["engel"] = lstate()["engel"]
     if extra: d.update(extra)
     await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], d)
 
@@ -198,10 +199,20 @@ async def watcher():
                 log("engellendi", app)
         except Exception: await asyncio.sleep(5)
 
+async def izleyici():
+    while True:
+        await asyncio.sleep(4 if (SON[0] and SON[0][0]) else 10)
+        try:
+            d = await S.info(); k = (d.get("acik"), d.get("ses"), d.get("sessiz"), d.get("uyg"))
+            if SON[0] is not None and k != SON[0]: await durum({"son": "degisim"})
+            elif SON[0] is None: SON[0] = k
+        except Exception: pass
+
 async def main():
     q = asyncio.Queue(); loop = asyncio.get_event_loop()
     threading.Thread(target=listener, args=(loop, q), daemon=True).start()
     asyncio.create_task(watcher())
+    asyncio.create_task(izleyici())
     log("servis basladi", CFG["komut"])
     while True:
         o = await q.get()
