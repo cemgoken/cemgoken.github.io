@@ -341,7 +341,7 @@ YEREL_HTML = r'''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="vi
 #bar{position:absolute;left:10px;right:10px;bottom:10px;height:58px;display:flex;gap:8px}
 button{flex:1;border:1px solid #2a3748;background:#171f2b;color:#e6edf5;font-size:15px;font-weight:600;border-radius:0;font-family:inherit}button:active{background:#22405c}</style></head>
 <body><div id="tp">BAGLANIYOR</div><div id="pad">S&uuml;r&uuml;kle &middot; dokun = t&#305;kla &middot; iki parmak = kayd&#305;r</div>
-<div id="bar"><button data-t="BACK">Geri</button><button data-t="HOME">Ana</button><button data-t="ENTER">Tamam</button></div>
+<div id="bar"><button data-t="BACK">Geri</button><button data-t="HOME">Ana</button><button data-t="ENTER">Tamam</button><button id="gm">H&#305;z &minus;</button><button id="gp">H&#305;z +</button></div>
 <script>
 var T="__TOK__",ws,ok=false,tp=document.getElementById("tp");
 function bag(){ws=new WebSocket("ws://"+location.hostname+":8766");ws.onopen=function(){ws.send(JSON.stringify({t:T}));ok=true;tp.textContent="BAGLI"};ws.onclose=function(){ok=false;tp.textContent="BAGLANIYOR";setTimeout(bag,1500)};ws.onerror=function(){try{ws.close()}catch(e){}}}
@@ -353,14 +353,17 @@ function q(){if(!pend){pend=true;requestAnimationFrame(fl)}}
 P.addEventListener("touchstart",function(e){e.preventDefault();n=e.touches.length;lx=e.touches[0].clientX;ly=e.touches[0].clientY;if(n==1){t0=Date.now();mv=0}else{mv=99}},{passive:false});
 P.addEventListener("touchmove",function(e){e.preventDefault();var t=e.touches[0],dx=t.clientX-lx,dy=t.clientY-ly;lx=t.clientX;ly=t.clientY;mv+=Math.abs(dx)+Math.abs(dy);
 if(e.touches.length>=2){sc+=dy;var k=Math.trunc(sc/6);if(k){s({c:"kaydir",x:0,y:k});sc-=k*6}}
-else{var sp=Math.hypot(dx,dy),g=1.6+Math.min(sp/10,2);ax+=dx*g;ay+=dy*g;q()}},{passive:false});
+else{var sp=Math.hypot(dx,dy),g=G*(1+Math.min(sp/20,1));ax+=dx*g;ay+=dy*g;q()}},{passive:false});
 P.addEventListener("touchend",function(e){e.preventDefault();if(e.touches.length==0){if(n==1&&mv<8&&Date.now()-t0<300)s({c:"tikla"});sc=0;n=0}},{passive:false});
+var G=3.5;try{var gs=parseFloat(localStorage.getItem("g"));if(gs>0)G=gs}catch(e){}
+function gset(m){G=Math.max(1,Math.min(20,G*m));try{localStorage.setItem("g",G)}catch(e){}tp.textContent="HIZ "+G.toFixed(1)}
+document.getElementById("gm").onclick=function(){gset(0.8)};document.getElementById("gp").onclick=function(){gset(1.25)};
 var md=false;
 P.addEventListener("mousedown",function(e){md=true;lx=e.clientX;ly=e.clientY;mv=0;t0=Date.now()});
-window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=1.6+Math.min(sp/10,2);ax+=dx*g;ay+=dy*g;q()});
+window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=G*(1+Math.min(sp/20,1));ax+=dx*g;ay+=dy*g;q()});
 window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)s({c:"tikla"})});
 P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:e.deltaY>0?3:-3})},{passive:false});
-Array.prototype.forEach.call(document.querySelectorAll("#bar button"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
+Array.prototype.forEach.call(document.querySelectorAll("#bar button[data-t]"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
 </script></body></html>'''
 def yerel_ip():
     try:
