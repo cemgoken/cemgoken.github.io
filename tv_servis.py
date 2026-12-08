@@ -238,13 +238,22 @@ async def handle(o):
         elif c == "sil":
             await S.call("ssap://com.webos.service.ime/deleteCharacters", {"count": int(o.get("a", o.get("m", 1)) or 1)})
         elif c == "hdmi":
-            son_hata = None
-            for ap in ("com.webos.app.inputpicker", "com.webos.app.inputcommon"):
-                try:
-                    await S.call("ssap://system.launcher/launch", {"id": ap}); son_hata = None; break
-                except Exception as e2: son_hata = e2
-            if son_hata is not None:
+            ids = []
+            try:
+                r = await S.call("ssap://com.webos.applicationManager/listLaunchPoints")
+                ids = [str(x.get("id", "")) for x in ((r or {}).get("launchPoints") or [])]
+            except Exception as e3: log("hdmi liste hata", e3)
+            aday = [i for i in ids if ("input" in i.lower() or "hdmi" in i.lower())]
+            hedef = None
+            for k in ("inputpicker", "inputcommon", "input"):
+                hedef = next((i for i in ids if k in i.lower()), None)
+                if hedef: break
+            if hedef:
+                await S.call("ssap://system.launcher/launch", {"id": hedef})
+            else:
                 await ptr("type:button\nname:INPUT_HUB\n\n")
+            log("hdmi", hedef, aday[:15])
+            await durum({"son": "hdmi", "hedef": str(hedef), "aday": aday[:12]})
         elif c == "enter":
             await S.call("ssap://com.webos.service.ime/sendEnterKey")
         elif c == "tus":
