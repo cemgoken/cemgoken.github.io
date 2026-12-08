@@ -238,13 +238,13 @@ async def handle(o):
         elif c == "sil":
             await S.call("ssap://com.webos.service.ime/deleteCharacters", {"count": int(o.get("a", o.get("m", 1)) or 1)})
         elif c == "hdmi":
-            r = await S.call("ssap://tv/getExternalInputList")
-            dev = [d for d in r.get("devices", []) if str(d.get("id", "")).startswith("HDMI")]
-            bagli = [d["id"] for d in dev if d.get("connected")] or [d["id"] for d in dev] or ["HDMI_1"]
-            f = (await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")).get("appId", "")
-            mevcut = ("HDMI_" + f[-1]) if f.startswith("com.webos.app.hdmi") else ""
-            i = bagli.index(mevcut) if mevcut in bagli else -1
-            await S.call("ssap://tv/switchInput", {"inputId": bagli[(i + 1) % len(bagli)]})
+            son_hata = None
+            for ap in ("com.webos.app.inputpicker", "com.webos.app.inputcommon"):
+                try:
+                    await S.call("ssap://system.launcher/launch", {"id": ap}); son_hata = None; break
+                except Exception as e2: son_hata = e2
+            if son_hata is not None:
+                await ptr("type:button\nname:INPUT_HUB\n\n")
         elif c == "enter":
             await S.call("ssap://com.webos.service.ime/sendEnterKey")
         elif c == "tus":
