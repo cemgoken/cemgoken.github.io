@@ -42,7 +42,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 #pl button{min-height:52px}
 .dp{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);gap:6px;justify-content:center}
 .dp button{border-radius:50%;min-height:0;font-size:20px}.dp .ok{background:var(--ac);color:#04201c;border-color:var(--ac);font-weight:800;font-size:16px}
-#pad{height:96px;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);border:1px dashed var(--ln);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.08em;touch-action:none;text-transform:uppercase;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#pad{height:200px;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);border:1px dashed var(--ln);display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.08em;touch-action:none;text-transform:uppercase;user-select:none;-webkit-user-select:none;cursor:crosshair}
 </style></head><body>
 <div id="st" class="off" onclick="c('durum')"><div><b id="t1">Bağlanıyor…</b><span id="t2">Yenilemek için dokun</span></div><button id="pw" class="pwb gr" onclick="event.stopPropagation();c(tvOn?'kapat':'ac')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></div>
 <div class="vrow gp"><button id="sz" class="mt" onclick="mut()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button><div id="vbar"><div id="vfill"></div><b id="vth">0</b><span class="vl" style="left:0">0</span><span class="vl" style="right:0">60</span></div></div>
@@ -60,7 +60,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 <div class="g g3"><button class="pri" onclick="yz()">YAZ</button><button onclick="c('sil','1')">Sil</button><button onclick="c('enter')">Enter</button></div>
 <div class="dp"><span></span><button onclick="c('tus','UP')">▲</button><span></span><button onclick="c('tus','LEFT')">◀</button><button class="ok" onclick="c('tus','ENTER')">OK</button><button onclick="c('tus','RIGHT')">▶</button><span></span><button onclick="c('tus','DOWN')">▼</button><span></span></div>
 <div class="g g3"><button onclick="c('tus','BACK')">Geri</button><button onclick="c('tus','HOME')">Ana</button><button onclick="c('tikla')">Tıkla</button></div>
-<div id="pad">Fare · sürükle · dokun = tıkla</div>
+<button id="yr" style="display:none" onclick="if(YR)location.href=YR">Ak&#305;c&#305; fare (evde, ayn&#305; Wi-Fi)</button><div id="pad">Fare · sürükle · dokun = tıkla</div>
 <button onclick="$('kp').style.display='none'">Kapat</button></div></div>
 <div id="msg"></div>
 <div id="ov" onclick="this.style.display='none'"><div class="t" id="ot">Ekran görüntüsü alınıyor…</div><img id="oi" alt=""></div>
@@ -80,12 +80,12 @@ function yz(){var v=$('yi').value;if(!v)return;c('yaz',v);$('yi').value=''}
 (function(){var P=$('pad'),sx,sy,ax=0,ay=0,mv=false,lt=0,down=false;
  function fl(){if(ax||ay){c('fare',Math.round(ax*2)+' '+Math.round(ay*2));ax=ay=0;lt=Date.now()}}
  P.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sy=e.clientY;mv=false;try{P.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
- P.addEventListener('pointermove',function(e){if(!down)return;ax+=e.clientX-sx;ay+=e.clientY-sy;sx=e.clientX;sy=e.clientY;if(Math.abs(ax)+Math.abs(ay)>4)mv=true;if(Date.now()-lt>900)fl();e.preventDefault()});
+ P.addEventListener('pointermove',function(e){if(!down)return;ax+=e.clientX-sx;ay+=e.clientY-sy;sx=e.clientX;sy=e.clientY;if(Math.abs(ax)+Math.abs(ay)>4)mv=true;if(Date.now()-lt>70)fl();e.preventDefault()});
  P.addEventListener('pointerup',function(e){if(!down)return;down=false;if(mv)fl();else c('tikla');e.preventDefault()});
  P.addEventListener('pointercancel',function(){down=false});
  P.addEventListener('selectstart',function(e){e.preventDefault()});
  $('yi').addEventListener('keydown',function(e){if(e.key==='Enter')yz()})})();
-var VMAX=60,vdrag=false;
+var YR='';(function(){var I=document.getElementById('oi');I.addEventListener('click',function(e){e.stopPropagation();var r=I.getBoundingClientRect();var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c('tiklaxy',x.toFixed(4)+' '+y.toFixed(4));document.getElementById('ot').textContent='T\u0131kland\u0131...';setTimeout(function(){c('goruntu')},2500)})})();var VMAX=60,vdrag=false;
 function setVol(v){v=Math.max(0,Math.min(VMAX,v));var q=v/VMAX*100;$('vth').style.left=q+'%';$('vfill').style.width=q+'%';$('vth').textContent=v}
 (function(){var B=$('vbar');function val(e){var r=B.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*VMAX)}
  B.addEventListener('pointerdown',function(e){vdrag=true;try{B.setPointerCapture(e.pointerId)}catch(x){}setVol(val(e));e.preventDefault()});
@@ -107,7 +107,7 @@ function kk(n){$('pk').style.display='none';c('kanal',n)}
 function op(k){$('pk').style.display='none';if(k==='ana')c('ana');else c('uygulama',k)}
 function tg(k){sel[k]=!sel[k];pkAc('kilit')}
 function pkKapat(){$('pk').style.display='none';if(mod==='kilit'){var l=AP.filter(function(a){return sel[a[0]]}).map(function(a){return a[0]});c('kilit','uygulamalar '+l.join(' '));c('kilit',l.length?'ac':'kapa')}mod=''}
-function show(d){var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw').title=tvOn?'TV kapat':'TV aç';$('pw').className='pwb '+(tvOn?'rd':'gr');
+function show(d){if(d&&d.yerel){YR=d.yerel;var yb=document.getElementById('yr');if(yb)yb.style.display='flex'}var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw').title=tvOn?'TV kapat':'TV aç';$('pw').className='pwb '+(tvOn?'rd':'gr');
  if(!d.acik){$('t1').textContent='TV kapalı';$('t2').textContent='Yenilemek için dokun'}
  else{cur=d.uyg||'';$('t1').textContent='TV açık · '+(d.uygAd||'?');$('t2').textContent='Ses '+d.ses+(d.sessiz?' (sessiz)':'')+' · '+cur}
  mute=!!d.sessiz;$('sz').className='mt'+(mute?' on':'');if(!vdrag)setVol(Math.min(VMAX,d.ses||0));
@@ -115,7 +115,7 @@ function show(d){var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw
  if(d.engel&&mod!=='kilit'){sel={};d.engel.forEach(function(x){sel[x]=true});$('kc').textContent=d.engel.length||''}}
 function ev(){if(!Dt)return;var es=new EventSource('https://ntfy.185-87-253-64.sslip.io/'+Dt+'/sse?since=12h');
  es.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.event!=='message')return;
-  if(m.attachment&&m.attachment.url){$('oi').src=m.attachment.url;$('oi').style.display='block';$('ot').textContent='Dokun, kapat';return}
+  if(m.attachment&&m.attachment.url){$('oi').src=m.attachment.url;$('oi').style.display='block';$('ot').textContent='Resme dokun = t\u0131kla  |  d\u0131\u015f\u0131na dokun = kapat';return}
   show(JSON.parse(m.message))}catch(x){}};
  es.onerror=function(){}}
 $('mi').addEventListener('keydown',function(e){if(e.key==='Enter')gnd()});
