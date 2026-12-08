@@ -240,7 +240,7 @@ def listener(loop, q):
                 if m.get("event") == "message":
                     at = m.get("attachment")
                     if at and at.get("url"):
-                        loop.call_soon_threadsafe(q.put_nowait, {"c": "resim", "u": at["url"], "s": 12})
+                        loop.call_soon_threadsafe(q.put_nowait, {"c": "resim", "u": at["url"], "s": int("".join(ch for ch in str(m.get("title", "")).split("-")[-1] if ch.isdigit()) or 12)})
                     else:
                         loop.call_soon_threadsafe(q.put_nowait, parse(m.get("message", "")))
         except Exception as e:
