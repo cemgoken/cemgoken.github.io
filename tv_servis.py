@@ -240,9 +240,9 @@ async def handle(o):
         elif c == "hdmi":
             await ptr("type:button\nname:INPUT_HUB\n\n")
         elif c == "giris":
-            n = "".join(ch for ch in str(o.get("a", o.get("m", ""))) if ch.isdigit())[:1]
-            if n in ("1", "2", "3", "4"):
-                await S.call("ssap://system.launcher/launch", {"id": "com.webos.app.hdmi" + n})
+            hd = {"tv": "com.webos.app.livetv", "ps5": "com.webos.app.hdmi4"}.get(str(o.get("a", o.get("m", ""))).lower())
+            if hd:
+                await S.call("ssap://system.launcher/launch", {"id": hd})
         elif c == "enter":
             await S.call("ssap://com.webos.service.ime/sendEnterKey")
         elif c == "tus":
