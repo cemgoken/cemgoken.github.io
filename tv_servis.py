@@ -124,14 +124,26 @@ async def durum(extra=None):
     await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], d)
 
 CEVAP = [0]
+def cevap_var(t0):
+    try:
+        r = urllib.request.urlopen(NTFY + CFG["komut"][:-1] + "c/json?poll=1&since=%d" % t0, timeout=5).read()
+        return bool(r.strip())
+    except Exception: return False
+
+async def cevap_bekle(t0):
+    for _ in range(20):
+        await asyncio.sleep(0.3)
+        if await asyncio.get_event_loop().run_in_executor(None, cevap_var, t0): return
+
 async def uyari_izle(prev):
+    t0 = int(time.time())
     son = time.time() + 600
     while time.time() < son:
         await asyncio.sleep(2)
         try:
             f = await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")
             if f.get("appId") == "com.webos.app.browser":
-                await asyncio.sleep(3)
+                await cevap_bekle(t0)
                 try: await S.call("ssap://system.launcher/close", {"id": "com.webos.app.browser"})
                 except Exception: pass
                 CEVAP[0] = 0
@@ -167,6 +179,7 @@ async def handle(o):
         elif c == "uyari":
             bl = [str(x)[:20] for x in (o.get("b") or []) if str(x).strip()][:2]
             if not bl: await S.call("ssap://system.notifications/createAlert", {"message": str(o.get("m", ""))[:300], "buttons": [{"label": "Tamam"}]})
+            elif len(bl) == 1: await S.call("ssap://system.notifications/createAlert", {"message": str(o.get("m", ""))[:300], "buttons": [{"label": bl[0]}]})
             else:
                 prev = (await S.info()).get("uyg")
                 bt = []
