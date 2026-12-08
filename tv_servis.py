@@ -167,7 +167,11 @@ async def handle(o):
             await S.call("ssap://system.launcher/launch", {"id": hid})
         elif c == "uygkapat":
             ad = str(o.get("a", o.get("m", ""))).strip().lower()
-            await S.call("ssap://system.launcher/close", {"id": APPS.get(ad, ad)})
+            hid = APPS.get(ad, ad)
+            if hid != "com.webos.app.home":
+                try: await S.call("ssap://system.launcher/close", {"id": hid})
+                except Exception: pass
+            await S.call("ssap://system.launcher/launch", {"id": "com.webos.app.home"})
         elif c == "kilit":
             st = lstate(); a = str(o.get("a", o.get("m", ""))).strip().lower()
             if a == "ac": st["kilit"] = True
