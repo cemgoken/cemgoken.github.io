@@ -120,6 +120,7 @@ def parse(t):
 SON = [None]
 async def durum(extra=None):
     d = await S.info(); SON[0] = (d.get("acik"), d.get("ses"), d.get("sessiz"), d.get("uyg")); d["t"] = int(time.time()); d["kilit"] = lstate()["kilit"]; d["engel"] = lstate()["engel"]
+    d["yerel"] = YEREL[0]
     if extra: d.update(extra)
     await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], d)
 
@@ -243,6 +244,10 @@ async def handle(o):
         elif c == "fare":
             v = str(o.get("a", o.get("m", ""))).split()
             await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (int(float(v[0])), int(float(v[1]))))
+        elif c == "tiklaxy":
+            v = str(o.get("a", o.get("m", ""))).split(); await git_xy(float(v[0]), float(v[1])); await ptr("type:click\n\n")
+        elif c == "kalib":
+            KALIB[0] = float(str(o.get("a", o.get("m", "1"))).replace(",", ".")); kalib_yaz()
         elif c == "tikla":
             await ptr("type:click\n\n")
         elif c == "kaydir":
@@ -267,6 +272,7 @@ async def handle(o):
         elif c == "durum": pass
         else: log("bilinmeyen komut", c); return
         if c == "ac": await asyncio.sleep(1)
+        if c in ("fare", "kaydir", "tikla"): return
         await durum({"son": c})
     except Exception as e:
         log("hata", c, e); await durum({"hata": str(e)[:80]})
@@ -288,6 +294,114 @@ def listener(loop, q):
                         loop.call_soon_threadsafe(q.put_nowait, parse(m.get("message", "")))
         except Exception as e:
             log("dinleme", type(e).__name__, e); time.sleep(5)
+
+KALIB = [1.0]
+KDOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalib.json")
+def kalib_oku():
+    try: KALIB[0] = float(json.load(open(KDOSYA))["k"])
+    except Exception: pass
+def kalib_yaz():
+    try: json.dump({"k": KALIB[0]}, open(KDOSYA, "w"))
+    except Exception: pass
+kalib_oku()
+
+async def git_xy(x, y):
+    x = max(0.0, min(1.0, x)); y = max(0.0, min(1.0, y))
+    await ptr("type:move\ndx:1\ndy:1\ndown:0\n\n"); await asyncio.sleep(0.3)
+    for _ in range(14):
+        await ptr("type:move\ndx:-200\ndy:-200\ndown:0\n\n"); await asyncio.sleep(0.01)
+    tx = x * 1920 * KALIB[0]; ty = y * 1080 * KALIB[0]
+    n = int(max(abs(tx), abs(ty)) // 200) + 1
+    for _ in range(n):
+        await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (round(tx / n), round(ty / n))); await asyncio.sleep(0.01)
+    await asyncio.sleep(0.2)
+
+async def handle_birlestir(o, q):
+    if o.get("c") != "fare": await handle(o); return
+    def topla(n):
+        v = str(n.get("a", n.get("m", ""))).split(); return float(v[0]), float(v[1])
+    diger = []
+    try: dx, dy = topla(o)
+    except Exception: return
+    while not q.empty():
+        n = q.get_nowait()
+        if n.get("c") == "fare":
+            try: a, b = topla(n); dx += a; dy += b
+            except Exception: pass
+        else: diger.append(n)
+    await handle({"c": "fare", "a": "%d %d" % (round(dx), round(dy))})
+    for n in diger: await handle(n)
+
+YEREL = [""]
+YTOK = CFG["komut"].split("-")[2] if CFG["komut"].count("-") >= 2 else "x"
+YEREL_HTML = r'''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>TV Fare</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0f14;color:#9fb0c4;font-family:-apple-system,system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#tp{height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.08em}
+#pad{position:absolute;left:10px;right:10px;top:40px;bottom:76px;border:1px dashed #2a3748;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center;padding:0 20px}
+#bar{position:absolute;left:10px;right:10px;bottom:10px;height:58px;display:flex;gap:8px}
+button{flex:1;border:1px solid #2a3748;background:#171f2b;color:#e6edf5;font-size:15px;font-weight:600;border-radius:0;font-family:inherit}button:active{background:#22405c}</style></head>
+<body><div id="tp">BAGLANIYOR</div><div id="pad">S&uuml;r&uuml;kle &middot; dokun = t&#305;kla &middot; iki parmak = kayd&#305;r</div>
+<div id="bar"><button data-t="BACK">Geri</button><button data-t="HOME">Ana</button><button data-t="ENTER">Tamam</button></div>
+<script>
+var T="__TOK__",ws,ok=false,tp=document.getElementById("tp");
+function bag(){ws=new WebSocket("ws://"+location.hostname+":8766");ws.onopen=function(){ws.send(JSON.stringify({t:T}));ok=true;tp.textContent="BAGLI"};ws.onclose=function(){ok=false;tp.textContent="BAGLANIYOR";setTimeout(bag,1500)};ws.onerror=function(){try{ws.close()}catch(e){}}}
+bag();
+function s(o){if(ok&&ws.readyState===1)ws.send(JSON.stringify(o))}
+var P=document.getElementById("pad"),lx=0,ly=0,ax=0,ay=0,t0=0,mv=0,n=0,sc=0,pend=false;
+function fl(){pend=false;var X=Math.trunc(ax),Y=Math.trunc(ay);if(X||Y){s({c:"fare",x:X,y:Y});ax-=X;ay-=Y}}
+function q(){if(!pend){pend=true;requestAnimationFrame(fl)}}
+P.addEventListener("touchstart",function(e){e.preventDefault();n=e.touches.length;lx=e.touches[0].clientX;ly=e.touches[0].clientY;if(n==1){t0=Date.now();mv=0}else{mv=99}},{passive:false});
+P.addEventListener("touchmove",function(e){e.preventDefault();var t=e.touches[0],dx=t.clientX-lx,dy=t.clientY-ly;lx=t.clientX;ly=t.clientY;mv+=Math.abs(dx)+Math.abs(dy);
+if(e.touches.length>=2){sc+=dy;var k=Math.trunc(sc/6);if(k){s({c:"kaydir",x:0,y:k});sc-=k*6}}
+else{var sp=Math.hypot(dx,dy),g=1.6+Math.min(sp/10,2);ax+=dx*g;ay+=dy*g;q()}},{passive:false});
+P.addEventListener("touchend",function(e){e.preventDefault();if(e.touches.length==0){if(n==1&&mv<8&&Date.now()-t0<300)s({c:"tikla"});sc=0;n=0}},{passive:false});
+Array.prototype.forEach.call(document.querySelectorAll("#bar button"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
+</script></body></html>'''
+def yerel_ip():
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect((CFG.get("host", "192.168.1.1"), 80)); ip = s.getsockname()[0]; s.close(); return ip
+    except Exception: return ""
+async def yerel_http(r, w):
+    try:
+        ln = await asyncio.wait_for(r.readline(), 5)
+        while True:
+            h = await asyncio.wait_for(r.readline(), 5)
+            if h in (b"\r\n", b"\n", b""): break
+        p = ln.decode("latin1").split(" ")
+        yol = p[1] if len(p) > 1 else "/"
+        if yol.split("?")[0].strip("/") == YTOK: body = YEREL_HTML.replace("__TOK__", YTOK).encode("utf-8"); st = b"200 OK"
+        else: body = b"yok"; st = b"404 Not Found"
+        w.write(b"HTTP/1.1 " + st + b"\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: " + str(len(body)).encode() + b"\r\nConnection: close\r\n\r\n" + body)
+        await w.drain()
+    except Exception: pass
+    finally:
+        try: w.close()
+        except Exception: pass
+async def yerel_ws(ws, path=None):
+    ok = False
+    try:
+        async for raw in ws:
+            try: o = json.loads(raw)
+            except Exception: continue
+            if not ok:
+                if o.get("t") == YTOK: ok = True
+                continue
+            c = o.get("c", "")
+            try:
+                if c == "fare": await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (int(o["x"]), int(o["y"])))
+                elif c == "kaydir": await ptr("type:scroll\ndx:%d\ndy:%d\n\n" % (int(o.get("x", 0)), int(o["y"])))
+                elif c == "tikla": await ptr("type:click\n\n")
+                elif c == "tus": await ptr("type:button\nname:" + str(o.get("a", "")).upper() + "\n\n")
+            except Exception as e: log("yerel", c, e)
+    except Exception: pass
+async def yerel_baslat():
+    ip = yerel_ip()
+    if not ip: return
+    try:
+        await asyncio.start_server(yerel_http, "0.0.0.0", 8765)
+        await websockets.serve(yerel_ws, "0.0.0.0", 8766)
+        YEREL[0] = "http://%s:8765/%s" % (ip, YTOK); log("yerel", YEREL[0])
+    except Exception as e: log("yerel baslatilamadi", e)
 
 PTR = [None]
 async def ptr(msg):
@@ -338,9 +452,10 @@ async def main():
     threading.Thread(target=listener, args=(loop, q), daemon=True).start()
     asyncio.create_task(watcher())
     asyncio.create_task(izleyici())
+    asyncio.create_task(yerel_baslat())
     log("servis basladi", CFG["komut"])
     while True:
         o = await q.get()
-        await handle(o)
+        await handle_birlestir(o, q)
 
 asyncio.run(main())
