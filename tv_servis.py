@@ -71,7 +71,7 @@ class Svc:
                 break
             if m.get("type") == "error": await ws.close(); raise RuntimeError(m.get("error"))
         self.ws = ws; self.n = 0
-    async def call(self, uri, payload=None, timeout=8):
+    async def call(self, uri, payload=None, timeout=8, tekrar=True):
         if self.lock is None: self.lock = asyncio.Lock()
         async with self.lock:
             for deneme in (0, 1):
@@ -86,7 +86,7 @@ class Svc:
                     try: await self.ws.close()
                     except Exception: pass
                     self.ws = None
-                    if deneme: raise
+                    if deneme or not tekrar: raise
     async def info(self):
         try:
             v = await self.call("ssap://audio/getVolume")
@@ -234,9 +234,9 @@ async def handle(o):
                 st["engel"] = [x for x in l if x in APPS]
             sstate(st)
         elif c == "yaz":
-            await S.call("ssap://com.webos.service.ime/insertText", {"text": str(o.get("m", o.get("a", ""))), "replace": 0})
+            await ime("ssap://com.webos.service.ime/insertText", {"text": str(o.get("m", o.get("a", ""))), "replace": 0})
         elif c == "sil":
-            await S.call("ssap://com.webos.service.ime/deleteCharacters", {"count": int(o.get("a", o.get("m", 1)) or 1)})
+            await ime("ssap://com.webos.service.ime/deleteCharacters", {"count": int(o.get("a", o.get("m", 1)) or 1)})
         elif c == "hdmi":
             await ptr("type:button\nname:INPUT_HUB\n\n")
         elif c == "giris":
@@ -244,7 +244,7 @@ async def handle(o):
             if hd:
                 await S.call("ssap://system.launcher/launch", {"id": hd})
         elif c == "enter":
-            await S.call("ssap://com.webos.service.ime/sendEnterKey")
+            await ime("ssap://com.webos.service.ime/sendEnterKey")
         elif c == "tus":
             await ptr("type:button\nname:" + str(o.get("a", o.get("m", ""))).upper() + "\n\n")
         elif c == "fare":
@@ -416,6 +416,14 @@ async def yerel_baslat():
         await websockets.serve(yerel_ws, "0.0.0.0", 8766)
         YEREL[0] = "http://%s:8765/%s" % (ip, YTOK); log("yerel", YEREL[0])
     except Exception as e: log("yerel baslatilamadi", e)
+
+IME_BAD = [0.0]
+
+async def ime(uri, payload=None):
+    if time.time() < IME_BAD[0]: return
+    try: await S.call(uri, payload, 2, False)
+    except Exception as e:
+        IME_BAD[0] = time.time() + 6; log("ime yok", str(e)[:60])
 
 PTR = [None]
 async def ptr(msg):
