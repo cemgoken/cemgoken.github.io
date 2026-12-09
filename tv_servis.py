@@ -245,6 +245,8 @@ async def handle(o):
                 await S.call("ssap://system.launcher/launch", {"id": hd})
         elif c == "enter":
             await ime("ssap://com.webos.service.ime/sendEnterKey")
+        elif c == "ytara":
+            await yt_yaz(str(o.get("m", o.get("a", ""))))
         elif c == "tus":
             await ptr("type:button\nname:" + str(o.get("a", o.get("m", ""))).upper() + "\n\n")
         elif c == "fare":
@@ -416,6 +418,23 @@ async def yerel_baslat():
         await websockets.serve(yerel_ws, "0.0.0.0", 8766)
         YEREL[0] = "http://%s:8765/%s" % (ip, YTOK); log("yerel", YEREL[0])
     except Exception as e: log("yerel baslatilamadi", e)
+
+KB = ["abcdefg", "hijklmn", "opqrstu", "vwxyz-'", "1234567", "890.,?!"]
+TRM = str.maketrans("\u00e7\u011f\u0131\u00f6\u015f\u00fc\u00c7\u011e\u0130\u00d6\u015e\u00dc", "cgiosuCGIOSU")
+
+async def yt_yaz(t):
+    r = c0 = 0
+    for ch in t.translate(TRM).lower():
+        if ch == " ": hr, hc = 6, 0
+        else:
+            hr = next((i for i, w in enumerate(KB) if ch in w), None)
+            if hr is None: continue
+            hc = KB[hr].index(ch)
+        for n, d in ((hr - r, "DOWN" if hr > r else "UP"), (hc - c0, "RIGHT" if hc > c0 else "LEFT")):
+            for _ in range(abs(n)):
+                await ptr("type:button\nname:" + d + "\n\n"); await asyncio.sleep(0.15)
+        r, c0 = hr, hc
+        await ptr("type:button\nname:ENTER\n\n"); await asyncio.sleep(0.2)
 
 IME_BAD = [0.0]
 
