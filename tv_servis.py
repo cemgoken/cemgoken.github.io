@@ -424,22 +424,32 @@ async def yerel_baslat():
         YEREL[0] = "http://%s:8765/%s" % (ip, YTOK); log("yerel", YEREL[0])
     except Exception as e: log("yerel baslatilamadi", e)
 
-KB = ["abcdefg", "hijklmn", "opqrstu", "vwxyz-'", "1234567", "890.,?!"]
+KB = ["abcdefg", "hijklmn", "opqrstu", "vwxyz-'"]
 TRM = str.maketrans("\u00e7\u011f\u0131\u00f6\u015f\u00fc\u00c7\u011e\u0130\u00d6\u015e\u00dc", "cgiosuCGIOSU")
 
 async def yt_yaz(t):
     r = c0 = 0
+    async def tus(d):
+        await ptr("type:button\nname:" + d + "\n\n"); await asyncio.sleep(0.2)
+    async def git(hr, hc):
+        nonlocal r, c0
+        while r < hr:
+            await tus("DOWN"); r += 1
+            if r == 4: c0 = 1 if c0 <= 1 else (3 if c0 <= 3 else 5)
+        while r > hr:
+            await tus("UP"); r -= 1
+        st = 2 if r == 4 else 1
+        while c0 != hc:
+            if hc > c0: await tus("RIGHT"); c0 += st
+            else: await tus("LEFT"); c0 -= st
     for ch in t.translate(TRM).lower():
-        if ch == " ": hr, hc = 6, 0
+        if ch == " ": hr, hc = 4, 1
         else:
             hr = next((i for i, w in enumerate(KB) if ch in w), None)
             if hr is None: continue
             hc = KB[hr].index(ch)
-        for n, d in ((hr - r, "DOWN" if hr > r else "UP"), (hc - c0, "RIGHT" if hc > c0 else "LEFT")):
-            for _ in range(abs(n)):
-                await ptr("type:button\nname:" + d + "\n\n"); await asyncio.sleep(0.15)
-        r, c0 = hr, hc
-        await ptr("type:button\nname:ENTER\n\n"); await asyncio.sleep(0.2)
+        await git(hr, hc); await tus("ENTER")
+    await git(4, 5); await tus("ENTER")
 
 IME_BAD = [0.0]
 
