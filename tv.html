@@ -36,8 +36,8 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 #msg{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000d;border:1px solid var(--ln);padding:8px 14px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 #ov{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5}
 #ov img{max-width:96%;max-height:75%;border:1px solid var(--ln)}#ov .t{color:var(--mu);font-size:14px}
-#pk,#kp,#mw{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:6}#kp{z-index:7}
-#pk .in,#kp .in,#mw .in{background:var(--s1);border-top:2px solid var(--ac);width:100%;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#pk,#kp,#mw,#ym{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:6}#kp{z-index:7}
+#pk .in,#kp .in,#mw .in,#ym .in{background:var(--s1);border-top:2px solid var(--ac);width:100%;padding:14px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:800}
 .c.s{background:#2b1c05;border-color:var(--am);color:var(--am)}.c.s::before{content:"✓"}
 #pl button{min-height:52px}
@@ -62,9 +62,10 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 <div class="g"><button onclick="c('tikla')">Tıkla</button></div>
 <button id="yr" style="display:none" onclick="if(YR)location.href=YR">Ak&#305;c&#305; fare (evde, ayn&#305; Wi-Fi)</button><div id="pad">Fare · sürükle · dokun = tıkla</div>
 <button onclick="$('kp').style.display='none'">Kapat</button></div></div>
+<div id="ym" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="h">YouTube'da ara</div><div class="m"><input id="yq" placeholder="Aranacak yaz\u0131..." enterkeyhint="search" autocomplete="off" onkeydown="if(event.key==='Enter')yb()"></div><button class="pri" onclick="yb()">ARA</button></div></div>
 <div id="msg"></div>
 <div id="ov" onclick="this.style.display='none'"><div class="t" id="ot">Ekran görüntüsü alınıyor…</div><img id="oi" alt=""></div>
-<style>#mw{align-items:center;justify-content:center}#mw .in{width:calc(100% - 32px);max-width:420px;border:1px solid var(--ln);border-top:2px solid var(--ac);padding:16px 14px}</style><div id="mw" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="m"><input id="mi" placeholder="Ekrana yaz&#305;..." enterkeyhint="send"></div><div class="g g2" id="bs"><button class="ic bs" id="b0"></button><button class="ic bs" id="b1"></button></div><div class="m" id="be" style="display:none"><input id="bi" maxlength="20" placeholder="D&#252;&#287;me yaz&#305;s&#305;" enterkeyhint="done"></div><button class="pri" onclick="gnd()">G&#214;NDER</button><div class="g g2"><select id="rsn" class="ic" style="border:1px solid var(--ln);color:#fff;border-radius:0;height:44px;padding:0 10px;font-family:inherit;font-size:12px;letter-spacing:.06em"><option value="5">5 SN</option><option value="10">10 SN</option><option value="12" selected>12 SN</option><option value="20">20 SN</option><option value="30">30 SN</option><option value="60">60 SN</option></select><button class="ic" onclick="$('rf').click()">RES&#304;M G&#214;NDER</button></div><input id="rf" type="file" accept="image/*" style="display:none" onchange="rs(this.files[0]);this.value=''"><button class="ic" onclick="$('mw').style.display='none'">KAPAT</button></div></div>
+<style>#mw,#ym{align-items:center;justify-content:center}#mw .in,#ym .in{width:calc(100% - 32px);max-width:420px;border:1px solid var(--ln);border-top:2px solid var(--ac);padding:16px 14px}</style><div id="mw" onclick="if(event.target===this)this.style.display='none'"><div class="in"><div class="m"><input id="mi" placeholder="Ekrana yaz&#305;..." enterkeyhint="send"></div><div class="g g2" id="bs"><button class="ic bs" id="b0"></button><button class="ic bs" id="b1"></button></div><div class="m" id="be" style="display:none"><input id="bi" maxlength="20" placeholder="D&#252;&#287;me yaz&#305;s&#305;" enterkeyhint="done"></div><button class="pri" onclick="gnd()">G&#214;NDER</button><div class="g g2"><select id="rsn" class="ic" style="border:1px solid var(--ln);color:#fff;border-radius:0;height:44px;padding:0 10px;font-family:inherit;font-size:12px;letter-spacing:.06em"><option value="5">5 SN</option><option value="10">10 SN</option><option value="12" selected>12 SN</option><option value="20">20 SN</option><option value="30">30 SN</option><option value="60">60 SN</option></select><button class="ic" onclick="$('rf').click()">RES&#304;M G&#214;NDER</button></div><input id="rf" type="file" accept="image/*" style="display:none" onchange="rs(this.files[0]);this.value=''"><button class="ic" onclick="$('mw').style.display='none'">KAPAT</button></div></div>
 <div id="pk" onclick="if(event.target===this)pkKapat()"><div class="in"><div class="h" id="ph"></div><div class="g g3" id="pl"></div><button class="pri" id="pb" onclick="pkKapat()">BİTTİ</button></div></div>
 <script>
 var H={};try{H=JSON.parse(atob(location.hash.slice(1)))}catch(e){}
@@ -109,7 +110,8 @@ function pkAc(m){mod=m;var h='';
  $('pl').innerHTML=h;$('pk').style.display='flex'}
 var KN=[['22','Kanal D'],['23','Show TV'],['24','Star TV'],['25','ATV'],['26','TRT1'],['28','TV8'],['29','NOW'],['36','TLC'],['47','TV 8,5'],['54','GZT']];
 function kk(n){$('pk').style.display='none';c('kanal',n)}
-function op(k){$('pk').style.display='none';if(k==='ana')c('ana');else c('uygulama',k)}
+function op(k){$('pk').style.display='none';if(k==='ana')c('ana');else if(k==='youtube'){c('uygulama',k);$('ym').style.display='flex';setTimeout(function(){$('yq').focus()},80)}else c('uygulama',k)}
+function yb(){var v=$('yq').value.trim();if(!v)return;c('ytara',v);$('yq').value='';$('ym').style.display='none'}
 function tg(k){sel[k]=!sel[k];pkAc('kilit')}
 function pkKapat(){$('pk').style.display='none';if(mod==='kilit'){var l=AP.filter(function(a){return sel[a[0]]}).map(function(a){return a[0]});c('kilit','uygulamalar '+l.join(' '));c('kilit',l.length?'ac':'kapa')}mod=''}
 function show(d){if(d&&d.yerel){YR=d.yerel;var yb=document.getElementById('yr');if(yb)yb.style.display='flex'}var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw').title=tvOn?'TV kapat':'TV aç';$('pw').className='pwb '+(tvOn?'rd':'gr');
