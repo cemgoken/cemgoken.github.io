@@ -270,6 +270,11 @@ async def handle(o):
             S.ws = None; PTR[0] = None
             try: await S.call("ssap://system.notifications/createToast", {"message": "Eslestirme: Evet de"}, 40)
             finally: FP[0] = False
+        elif c == "web":
+            t = str(o.get("m", o.get("a", ""))).strip()
+            u = t if t.startswith("http") else ("https://" + t if ("." in t and " " not in t) else "https://www.google.com/search?q=" + urllib.parse.quote(t))
+            IZIN.update({"id": "com.webos.app.browser", "seen": False, "t": time.time()})
+            await S.call("ssap://system.launcher/open", {"target": u})
         elif c == "resim":
             u = str(o.get("u", ""))
             if not u.startswith("https://ntfy.185-87-253-64.sslip.io/file/"): raise RuntimeError("resim adresi gecersiz")
