@@ -245,6 +245,16 @@ async def handle(o):
                 await S.call("ssap://system.launcher/launch", {"id": hd})
         elif c == "enter":
             await ime("ssap://com.webos.service.ime/sendEnterKey")
+        elif c == "ytsor":
+            q = str(o.get("m", o.get("a", ""))).strip()
+            try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ara, q)
+            except Exception as e: log("yt arama", str(e)[:80]); res = []
+            await durum({"yt": res, "q": q})
+        elif c == "ytac":
+            vid = str(o.get("m", o.get("a", ""))).strip()
+            if vid:
+                IZIN.update({"id": "youtube.leanback.v4", "seen": False, "t": time.time()})
+                await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4", "contentId": vid, "params": {"contentTarget": "https://www.youtube.com/tv?v=" + vid}})
         elif c == "ytara":
             await yt_yaz(str(o.get("m", o.get("a", ""))))
         elif c == "tus":
@@ -450,6 +460,30 @@ async def yt_yaz(t):
             hc = KB[hr].index(ch)
         await git(hr, hc); await tus("ENTER")
     await git(4, 5); await tus("ENTER")
+
+def yt_ara(q):
+    req = urllib.request.Request("https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&hl=tr&gl=TR", headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"})
+    h = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
+    i = h.find("{", h.find("ytInitialData"))
+    d, _ = json.JSONDecoder().raw_decode(h[i:])
+    out = []
+    def gez(x):
+        if len(out) >= 8: return
+        if isinstance(x, dict):
+            v = x.get("videoRenderer")
+            if v and v.get("videoId"):
+                try:
+                    t = "".join(r.get("text", "") for r in v["title"]["runs"])
+                    k = "".join(r.get("text", "") for r in v.get("ownerText", {}).get("runs", []))
+                    s = v.get("lengthText", {}).get("simpleText", "CANLI")
+                    out.append({"i": v["videoId"], "t": t[:80], "k": k[:40], "s": s})
+                except Exception: pass
+            else:
+                for y in x.values(): gez(y)
+        elif isinstance(x, list):
+            for y in x: gez(y)
+    gez(d)
+    return out
 
 IME_BAD = [0.0]
 
