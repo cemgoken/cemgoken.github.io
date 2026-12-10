@@ -249,6 +249,12 @@ async def handle(o):
             try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ana)
             except Exception as e: log("yt ana", str(e)[:80]); res = {"canli": [], "yeni": [], "fav": []}
             await durum({"yh": res, "q": "#ana"})
+        elif c == "ytkey":
+            p = str(o.get("m", o.get("a", ""))).split("|")
+            if len(p) == 3:
+                json.dump({"client_id": p[0], "client_secret": p[1], "refresh_token": p[2]}, open(OAUTH_F, "w", encoding="utf-8"))
+                _AT[0] = 0; _SUBS[0] = 0; _ANA[0] = 0
+                await durum({"ytkey": "ok"})
         elif c == "favekle":
             a = str(o.get("m", o.get("a", ""))); cid, _, ad = a.partition("|")
             l = fav_oku()
@@ -506,8 +512,38 @@ def fav_oku():
 def fav_yaz(l):
     json.dump(l, open(FAV_DOSYA, "w", encoding="utf-8"), ensure_ascii=False)
 
+import urllib.parse
+OAUTH_F = os.path.join(D, "tv_oauth.json")
+_AT = [0.0, ""]
+_SUBS = [0.0, []]
+_ANA = [0.0, None]
+
+def yt_token():
+    if time.time() < _AT[0] - 60: return _AT[1]
+    o = json.load(open(OAUTH_F, encoding="utf-8"))
+    data = urllib.parse.urlencode({"client_id": o["client_id"], "client_secret": o["client_secret"], "refresh_token": o["refresh_token"], "grant_type": "refresh_token"}).encode()
+    r = json.loads(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=data), timeout=15).read())
+    _AT[0] = time.time() + int(r.get("expires_in", 3000)); _AT[1] = r["access_token"]
+    return _AT[1]
+
+def yt_subs():
+    if time.time() < _SUBS[0]: return _SUBS[1]
+    if not os.path.exists(OAUTH_F): return []
+    out = []; tok = yt_token(); pg = ""
+    for _ in range(6):
+        u = "https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&mine=true&maxResults=50&order=relevance" + (("&pageToken=" + pg) if pg else "")
+        r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": "Bearer " + tok}), timeout=15).read())
+        for it in r.get("items", []):
+            sn = it["snippet"]; out.append({"id": sn["resourceId"]["channelId"], "ad": sn["title"][:40]})
+        pg = r.get("nextPageToken", "")
+        if not pg: break
+    _SUBS[0] = time.time() + 900; _SUBS[1] = out
+    return out
+
 def yt_ana():
+    if _ANA[1] and time.time() < _ANA[0]: return _ANA[1]
     import xml.etree.ElementTree as ET, re
+    cutoff = time.strftime("%Y-%m-%d", time.localtime(time.time() - 3 * 86400))
     from concurrent.futures import ThreadPoolExecutor
     ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
     ns = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
@@ -520,6 +556,7 @@ def yt_ana():
             for e in root.findall("a:entry", ns)[:2]:
                 yeni.append({"i": e.find("y:videoId", ns).text, "t": (e.find("a:title", ns).text or "")[:60], "k": ka, "d": e.find("a:published", ns).text[:10], "c": cid})
         except Exception as e: log("rss", cid, str(e)[:60])
+        if yeni and yeni[0]["d"] < cutoff: return yeni, canli
         try:
             h = urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/channel/" + cid + "/live", headers=ua), timeout=10).read().decode("utf-8", "replace")
             m = re.search(r'<link rel="canonical" href="https://www.youtube.com/watch\?v=([\w-]{11})"', h)
@@ -528,15 +565,22 @@ def yt_ana():
                 canli = {"i": m.group(1), "t": (t.group(1) if t else "Canli yayin")[:60], "k": ad[:30], "s": "CANLI", "c": cid}
         except Exception: pass
         return yeni, canli
-    fav = fav_oku()[:14]
+    try: abo = yt_subs()
+    except Exception as e: log("abone", str(e)[:80]); abo = []
+    ids = []; fav = []
+    for f in fav_oku() + abo:
+        if f["id"] not in ids: ids.append(f["id"]); fav.append(f)
+    fav = fav[:40]
     yeni, canli = [], []
-    with ThreadPoolExecutor(7) as ex:
+    with ThreadPoolExecutor(8) as ex:
         for y, c in ex.map(bir, fav):
             yeni += y
             if c: canli.append(c)
     yeni.sort(key=lambda x: x["d"], reverse=True)
     for x in yeni: x["d"] = x["d"][5:]
-    return {"canli": canli[:4], "yeni": yeni[:10], "fav": [f["id"] for f in fav_oku()]}
+    res = {"canli": canli[:4], "yeni": yeni[:16], "fav": ids}
+    _ANA[0] = time.time() + 120; _ANA[1] = res
+    return res
 
 IME_BAD = [0.0]
 
