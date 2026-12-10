@@ -167,6 +167,9 @@ async def resim_don(prev, s):
 async def handle(o):
     c = o.get("c", ""); log("komut", o)
     try:
+        if c in ("uygulama", "web", "ytac", "kanal", "tus", "tiklaxy", "tikla", "uyari", "ana"):
+            try: await S.call("ssap://com.webos.service.tvpower/power/turnOnScreen", None, 3, False)
+            except Exception: pass
         if c == "mesaj": await S.call("ssap://system.notifications/createToast", {"message": str(o.get("m", ""))[:200]})
         elif c == "ses":
             a = str(o.get("a", o.get("m", "0")))
@@ -493,6 +496,9 @@ async def yerel_ws(ws, path=None):
                 continue
             c = o.get("c", "")
             try:
+                if c in ("tikla", "tiklaxy", "tus"):
+                    try: await S.call("ssap://com.webos.service.tvpower/power/turnOnScreen", None, 3, False)
+                    except Exception: pass
                 if c == "fare": await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (int(o["x"]), int(o["y"])))
                 elif c == "kaydir": await ptr("type:scroll\ndx:%d\ndy:%d\n\n" % (int(o.get("x", 0)), int(o["y"])))
                 elif c == "tikla": await ptr("type:click\n\n")
