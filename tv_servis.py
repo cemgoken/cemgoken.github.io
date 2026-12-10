@@ -248,7 +248,16 @@ async def handle(o):
         elif c == "ytana":
             try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ana)
             except Exception as e: log("yt ana", str(e)[:80]); res = {"canli": [], "yeni": [], "fav": []}
-            await durum({"yh": res, "q": "#ana"})
+            await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": res, "q": "#ana", "t": int(time.time())})
+        elif c == "ytkanal":
+            try: abo = await asyncio.get_event_loop().run_in_executor(None, yt_subs)
+            except Exception as e: log("ytkanal", str(e)[:80]); abo = []
+            fy = [f["id"] for f in fav_oku()]
+            n = len(abo)
+            for i in range(0, max(n, 1), 35):
+                dd = {"yk": [[a["id"], a["ad"][:28]] for a in abo[i:i + 35]], "i": i, "n": n, "q": "#kan", "t": int(time.time())}
+                if i == 0: dd["yf"] = fy
+                await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], dd)
         elif c == "ytkey":
             p = str(o.get("m", o.get("a", ""))).split("|")
             if len(p) == 3:
@@ -258,15 +267,15 @@ async def handle(o):
         elif c == "favekle":
             a = str(o.get("m", o.get("a", ""))); cid, _, ad = a.partition("|")
             l = fav_oku()
-            if cid and not any(f["id"] == cid for f in l): l.append({"id": cid, "ad": ad[:40]}); fav_yaz(l)
+            if cid and not any(f["id"] == cid for f in l): l.append({"id": cid, "ad": ad[:40]}); fav_yaz(l); _ANA[0] = 0
         elif c == "favsil":
             cid = str(o.get("m", o.get("a", ""))).strip()
-            fav_yaz([f for f in fav_oku() if f["id"] != cid])
+            fav_yaz([f for f in fav_oku() if f["id"] != cid]); _ANA[0] = 0
         elif c == "ytsor":
             q = str(o.get("m", o.get("a", ""))).strip()
             try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ara, q)
             except Exception as e: log("yt arama", str(e)[:80]); res = []
-            await durum({"yt": res, "q": q})
+            await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yt": res, "q": q, "t": int(time.time())})
         elif c == "ytac":
             vid = str(o.get("m", o.get("a", ""))).strip()
             if vid:
@@ -553,7 +562,7 @@ def yt_ana():
         try:
             root = ET.fromstring(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, headers=ua), timeout=10).read())
             ka = (root.find("a:title", ns).text or ad)[:30]
-            for e in root.findall("a:entry", ns)[:2]:
+            for e in root.findall("a:entry", ns)[:5]:
                 yeni.append({"i": e.find("y:videoId", ns).text, "t": (e.find("a:title", ns).text or "")[:48], "k": ka, "d": e.find("a:published", ns).text[:10], "c": cid})
         except Exception as e: log("rss", cid, str(e)[:60])
         if yeni and yeni[0]["d"] < cutoff: return yeni, canli
@@ -565,12 +574,7 @@ def yt_ana():
                 canli = {"i": m.group(1), "t": (t.group(1) if t else "Canli yayin")[:60], "k": ad[:30], "s": "CANLI", "c": cid}
         except Exception: pass
         return yeni, canli
-    try: abo = yt_subs()
-    except Exception as e: log("abone", str(e)[:80]); abo = []
-    ids = []; fav = []
-    for f in fav_oku() + abo:
-        if f["id"] not in ids: ids.append(f["id"]); fav.append(f)
-    fav = fav[:40]
+    fav = fav_oku()[:40]
     yeni, canli = [], []
     with ThreadPoolExecutor(8) as ex:
         for y, c in ex.map(bir, fav):
@@ -578,7 +582,7 @@ def yt_ana():
             if c: canli.append(c)
     yeni.sort(key=lambda x: x["d"], reverse=True)
     for x in yeni: x["d"] = x["d"][5:]
-    res = {"canli": canli[:4], "yeni": yeni[:14], "fav": [f["id"] for f in fav_oku()]}
+    res = {"canli": canli[:15], "yeni": yeni[:15], "fav": [f["id"] for f in fav_oku()]}
     _ANA[0] = time.time() + 120; _ANA[1] = res
     return res
 
