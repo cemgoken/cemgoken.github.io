@@ -291,11 +291,6 @@ async def handle(o):
                 except Exception as e: dr = str(e)[:60]
                 log("ytac dial", vid, dr)
                 if dr in (200, 201): return
-                try:
-                    f = await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")
-                    if f.get("appId") == "youtube.leanback.v4":
-                        await S.call("ssap://system.launcher/close", {"id": "youtube.leanback.v4"}); await asyncio.sleep(1.5)
-                except Exception: pass
                 r = await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4", "contentId": vid, "params": {"contentTarget": "v=" + vid}})
                 log("ytac", vid, str(r)[:80])
         elif c == "ytara":
@@ -615,7 +610,9 @@ def yt_ana():
         try:
             h = urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/channel/" + cid + "/live", headers=ua), timeout=10).read().decode("utf-8", "replace")
             m = re.search(r'<link rel="canonical" href="https://www.youtube.com/watch\?v=([\w-]{11})"', h)
-            if m and ('"isLive":true' in h or '"isLiveNow":true' in h) and '"isUpcoming":true' not in h:
+            dt = re.search(r'"dateText":\{"simpleText":"([^"]*)"', h)
+            yeni_basladi = (not dt) or any(w in dt.group(1) for w in ("önce", "ago"))
+            if m and ('"isLive":true' in h or '"isLiveNow":true' in h) and '"isUpcoming":true' not in h and yeni_basladi:
                 t = re.search(r'<meta name="title" content="([^"]*)"', h) or re.search(r'<meta property="og:title" content="([^"]*)"', h)
                 canli = {"i": m.group(1), "t": (t.group(1) if t else "Canli yayin")[:60], "k": ad[:30], "s": "CANLI", "c": cid}
         except Exception: pass
