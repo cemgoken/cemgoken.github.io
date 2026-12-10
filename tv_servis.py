@@ -423,8 +423,8 @@ YEREL_HTML = r'''<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="vi
 #tp{height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.08em}
 #pad{position:absolute;left:10px;right:10px;top:40px;bottom:76px;border:1px dashed #2a3748;background:repeating-linear-gradient(45deg,#121821,#121821 8px,#161d28 8px,#161d28 16px);display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center;padding:0 20px}
 #bar{position:absolute;left:10px;right:10px;bottom:10px;height:58px;display:flex;gap:8px}
-button{flex:1;border:1px solid #2a3748;background:#171f2b;color:#e6edf5;font-size:15px;font-weight:600;border-radius:0;font-family:inherit}button:active{background:#22405c}</style></head>
-<body><div id="tp">BAGLANIYOR</div><div id="pad">S&uuml;r&uuml;kle &middot; dokun = t&#305;kla &middot; iki parmak = kayd&#305;r</div>
+button{flex:1;border:1px solid #2a3748;background:#171f2b;color:#e6edf5;font-size:15px;font-weight:600;border-radius:0;font-family:inherit}button:active{background:#22405c}#ek{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}</style></head>
+<body><div id="tp">BAGLANIYOR</div><div id="pad"><img id="ek" alt=""></div>
 <div id="bar"><button data-t="BACK">Geri</button><button data-t="HOME">Ana</button><button data-t="ENTER">Tamam</button><button id="gm">H&#305;z &minus;</button><button id="gp">H&#305;z +</button></div>
 <script>
 var T="__TOK__",ws,ok=false,tp=document.getElementById("tp");
@@ -438,17 +438,28 @@ P.addEventListener("touchstart",function(e){e.preventDefault();n=e.touches.lengt
 P.addEventListener("touchmove",function(e){e.preventDefault();var t=e.touches[0],dx=t.clientX-lx,dy=t.clientY-ly;lx=t.clientX;ly=t.clientY;mv+=Math.abs(dx)+Math.abs(dy);
 if(e.touches.length>=2){sc+=dy;var k=Math.trunc(sc/6);if(k){s({c:"kaydir",x:0,y:k});sc-=k*6}}
 else{var sp=Math.hypot(dx,dy),g=1+(2*G-1)*Math.pow(Math.min(sp/30,1),2);ax+=dx*g;ay+=dy*g;q()}},{passive:false});
-P.addEventListener("touchend",function(e){e.preventDefault();if(e.touches.length==0){if(n==1&&mv<8&&Date.now()-t0<300)s({c:"tikla"});sc=0;n=0}},{passive:false});
+P.addEventListener("touchend",function(e){e.preventDefault();if(e.touches.length==0){if(n==1&&mv<8&&Date.now()-t0<300)tik(lx,ly);sc=0;n=0}},{passive:false});
 var G=3.5;try{var gs=parseFloat(localStorage.getItem("g"));if(gs>0)G=gs}catch(e){}
 function gset(m){G=Math.max(1,Math.min(20,G*m));try{localStorage.setItem("g",G)}catch(e){}tp.textContent="HIZ "+G.toFixed(1)}
 document.getElementById("gm").onclick=function(){gset(0.8)};document.getElementById("gp").onclick=function(){gset(1.25)};
 var md=false;
 P.addEventListener("mousedown",function(e){md=true;lx=e.clientX;ly=e.clientY;mv=0;t0=Date.now()});
 window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=1+(2*G-1)*Math.pow(Math.min(sp/30,1),2);ax+=dx*g;ay+=dy*g;q()});
-window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)s({c:"tikla"})});
+window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)tik(lx,ly)});
 P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:e.deltaY>0?3:-3})},{passive:false});
 Array.prototype.forEach.call(document.querySelectorAll("#bar button[data-t]"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
+function tik(cx,cy){var r=E.getBoundingClientRect(),iw=E.naturalWidth||16,ih=E.naturalHeight||9,k=Math.min(r.width/iw,r.height/ih),w=iw*k,h=ih*k,x0=r.left+(r.width-w)/2,y0=r.top+(r.height-h)/2,x=(cx-x0)/w,y=(cy-y0)/h;if(x<0||x>1||y<0||y>1){s({c:"tikla"});return}s({c:"tiklaxy",x:+x.toFixed(4),y:+y.toFixed(4)})}
+var E=document.getElementById("ek");function yen(){E.src="/"+T+"/ekran.jpg?"+Date.now()}E.onload=function(){setTimeout(yen,document.hidden?1500:60)};E.onerror=function(){setTimeout(yen,1000)};yen();
 </script></body></html>'''
+async def ekran_al():
+    try: r = await S.call("ssap://tv/executeOneShot", {"path": "/tmp/k.jpg", "method": "DISPLAY", "format": "JPG", "width": 640, "height": 360})
+    except Exception: r = await S.call("ssap://tv/executeOneShot")
+    u = r.get("imageUri")
+    if not u: raise RuntimeError("goruntu yok")
+    def al():
+        cx = ssl.create_default_context(); cx.check_hostname = False; cx.verify_mode = ssl.CERT_NONE
+        return urllib.request.urlopen(u, timeout=5, context=cx).read()
+    return await asyncio.get_event_loop().run_in_executor(None, al)
 def yerel_ip():
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect((CFG.get("host", "192.168.1.1"), 80)); ip = s.getsockname()[0]; s.close(); return ip
@@ -461,9 +472,11 @@ async def yerel_http(r, w):
             if h in (b"\r\n", b"\n", b""): break
         p = ln.decode("latin1").split(" ")
         yol = p[1] if len(p) > 1 else "/"
-        if yol.split("?")[0].strip("/") == YTOK: body = YEREL_HTML.replace("__TOK__", YTOK).encode("utf-8"); st = b"200 OK"
+        yy = yol.split("?")[0].strip("/"); ct = b"text/html; charset=utf-8"
+        if yy == YTOK: body = YEREL_HTML.replace("__TOK__", YTOK).encode("utf-8"); st = b"200 OK"
+        elif yy == YTOK + "/ekran.jpg": body = await ekran_al(); st = b"200 OK"; ct = b"image/jpeg"
         else: body = b"yok"; st = b"404 Not Found"
-        w.write(b"HTTP/1.1 " + st + b"\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: " + str(len(body)).encode() + b"\r\nConnection: close\r\n\r\n" + body)
+        w.write(b"HTTP/1.1 " + st + b"\r\nContent-Type: " + ct + b"\r\nCache-Control: no-store\r\nContent-Length: " + str(len(body)).encode() + b"\r\nConnection: close\r\n\r\n" + body)
         await w.drain()
     except Exception: pass
     finally:
@@ -483,6 +496,7 @@ async def yerel_ws(ws, path=None):
                 if c == "fare": await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (int(o["x"]), int(o["y"])))
                 elif c == "kaydir": await ptr("type:scroll\ndx:%d\ndy:%d\n\n" % (int(o.get("x", 0)), int(o["y"])))
                 elif c == "tikla": await ptr("type:click\n\n")
+                elif c == "tiklaxy": await git_xy(float(o["x"]), float(o["y"])); await ptr("type:click\n\n")
                 elif c == "tus": await ptr("type:button\nname:" + str(o.get("a", "")).upper() + "\n\n")
             except Exception as e: log("yerel", c, e)
     except Exception: pass
