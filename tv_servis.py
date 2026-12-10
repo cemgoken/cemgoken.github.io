@@ -637,7 +637,7 @@ def yt_ana():
             canli += [x for x in L if x.get("s") == "CANLI"]
         kaynak.append(yeni)
         mix, gor = [], set()
-        while any(kaynak) and len(mix) < 30:
+        while any(kaynak) and len(mix) < 60:
             for L in kaynak:
                 if L:
                     x = L.pop(0)
