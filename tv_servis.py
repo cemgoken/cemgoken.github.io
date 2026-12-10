@@ -457,7 +457,7 @@ function gset(m){G=Math.max(1,Math.min(20,G*m));try{localStorage.setItem("g",G)}
 document.getElementById("gm").onclick=function(){gset(0.8)};document.getElementById("gp").onclick=function(){gset(1.25)};
 var md=false;
 P.addEventListener("mousedown",function(e){md=true;lx=e.clientX;ly=e.clientY;mv=0;t0=Date.now()});
-var HP=null,hp=false;P.addEventListener("mousemove",function(e){if(md){mv+=Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)}var p=norm(e.clientX,e.clientY);if(p){HP=p;if(!hp){hp=true;setTimeout(function(){hp=false;s({c:"git",x:HP[0],y:HP[1]})},60)}}});
+var HP=null,hp=0;P.addEventListener("mousemove",function(e){if(md){mv+=Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)}var p=norm(e.clientX,e.clientY);if(p){HP=p;clearTimeout(hp);hp=setTimeout(function(){s({c:"git",x:HP[0],y:HP[1]})},140)}});
 window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)tik(lx,ly)});
 P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:Math.max(-60,Math.min(60,-Math.round(e.deltaY/4)))||(e.deltaY>0?-10:10)})},{passive:false});
 Array.prototype.forEach.call(document.querySelectorAll("#bar button[data-t]"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
@@ -510,7 +510,7 @@ async def yerel_ws(ws, path=None):
                 if c in ("tikla", "tiklaxy", "tus"):
                     try: await S.call("ssap://com.webos.service.tvpower/power/turnOnScreen", None, 3, False)
                     except Exception: pass
-                if c == "git": await git_rel(float(o["x"]), float(o["y"]))
+                if c == "git": await git_xy(float(o["x"]), float(o["y"]))
                 elif c == "fare": POS[0] = None; await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (int(o["x"]), int(o["y"])))
                 elif c == "kaydir": await ptr("type:scroll\ndx:%d\ndy:%d\n\n" % (int(o.get("x", 0)), int(o["y"])))
                 elif c == "tikla": await ptr("type:click\n\n")
