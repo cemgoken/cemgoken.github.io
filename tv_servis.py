@@ -251,6 +251,11 @@ async def handle(o):
             tt = int(time.time()); yy = res.get("yeni", [])
             for p in range(0, max(len(yy), 1), 15): await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"yeni": yy[p:p + 15], "p": p, "fav": res.get("fav", []) if p == 0 else None, "ar": res.get("ar", []) if p == 0 else None}, "q": "#ana", "t": tt})
             await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"canli": res.get("canli", [])}, "q": "#ana", "t": tt})
+        elif c == "ytkod":
+            try: ok = await ytl_pair(str(o.get("m", o.get("a", ""))))
+            except Exception as e: ok = False; log("ytkod", type(e).__name__, str(e)[:60])
+            log("ytkod sonuc", ok)
+            await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"ytkod": bool(ok), "t": int(time.time())})
         elif c == "araekle" or c == "arasil":
             q = str(o.get("m", o.get("a", ""))).strip()[:60]
             l = [x for x in ara_oku() if x != q]
@@ -287,6 +292,16 @@ async def handle(o):
             vid = str(o.get("m", o.get("a", ""))).strip()
             if vid:
                 IZIN.update({"id": "youtube.leanback.v4", "seen": False, "t": time.time()})
+                if os.path.exists(YTL_F):
+                    try:
+                        f = await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")
+                        if f.get("appId") != "youtube.leanback.v4":
+                            await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4"}); await asyncio.sleep(7)
+                    except Exception: pass
+                    try: lr = await ytl_play(vid)
+                    except Exception as e: lr = type(e).__name__ + " " + str(e)[:60]
+                    log("ytac lounge", vid, lr)
+                    if lr is True: return
                 try: dr = await asyncio.get_event_loop().run_in_executor(None, dial_ac, vid)
                 except Exception as e: dr = str(e)[:60]
                 log("ytac dial", vid, dr)
@@ -631,7 +646,6 @@ def yt_ana():
         kaynak = []
         for L in sl:
             kaynak.append([x for x in L if x.get("s") != "CANLI"])
-            canli += [x for x in L if x.get("s") == "CANLI"]
         kaynak.append(yeni)
         mix, gor = [], set()
         while any(kaynak) and len(mix) < 60:
@@ -699,6 +713,28 @@ def dial_ac(vid):
     req = urllib.request.Request(DIAL[0], data=("v=" + vid).encode(), method="POST", headers={"Content-Type": "text/plain; charset=utf-8"})
     try: return urllib.request.urlopen(req, timeout=8).status
     except urllib.error.HTTPError as e: return "http %d" % e.code
+
+YTL_F = os.path.join(D, "tv_ytl.json")
+async def ytl_pair(code):
+    from pyytlounge import YtLoungeApi
+    async with YtLoungeApi("TV Kumanda") as api:
+        ok = await api.pair(code.replace(" ", ""))
+        if ok: json.dump(api.store_auth_state(), open(YTL_F, "w"))
+        return ok
+async def ytl_play(vid):
+    from pyytlounge import YtLoungeApi
+    if not os.path.exists(YTL_F): return "eslesme yok"
+    async with YtLoungeApi("TV Kumanda") as api:
+        api.load_auth_state(json.load(open(YTL_F)))
+        try:
+            if not await api.connect(): raise RuntimeError("baglanamadi")
+        except Exception:
+            await api.refresh_auth()
+            if not await api.connect(): return "baglanamadi"
+        r = await api.play_video(vid)
+        try: json.dump(api.store_auth_state(), open(YTL_F, "w"))
+        except Exception: pass
+        return r
 
 IME_BAD = [0.0]
 
