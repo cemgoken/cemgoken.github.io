@@ -479,7 +479,7 @@ def yt_ara(q):
     d, _ = json.JSONDecoder().raw_decode(h[i:])
     out = []
     def gez(x):
-        if len(out) >= 8: return
+        if len(out) >= 10: return
         if isinstance(x, dict):
             v = x.get("videoRenderer")
             if v and v.get("videoId"):
