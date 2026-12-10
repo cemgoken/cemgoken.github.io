@@ -287,12 +287,16 @@ async def handle(o):
             vid = str(o.get("m", o.get("a", ""))).strip()
             if vid:
                 IZIN.update({"id": "youtube.leanback.v4", "seen": False, "t": time.time()})
+                try: dr = await asyncio.get_event_loop().run_in_executor(None, dial_ac, vid)
+                except Exception as e: dr = str(e)[:60]
+                log("ytac dial", vid, dr)
+                if dr in (200, 201): return
                 try:
                     f = await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")
                     if f.get("appId") == "youtube.leanback.v4":
                         await S.call("ssap://system.launcher/close", {"id": "youtube.leanback.v4"}); await asyncio.sleep(1.5)
                 except Exception: pass
-                r = await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4", "contentId": vid, "params": {"contentTarget": "https://www.youtube.com/tv?v=" + vid}})
+                r = await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4", "contentId": vid, "params": {"contentTarget": "v=" + vid}})
                 log("ytac", vid, str(r)[:80])
         elif c == "ytara":
             await yt_yaz(str(o.get("m", o.get("a", ""))))
@@ -611,8 +615,8 @@ def yt_ana():
         try:
             h = urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/channel/" + cid + "/live", headers=ua), timeout=10).read().decode("utf-8", "replace")
             m = re.search(r'<link rel="canonical" href="https://www.youtube.com/watch\?v=([\w-]{11})"', h)
-            if m and ('"isLive":true' in h or '"isLiveNow":true' in h):
-                t = re.search(r'<meta property="og:title" content="([^"]*)"', h)
+            if m and ('"isLive":true' in h or '"isLiveNow":true' in h) and '"isUpcoming":true' not in h:
+                t = re.search(r'<meta name="title" content="([^"]*)"', h) or re.search(r'<meta property="og:title" content="([^"]*)"', h)
                 canli = {"i": m.group(1), "t": (t.group(1) if t else "Canli yayin")[:60], "k": ad[:30], "s": "CANLI", "c": cid}
         except Exception: pass
         return yeni, canli
@@ -675,6 +679,29 @@ def abone_dongu():
         try: abone_tazele()
         except Exception as e: log("abone dongu", str(e)[:60])
         time.sleep(600)
+
+DIAL = [None]
+def dial_ac(vid):
+    if not DIAL[0]:
+        msg = ("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 1\r\nST: urn:dial-multiscreen-org:service:dial:1\r\n\r\n").encode()
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(3)
+        loc = None
+        try:
+            s.sendto(msg, (HOST, 1900))
+            while not loc:
+                dd, a = s.recvfrom(4096)
+                if a[0] == HOST:
+                    for ln in dd.decode("latin1").split("\r\n"):
+                        if ln.lower().startswith("location:"): loc = ln.split(":", 1)[1].strip()
+        except Exception: pass
+        s.close()
+        if not loc: return "ssdp yok"
+        au = urllib.request.urlopen(loc, timeout=4).headers.get("Application-URL")
+        if not au: return "app-url yok"
+        DIAL[0] = au.rstrip("/") + "/YouTube"
+    req = urllib.request.Request(DIAL[0], data=("v=" + vid).encode(), method="POST", headers={"Content-Type": "text/plain; charset=utf-8"})
+    try: return urllib.request.urlopen(req, timeout=8).status
+    except urllib.error.HTTPError as e: return "http %d" % e.code
 
 IME_BAD = [0.0]
 
