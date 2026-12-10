@@ -554,7 +554,7 @@ def yt_ana():
             root = ET.fromstring(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, headers=ua), timeout=10).read())
             ka = (root.find("a:title", ns).text or ad)[:30]
             for e in root.findall("a:entry", ns)[:2]:
-                yeni.append({"i": e.find("y:videoId", ns).text, "t": (e.find("a:title", ns).text or "")[:60], "k": ka, "d": e.find("a:published", ns).text[:10], "c": cid})
+                yeni.append({"i": e.find("y:videoId", ns).text, "t": (e.find("a:title", ns).text or "")[:48], "k": ka, "d": e.find("a:published", ns).text[:10], "c": cid})
         except Exception as e: log("rss", cid, str(e)[:60])
         if yeni and yeni[0]["d"] < cutoff: return yeni, canli
         try:
@@ -578,7 +578,7 @@ def yt_ana():
             if c: canli.append(c)
     yeni.sort(key=lambda x: x["d"], reverse=True)
     for x in yeni: x["d"] = x["d"][5:]
-    res = {"canli": canli[:4], "yeni": yeni[:16], "fav": ids}
+    res = {"canli": canli[:4], "yeni": yeni[:14], "fav": [f["id"] for f in fav_oku()]}
     _ANA[0] = time.time() + 120; _ANA[1] = res
     return res
 
