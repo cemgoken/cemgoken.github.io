@@ -508,11 +508,12 @@ def tarih(s):
     return time.strftime("%Y-%m-%d", time.localtime(time.time() - int(m.group(1)) * b))
 
 def yt_ara_canli(q):
+    import re
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(2) as ex:
         a = ex.submit(yt_ara, q, "EgJAAQ%3D%3D"); b = ex.submit(yt_ara, q)
         kel = [w for w in q.lower().split() if len(w) > 1]
-        try: ca = [x for x in a.result() if x.get("s") == "CANLI" and any(w in (x["t"] + " " + x["k"]).lower() for w in kel)]
+        try: ca = [x for x in a.result() if x.get("s") == "CANLI" and any(re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", (x["t"] + " " + x["k"]).lower()) for w in kel)]
         except Exception: ca = []
         no = b.result()
     gor = set(x["i"] for x in ca)
