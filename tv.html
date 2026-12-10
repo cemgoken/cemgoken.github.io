@@ -106,7 +106,7 @@ function mut(){c('sessiz',mute?'kapa':'ac')}
 function shot(){$('ot').textContent='Ekran görüntüsü alınıyor…';$('oi').style.display='none';$('ov').style.display='flex';c('goruntu')}
 function pkAc(m){mod=m;var h='';
  if(m==='ac'){$('ph').textContent='Hangi uygulama açılsın?';$('pb').style.display='none';
-  AP.concat([['canli','Canlı TV'],['ana','Ana ekran']]).forEach(function(a){h+='<button onclick="op(\''+a[0]+'\')">'+a[1]+'</button>'})}
+  [['youtube','YouTube'],['tarayici','WEB'],['netflix','Netflix'],['spotify','Spotify'],['hbo','HBO'],['tod','TOD'],['iptv','IP TV'],['canli','Canl\u0131 TV']].forEach(function(a){h+='<button onclick="op(\''+a[0]+'\')">'+a[1]+'</button>'})}
  else if(m==='kanal'){$('ph').textContent='Kanal seç';$('pb').style.display='none';
   KN.forEach(function(a){h+='<button onclick="kk(\''+a[0]+'\')">'+a[1]+'</button>'})}
  else{$('ph').textContent='Kilitlenecek uygulamaları seç';$('pb').style.display='block';
