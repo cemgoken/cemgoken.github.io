@@ -248,7 +248,12 @@ async def handle(o):
         elif c == "ytana":
             try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ana)
             except Exception as e: log("yt ana", str(e)[:80]); res = {"canli": [], "yeni": [], "fav": []}
-            await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": res, "q": "#ana", "t": int(time.time())})
+            tt = int(time.time()); await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"yeni": res.get("yeni", []), "fav": res.get("fav", []), "ar": res.get("ar", [])}, "q": "#ana", "t": tt}); await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"canli": res.get("canli", [])}, "q": "#ana", "t": tt})
+        elif c == "araekle" or c == "arasil":
+            q = str(o.get("m", o.get("a", ""))).strip()[:60]
+            l = [x for x in ara_oku() if x != q]
+            if c == "araekle" and q: l.append(q)
+            ara_yaz(l); _ANA[0] = 0
         elif c == "ytkanal":
             try: abo = await asyncio.get_event_loop().run_in_executor(None, yt_subs)
             except Exception as e: log("ytkanal", str(e)[:80]); abo = []
@@ -521,6 +526,16 @@ def fav_oku():
 def fav_yaz(l):
     json.dump(l, open(FAV_DOSYA, "w", encoding="utf-8"), ensure_ascii=False)
 
+ARA_F = os.path.join(D, "tv_ara.json")
+def ara_oku():
+    try: return json.load(open(ARA_F, encoding="utf-8"))
+    except Exception: return []
+def ara_yaz(l):
+    json.dump(l, open(ARA_F, "w", encoding="utf-8"), ensure_ascii=False)
+def ara1(q):
+    try: return yt_ara(q)
+    except Exception as e: log("kayitli arama", str(e)[:60]); return []
+
 import urllib.parse
 OAUTH_F = os.path.join(D, "tv_oauth.json")
 _AT = [0.0, ""]
@@ -582,7 +597,27 @@ def yt_ana():
             if c: canli.append(c)
     yeni.sort(key=lambda x: x["d"], reverse=True)
     for x in yeni: x["d"] = x["d"][5:]
-    res = {"canli": canli[:15], "yeni": yeni[:15], "fav": [f["id"] for f in fav_oku()]}
+    ar = ara_oku()
+    if ar:
+        with ThreadPoolExecutor(4) as ex:
+            sl = list(ex.map(ara1, ar))
+        kaynak = []
+        for L in sl:
+            kaynak.append([x for x in L if x.get("s") != "CANLI"])
+            canli += [x for x in L if x.get("s") == "CANLI"]
+        kaynak.append(yeni)
+        mix, gor = [], set()
+        while any(kaynak) and len(mix) < 15:
+            for L in kaynak:
+                if L:
+                    x = L.pop(0)
+                    if x["i"] not in gor: gor.add(x["i"]); mix.append(x)
+        yeni = mix
+    def kisa(x): return {k: (v[:48] if k == "t" else v) for k, v in x.items() if k in ("i", "t", "k", "d")}
+    cg, cl = set(), []
+    for x in canli:
+        if x["i"] not in cg: cg.add(x["i"]); cl.append(kisa(x))
+    res = {"canli": cl[:15], "yeni": [kisa(x) for x in yeni[:15]], "fav": [f["id"] for f in fav_oku()], "ar": ar}
     _ANA[0] = time.time() + 120; _ANA[1] = res
     return res
 
