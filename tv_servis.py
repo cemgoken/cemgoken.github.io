@@ -604,7 +604,7 @@ def yt_ana():
         try:
             root = ET.fromstring(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, headers=ua), timeout=10).read())
             ka = (root.find("a:title", ns).text or ad)[:30]
-            for e in root.findall("a:entry", ns)[:5]:
+            for e in root.findall("a:entry", ns)[:15]:
                 yeni.append({"i": e.find("y:videoId", ns).text, "t": (e.find("a:title", ns).text or "")[:48], "k": ka, "d": e.find("a:published", ns).text[:10], "c": cid})
         except Exception as e: log("rss", cid, str(e)[:60])
         if yeni and yeni[0]["d"] < cutoff: return yeni, canli
@@ -640,7 +640,6 @@ def yt_ana():
                     if x["i"] not in gor: gor.add(x["i"]); mix.append(x)
         yeni = mix
     gor = set(x["i"] for x in yeni)
-    yeni = yeni + [x for x in _SUBV[1] if x["i"] not in gor]
     yeni.sort(key=lambda x: x.get("d", ""), reverse=True)
     yeni = [dict(x) for x in yeni[:50]]
     for x in yeni:
@@ -735,7 +734,6 @@ async def main():
     asyncio.create_task(watcher())
     asyncio.create_task(izleyici())
     asyncio.create_task(yerel_baslat())
-    threading.Thread(target=abone_dongu, daemon=True).start()
     log("servis basladi", CFG["komut"])
     while True:
         o = await q.get()
