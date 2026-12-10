@@ -293,15 +293,23 @@ async def handle(o):
             if vid:
                 IZIN.update({"id": "youtube.leanback.v4", "seen": False, "t": time.time()})
                 if os.path.exists(YTL_F):
+                    bekle = False
                     try:
                         f = await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")
                         if f.get("appId") != "youtube.leanback.v4":
-                            await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4"}); await asyncio.sleep(7)
+                            await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4"}); bekle = True
                     except Exception: pass
-                    try: lr = await ytl_play(vid)
+                    t0 = time.time()
+                    try: lr = await ytl_play(vid, bekle)
                     except Exception as e: lr = type(e).__name__ + " " + str(e)[:60]
-                    log("ytac lounge", vid, lr)
-                    if lr is True: return
+                    log("ytac lounge", vid, lr, "%.1f sn" % (time.time() - t0))
+                    if lr is True:
+                        async def gosterge():
+                            await asyncio.sleep(4 if bekle else 3)
+                            try: await ptr("type:button\nname:UP\n\n")
+                            except Exception: pass
+                        asyncio.create_task(gosterge())
+                        return
                 try: dr = await asyncio.get_event_loop().run_in_executor(None, dial_ac, vid)
                 except Exception as e: dr = str(e)[:60]
                 log("ytac dial", vid, dr)
@@ -721,11 +729,22 @@ async def ytl_pair(code):
         ok = await api.pair(code.replace(" ", ""))
         if ok: json.dump(api.store_auth_state(), open(YTL_F, "w"))
         return ok
-async def ytl_play(vid):
+async def ytl_play(vid, bekle=False):
     from pyytlounge import YtLoungeApi
     if not os.path.exists(YTL_F): return "eslesme yok"
     async with YtLoungeApi("TV Kumanda") as api:
         api.load_auth_state(json.load(open(YTL_F)))
+        if bekle:
+            son = time.time() + 15; yenilendi = False
+            while time.time() < son:
+                try:
+                    if await api.is_available(): break
+                except Exception:
+                    if not yenilendi:
+                        yenilendi = True
+                        try: await api.refresh_auth()
+                        except Exception: pass
+                await asyncio.sleep(0.6)
         try:
             if not await api.connect(): raise RuntimeError("baglanamadi")
         except Exception:
