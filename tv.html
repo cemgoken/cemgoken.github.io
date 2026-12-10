@@ -73,7 +73,7 @@ button:active{filter:brightness(1.4);transform:translateY(1px)}
 <div id="pk" onclick="if(event.target===this)pkKapat()"><div class="in"><div class="h" id="ph"></div><div class="g g3" id="pl"></div><button class="pri" id="pb" onclick="pkKapat()">BİTTİ</button></div></div>
 <script>
 var H={};try{H=JSON.parse(atob(location.hash.slice(1)))}catch(e){}
-var tvOn=false,K=H.k,Dt=H.d,cur='',kil=false,mute=false,sel={},mod='';
+var tvOn=false,K=(H.k&&!/-k$/.test(H.k)?H.k+'-k':H.k),Dt=H.d,cur='',kil=false,mute=false,sel={},mod='';
 var AP=[['youtube','YouTube'],['tarayici','Tarayıcı'],['netflix','Netflix'],['prime','Prime'],['disney','Disney+'],['spotify','Spotify'],['hbo','HBO Max'],['tod','TOD'],['iptv','IPTV'],['oyun','Oyun'],['appletv','Apple TV'],['tvplus','TV+']];
 function $(i){return document.getElementById(i)}
 function toast(s){var m=$('msg');m.textContent=s;m.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(function(){m.style.opacity=0},1600)}
