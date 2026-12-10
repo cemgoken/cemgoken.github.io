@@ -492,6 +492,13 @@ async def yt_yaz(t):
         await git(hr, hc); await tus("ENTER")
     await git(4, 5); await tus("ENTER")
 
+def tarih(s):
+    import re
+    m = re.search(r"(\d+)\s*(saniye|dakika|saat|gün|hafta|ay|yıl)", s or "")
+    if not m: return ""
+    b = {"saniye": 1, "dakika": 60, "saat": 3600, "gün": 86400, "hafta": 604800, "ay": 2592000, "yıl": 31536000}[m.group(2)]
+    return time.strftime("%Y-%m-%d", time.localtime(time.time() - int(m.group(1)) * b))
+
 def yt_ara(q):
     req = urllib.request.Request("https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&hl=tr&gl=TR", headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"})
     h = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
@@ -508,7 +515,7 @@ def yt_ara(q):
                     k = "".join(r.get("text", "") for r in v.get("ownerText", {}).get("runs", []))
                     s = v.get("lengthText", {}).get("simpleText", "CANLI")
                     cid = v.get("ownerText", {}).get("runs", [{}])[0].get("navigationEndpoint", {}).get("browseEndpoint", {}).get("browseId", "")
-                    out.append({"i": v["videoId"], "t": t[:70], "k": k[:30], "s": s, "c": cid})
+                    out.append({"i": v["videoId"], "t": t[:70], "k": k[:30], "s": s, "c": cid, "d": tarih(v.get("publishedTimeText", {}).get("simpleText", ""))})
                 except Exception: pass
             else:
                 for y in x.values(): gez(y)
@@ -596,7 +603,6 @@ def yt_ana():
             yeni += y
             if c: canli.append(c)
     yeni.sort(key=lambda x: x["d"], reverse=True)
-    for x in yeni: x["d"] = x["d"][5:]
     ar = ara_oku()
     if ar:
         with ThreadPoolExecutor(4) as ex:
@@ -607,12 +613,15 @@ def yt_ana():
             canli += [x for x in L if x.get("s") == "CANLI"]
         kaynak.append(yeni)
         mix, gor = [], set()
-        while any(kaynak) and len(mix) < 15:
+        while any(kaynak) and len(mix) < 30:
             for L in kaynak:
                 if L:
                     x = L.pop(0)
                     if x["i"] not in gor: gor.add(x["i"]); mix.append(x)
         yeni = mix
+    yeni.sort(key=lambda x: x.get("d", ""), reverse=True)
+    for x in yeni:
+        if x.get("d"): x["d"] = x["d"][5:]
     def kisa(x): return {k: (v[:48] if k == "t" else v) for k, v in x.items() if k in ("i", "t", "k", "d")}
     cg, cl = set(), []
     for x in canli:
