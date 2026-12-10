@@ -245,6 +245,17 @@ async def handle(o):
                 await S.call("ssap://system.launcher/launch", {"id": hd})
         elif c == "enter":
             await ime("ssap://com.webos.service.ime/sendEnterKey")
+        elif c == "ytana":
+            try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ana)
+            except Exception as e: log("yt ana", str(e)[:80]); res = {"canli": [], "yeni": [], "fav": []}
+            await durum({"yh": res, "q": "#ana"})
+        elif c == "favekle":
+            a = str(o.get("m", o.get("a", ""))); cid, _, ad = a.partition("|")
+            l = fav_oku()
+            if cid and not any(f["id"] == cid for f in l): l.append({"id": cid, "ad": ad[:40]}); fav_yaz(l)
+        elif c == "favsil":
+            cid = str(o.get("m", o.get("a", ""))).strip()
+            fav_yaz([f for f in fav_oku() if f["id"] != cid])
         elif c == "ytsor":
             q = str(o.get("m", o.get("a", ""))).strip()
             try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ara, q)
@@ -476,7 +487,8 @@ def yt_ara(q):
                     t = "".join(r.get("text", "") for r in v["title"]["runs"])
                     k = "".join(r.get("text", "") for r in v.get("ownerText", {}).get("runs", []))
                     s = v.get("lengthText", {}).get("simpleText", "CANLI")
-                    out.append({"i": v["videoId"], "t": t[:80], "k": k[:40], "s": s})
+                    cid = v.get("ownerText", {}).get("runs", [{}])[0].get("navigationEndpoint", {}).get("browseEndpoint", {}).get("browseId", "")
+                    out.append({"i": v["videoId"], "t": t[:70], "k": k[:30], "s": s, "c": cid})
                 except Exception: pass
             else:
                 for y in x.values(): gez(y)
@@ -484,6 +496,47 @@ def yt_ara(q):
             for y in x: gez(y)
     gez(d)
     return out
+
+FAV_DOSYA = os.path.join(D, "tv_fav.json")
+
+def fav_oku():
+    try: return json.load(open(FAV_DOSYA, encoding="utf-8"))
+    except Exception: return []
+
+def fav_yaz(l):
+    json.dump(l, open(FAV_DOSYA, "w", encoding="utf-8"), ensure_ascii=False)
+
+def yt_ana():
+    import xml.etree.ElementTree as ET, re
+    from concurrent.futures import ThreadPoolExecutor
+    ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
+    ns = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
+    def bir(f):
+        cid, ad = f["id"], f.get("ad", "")
+        yeni, canli = [], None
+        try:
+            root = ET.fromstring(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, headers=ua), timeout=10).read())
+            ka = (root.find("a:title", ns).text or ad)[:30]
+            for e in root.findall("a:entry", ns)[:2]:
+                yeni.append({"i": e.find("y:videoId", ns).text, "t": (e.find("a:title", ns).text or "")[:60], "k": ka, "d": e.find("a:published", ns).text[:10], "c": cid})
+        except Exception as e: log("rss", cid, str(e)[:60])
+        try:
+            h = urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/channel/" + cid + "/live", headers=ua), timeout=10).read().decode("utf-8", "replace")
+            m = re.search(r'<link rel="canonical" href="https://www.youtube.com/watch\?v=([\w-]{11})"', h)
+            if m and ('"isLive":true' in h or '"isLiveNow":true' in h):
+                t = re.search(r'<meta property="og:title" content="([^"]*)"', h)
+                canli = {"i": m.group(1), "t": (t.group(1) if t else "Canli yayin")[:60], "k": ad[:30], "s": "CANLI", "c": cid}
+        except Exception: pass
+        return yeni, canli
+    fav = fav_oku()[:14]
+    yeni, canli = [], []
+    with ThreadPoolExecutor(7) as ex:
+        for y, c in ex.map(bir, fav):
+            yeni += y
+            if c: canli.append(c)
+    yeni.sort(key=lambda x: x["d"], reverse=True)
+    for x in yeni: x["d"] = x["d"][5:]
+    return {"canli": canli[:4], "yeni": yeni[:10], "fav": [f["id"] for f in fav_oku()]}
 
 IME_BAD = [0.0]
 
