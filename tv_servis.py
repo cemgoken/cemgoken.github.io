@@ -280,7 +280,7 @@ async def handle(o):
             fav_yaz([f for f in fav_oku() if f["id"] != cid]); _ANA[0] = 0
         elif c == "ytsor":
             q = str(o.get("m", o.get("a", ""))).strip()
-            try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ara, q)
+            try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ara_canli, q)
             except Exception as e: log("yt arama", str(e)[:80]); res = []
             await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yt": res, "q": q, "t": int(time.time())})
         elif c == "ytac":
@@ -507,8 +507,18 @@ def tarih(s):
     b = {"saniye": 1, "dakika": 60, "saat": 3600, "gün": 86400, "hafta": 604800, "ay": 2592000, "yıl": 31536000}[m.group(2)]
     return time.strftime("%Y-%m-%d", time.localtime(time.time() - int(m.group(1)) * b))
 
-def yt_ara(q):
-    req = urllib.request.Request("https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&hl=tr&gl=TR", headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"})
+def yt_ara_canli(q):
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(2) as ex:
+        a = ex.submit(yt_ara, q, "EgJAAQ%3D%3D"); b = ex.submit(yt_ara, q)
+        try: ca = [x for x in a.result() if x.get("s") == "CANLI"]
+        except Exception: ca = []
+        no = b.result()
+    gor = set(x["i"] for x in ca)
+    return (ca + [x for x in no if x["i"] not in gor and x.get("s") == "CANLI"] + [x for x in no if x["i"] not in gor and x.get("s") != "CANLI"])[:15]
+
+def yt_ara(q, sp=""):
+    req = urllib.request.Request("https://www.youtube.com/results?search_query=" + urllib.parse.quote(q) + "&hl=tr&gl=TR" + ("&sp=" + sp if sp else ""), headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"})
     h = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
     i = h.find("{", h.find("ytInitialData"))
     d, _ = json.JSONDecoder().raw_decode(h[i:])
