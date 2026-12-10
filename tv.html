@@ -126,7 +126,7 @@ function ytAna(h){FAV=h.fav||[];var L=$('yl');L.innerHTML='';if(h.canli&&h.canli
 function yp(id){c('ytac',id);$('ym').style.display='none';$('yl').innerHTML='';$('yq').value=''}
 function tg(k){sel[k]=!sel[k];pkAc('kilit')}
 function pkKapat(){$('pk').style.display='none';if(mod==='kilit'){var l=AP.filter(function(a){return sel[a[0]]}).map(function(a){return a[0]});c('kilit','uygulamalar '+l.join(' '));c('kilit',l.length?'ac':'kapa')}mod=''}
-function show(d){if(d&&d.yk&&window.ykAl)ykAl(d);if(d&&d.yt&&d.q===LASTQ)ytShow(d.yt);if(d&&d.yh&&d.q===LASTQ)ytAna(d.yh);if(d&&!("acik" in d)&&(d.yk||d.yt||d.yh))return;if(d&&d.yerel){YR=d.yerel;var yb=document.getElementById('yr');if(yb)yb.style.display='flex'}var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw').title=tvOn?'TV kapat':'TV aç';$('pw').className='pwb '+(tvOn?'rd':'gr');
+function show(d){if(d&&d.yk&&window.ykAl)ykAl(d);if(d&&d.yt&&d.q===LASTQ)ytShow(d.yt);if(d&&d.yh&&d.q===LASTQ&&(d.t||0)>=(window.PT0||0))ytAna(d.yh);if(d&&!("acik" in d)&&(d.yk||d.yt||d.yh))return;if(d&&d.yerel){YR=d.yerel;var yb=document.getElementById('yr');if(yb)yb.style.display='flex'}var s=$('st');s.className=d.acik?'on':'off';tvOn=!!d.acik;$('pw').title=tvOn?'TV kapat':'TV aç';$('pw').className='pwb '+(tvOn?'rd':'gr');
  if(!d.acik){$('t1').textContent='TV kapalı';$('t2').textContent='Yenilemek için dokun'}
  else{cur=d.uyg||'';$('t1').textContent='TV açık · '+(d.uygAd||'?');$('t2').textContent='Ses '+d.ses+(d.sessiz?' (sessiz)':'')+' · '+cur}
  mute=!!d.sessiz;$('sz').className='mt'+(mute?' on':'');if(!vdrag)setVol(Math.min(VMAX,d.ses||0));
@@ -153,10 +153,10 @@ window.ytShow=function(a){a=a||[];if(!a.length){$("yl").innerHTML='<div class="y
 window.ytStar=function(b,id,n){var i=FAV.indexOf(id);if(i>=0){FAV.splice(i,1);c("favsil",id);b.textContent="☆"}else{FAV.push(id);c("favekle",id+"|"+n);b.textContent="★"}};
 window.ySl=function(i){var k=$("yk");k.scrollTo({left:i*k.clientWidth,behavior:"smooth"})};
 window.ySt=function(){var k=$("yk"),i=Math.round(k.scrollLeft/k.clientWidth);["yt0","yt1","yt3"].forEach(function(n,j){$(n).className="ytb"+(i===j?" on":"")})};
-var KL=[],KD=0;
+var KL=[],KD=0;window.PT0=Date.now()/1000-3;
 window.ykF=function(){var q=($("yf").value||"").toLowerCase(),h="";KL.forEach(function(x){if(!q||x[1].toLowerCase().indexOf(q)>=0){var on=FAV.indexOf(x[0])>=0;h+='<div class="yrw" style="align-items:center;margin-bottom:4px" onclick="ykT(\''+E(x[0])+'\',\''+E(x[1]).replace(/['|]/g," ")+'\')"><span style="width:28px;font-size:20px;color:#6cf">'+(on?"☑":"☐")+'</span><div class="t" style="flex:1">'+E(x[1])+'</div></div>'}});$("yfl").innerHTML=h||'<div class="yem">Kanal yok.</div>'};
 window.ykT=function(id,n){var i=FAV.indexOf(id);KD=1;if(i>=0){FAV.splice(i,1);c("favsil",id)}else{FAV.push(id);c("favekle",id+"|"+n)}ykF()};
-window.ykAl=function(d){if(d.i===0)KL=[];KL=KL.concat(d.yk||[]);if(d.yf)FAV=d.yf;if(KL.length>=d.n){KL.sort(function(a,b){return a[1].localeCompare(b[1],"tr")});ykF()}else $("yfl").innerHTML='<div class="yem">Yükleniyor… '+KL.length+'/'+d.n+'</div>'};
+window.ykAl=function(d){if((d.t||0)<window.PT0)return;if(d.i===0)KL=[];KL=KL.concat(d.yk||[]);if(d.yf)FAV=d.yf;if(KL.length>=d.n){KL.sort(function(a,b){return a[1].localeCompare(b[1],"tr")});ykF()}else $("yfl").innerHTML='<div class="yem">Yükleniyor… '+KL.length+'/'+d.n+'</div>'};
 window.ySl=function(i){var k=$("yk");k.scrollTo({left:i*k.clientWidth,behavior:"smooth"});if(i===2&&!KL.length){$("yfl").innerHTML='<div class="yem">Yükleniyor…</div>';c("ytkanal")}if(i<2&&KD){KD=0;ymAna();$("y0").innerHTML=$("y1").innerHTML='<div class="yem">Yükleniyor…</div>'}};
 window.yt=function(){op("youtube")};
 })();
