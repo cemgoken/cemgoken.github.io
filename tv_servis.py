@@ -248,7 +248,9 @@ async def handle(o):
         elif c == "ytana":
             try: res = await asyncio.get_event_loop().run_in_executor(None, yt_ana)
             except Exception as e: log("yt ana", str(e)[:80]); res = {"canli": [], "yeni": [], "fav": []}
-            tt = int(time.time()); await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"yeni": res.get("yeni", []), "fav": res.get("fav", []), "ar": res.get("ar", [])}, "q": "#ana", "t": tt}); await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"canli": res.get("canli", [])}, "q": "#ana", "t": tt})
+            tt = int(time.time()); yy = res.get("yeni", [])
+            for p in range(0, max(len(yy), 1), 15): await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"yeni": yy[p:p + 15], "p": p, "fav": res.get("fav", []) if p == 0 else None, "ar": res.get("ar", []) if p == 0 else None}, "q": "#ana", "t": tt})
+            await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], {"yh": {"canli": res.get("canli", [])}, "q": "#ana", "t": tt})
         elif c == "araekle" or c == "arasil":
             q = str(o.get("m", o.get("a", ""))).strip()[:60]
             l = [x for x in ara_oku() if x != q]
@@ -285,7 +287,13 @@ async def handle(o):
             vid = str(o.get("m", o.get("a", ""))).strip()
             if vid:
                 IZIN.update({"id": "youtube.leanback.v4", "seen": False, "t": time.time()})
-                await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4", "contentId": vid, "params": {"contentTarget": "https://www.youtube.com/tv?v=" + vid}})
+                try:
+                    f = await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")
+                    if f.get("appId") == "youtube.leanback.v4":
+                        await S.call("ssap://system.launcher/close", {"id": "youtube.leanback.v4"}); await asyncio.sleep(1.5)
+                except Exception: pass
+                r = await S.call("ssap://system.launcher/launch", {"id": "youtube.leanback.v4", "contentId": vid, "params": {"contentTarget": "https://www.youtube.com/tv?v=" + vid}})
+                log("ytac", vid, str(r)[:80])
         elif c == "ytara":
             await yt_yaz(str(o.get("m", o.get("a", ""))))
         elif c == "tus":
@@ -619,16 +627,43 @@ def yt_ana():
                     x = L.pop(0)
                     if x["i"] not in gor: gor.add(x["i"]); mix.append(x)
         yeni = mix
+    gor = set(x["i"] for x in yeni)
+    yeni = yeni + [x for x in _SUBV[1] if x["i"] not in gor]
     yeni.sort(key=lambda x: x.get("d", ""), reverse=True)
+    yeni = [dict(x) for x in yeni[:50]]
     for x in yeni:
         if x.get("d"): x["d"] = x["d"][5:]
     def kisa(x): return {k: (v[:48] if k == "t" else v) for k, v in x.items() if k in ("i", "t", "k", "d")}
     cg, cl = set(), []
     for x in canli:
         if x["i"] not in cg: cg.add(x["i"]); cl.append(kisa(x))
-    res = {"canli": cl[:15], "yeni": [kisa(x) for x in yeni[:15]], "fav": [f["id"] for f in fav_oku()], "ar": ar}
+    res = {"canli": cl[:15], "yeni": [kisa(x) for x in yeni[:50]], "fav": [f["id"] for f in fav_oku()], "ar": ar}
     _ANA[0] = time.time() + 120; _ANA[1] = res
     return res
+
+_SUBV = [0.0, []]
+def rss(cid, n):
+    import xml.etree.ElementTree as ET
+    ns = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
+    root = ET.fromstring(urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())
+    ka = (root.find("a:title", ns).text or "")[:30]
+    return [{"i": e.find("y:videoId", ns).text, "t": (e.find("a:title", ns).text or "")[:48], "k": ka, "d": e.find("a:published", ns).text[:10], "c": cid} for e in root.findall("a:entry", ns)[:n]]
+def abone_tazele():
+    from concurrent.futures import ThreadPoolExecutor
+    try: abo = yt_subs()
+    except Exception as e: log("abone", str(e)[:60]); return
+    def bir(a):
+        try: return rss(a["id"], 3)
+        except Exception: return []
+    out = []
+    with ThreadPoolExecutor(12) as ex:
+        for l in ex.map(bir, abo): out += l
+    _SUBV[0] = time.time(); _SUBV[1] = out; _ANA[0] = 0
+def abone_dongu():
+    while True:
+        try: abone_tazele()
+        except Exception as e: log("abone dongu", str(e)[:60])
+        time.sleep(600)
 
 IME_BAD = [0.0]
 
@@ -688,6 +723,7 @@ async def main():
     asyncio.create_task(watcher())
     asyncio.create_task(izleyici())
     asyncio.create_task(yerel_baslat())
+    threading.Thread(target=abone_dongu, daemon=True).start()
     log("servis basladi", CFG["komut"])
     while True:
         o = await q.get()
