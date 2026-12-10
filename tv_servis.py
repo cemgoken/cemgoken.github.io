@@ -613,6 +613,22 @@ def yt_subs():
     _SUBS[0] = time.time() + 900; _SUBS[1] = out
     return out
 
+_SURE = {}
+def sureler(ids):
+    import re
+    eks = [i for i in ids if i not in _SURE]
+    for p in range(0, len(eks), 50):
+        try:
+            r = json.loads(urllib.request.urlopen(urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=" + ",".join(eks[p:p + 50]), headers={"Authorization": "Bearer " + yt_token()}), timeout=10).read())
+            for it in r.get("items", []):
+                m = re.match(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$", it.get("contentDetails", {}).get("duration", ""))
+                if not m: continue
+                g, h, mi, s = [int(x or 0) for x in m.groups()]
+                h += 24 * g
+                if h + mi + s == 0: continue
+                _SURE[it["id"]] = ("%d:%02d:%02d" % (h, mi, s)) if h else ("%d:%02d" % (mi, s))
+        except Exception as e: log("sure", str(e)[:60])
+
 def yt_ana():
     if _ANA[1] and time.time() < _ANA[0]: return _ANA[1]
     import xml.etree.ElementTree as ET, re
@@ -667,7 +683,10 @@ def yt_ana():
     yeni = [dict(x) for x in yeni[:50]]
     for x in yeni:
         if x.get("d"): x["d"] = x["d"][5:]
-    def kisa(x): return {k: (v[:48] if k == "t" else v) for k, v in x.items() if k in ("i", "t", "k", "d")}
+    sureler([x["i"] for x in yeni if not x.get("s")])
+    for x in yeni:
+        if not x.get("s"): x["s"] = _SURE.get(x["i"], "")
+    def kisa(x): return {k: (v[:48] if k == "t" else v) for k, v in x.items() if k in ("i", "t", "k", "d", "s")}
     cg, cl = set(), []
     for x in canli:
         if x["i"] not in cg: cg.add(x["i"]); cl.append(kisa(x))
