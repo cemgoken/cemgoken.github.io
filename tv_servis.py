@@ -695,7 +695,7 @@ def dial_ac(vid):
                         if ln.lower().startswith("location:"): loc = ln.split(":", 1)[1].strip()
         except Exception: pass
         s.close()
-        if not loc: return "ssdp yok"
+        if not loc: loc = "http://%s:1543/" % HOST
         au = urllib.request.urlopen(loc, timeout=4).headers.get("Application-URL")
         if not au: return "app-url yok"
         DIAL[0] = au.rstrip("/") + "/YouTube"
