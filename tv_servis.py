@@ -436,7 +436,7 @@ function fl(){pend=false;var X=Math.trunc(ax),Y=Math.trunc(ay);if(X||Y){s({c:"fa
 function q(){if(!pend){pend=true;requestAnimationFrame(fl)}}
 P.addEventListener("touchstart",function(e){e.preventDefault();n=e.touches.length;lx=e.touches[0].clientX;ly=e.touches[0].clientY;if(n==1){t0=Date.now();mv=0}else{mv=99}},{passive:false});
 P.addEventListener("touchmove",function(e){e.preventDefault();var t=e.touches[0],dx=t.clientX-lx,dy=t.clientY-ly;lx=t.clientX;ly=t.clientY;mv+=Math.abs(dx)+Math.abs(dy);
-if(e.touches.length>=2){sc+=dy;var k=Math.trunc(sc/6);if(k){s({c:"kaydir",x:0,y:k});sc-=k*6}}
+if(e.touches.length>=2){sc+=dy;var k=Math.trunc(sc/6);if(k){s({c:"kaydir",x:0,y:k*5});sc-=k*6}}
 else{var sp=Math.hypot(dx,dy),g=1+(2*G-1)*Math.pow(Math.min(sp/30,1),2);ax+=dx*g;ay+=dy*g;q()}},{passive:false});
 P.addEventListener("touchend",function(e){e.preventDefault();if(e.touches.length==0){if(n==1&&mv<8&&Date.now()-t0<300)tik(lx,ly);sc=0;n=0}},{passive:false});
 var G=3.5;try{var gs=parseFloat(localStorage.getItem("g"));if(gs>0)G=gs}catch(e){}
@@ -446,7 +446,7 @@ var md=false;
 P.addEventListener("mousedown",function(e){md=true;lx=e.clientX;ly=e.clientY;mv=0;t0=Date.now()});
 window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=1+(2*G-1)*Math.pow(Math.min(sp/30,1),2);ax+=dx*g;ay+=dy*g;q()});
 window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)tik(lx,ly)});
-P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:e.deltaY>0?3:-3})},{passive:false});
+P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:Math.max(-60,Math.min(60,Math.round(e.deltaY/4)))||(e.deltaY>0?10:-10)})},{passive:false});
 Array.prototype.forEach.call(document.querySelectorAll("#bar button[data-t]"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
 function tik(cx,cy){var r=E.getBoundingClientRect(),iw=E.naturalWidth||16,ih=E.naturalHeight||9,k=Math.min(r.width/iw,r.height/ih),w=iw*k,h=ih*k,x0=r.left+(r.width-w)/2,y0=r.top+(r.height-h)/2,x=(cx-x0)/w,y=(cy-y0)/h;if(x<0||x>1||y<0||y>1){s({c:"tikla"});return}s({c:"tiklaxy",x:+x.toFixed(4),y:+y.toFixed(4)})}
 var E=document.getElementById("ek");function yen(){E.src="/"+T+"/ekran.jpg?"+Date.now()}E.onload=function(){setTimeout(yen,document.hidden?1500:60)};E.onerror=function(){setTimeout(yen,1000)};yen();
