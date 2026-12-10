@@ -402,6 +402,16 @@ async def git_xy(x, y):
     for _ in range(n):
         await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (round(tx / n), round(ty / n))); await asyncio.sleep(0.01)
     await asyncio.sleep(0.2)
+    POS[0] = (x, y)
+
+POS = [None]
+async def git_rel(x, y):
+    x = max(0.0, min(1.0, x)); y = max(0.0, min(1.0, y))
+    if POS[0] is None: await git_xy(x, y); return
+    dx = (x - POS[0][0]) * 1920 * KALIB[0]; dy = (y - POS[0][1]) * 1080 * KALIB[0]
+    n = int(max(abs(dx), abs(dy)) // 200) + 1
+    for _ in range(n): await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (round(dx / n), round(dy / n)))
+    POS[0] = (x, y)
 
 async def handle_birlestir(o, q):
     if o.get("c") != "fare": await handle(o); return
@@ -447,11 +457,12 @@ function gset(m){G=Math.max(1,Math.min(20,G*m));try{localStorage.setItem("g",G)}
 document.getElementById("gm").onclick=function(){gset(0.8)};document.getElementById("gp").onclick=function(){gset(1.25)};
 var md=false;
 P.addEventListener("mousedown",function(e){md=true;lx=e.clientX;ly=e.clientY;mv=0;t0=Date.now()});
-window.addEventListener("mousemove",function(e){if(!md)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);var sp=Math.hypot(dx,dy),g=1+(2*G-1)*Math.pow(Math.min(sp/30,1),2);ax+=dx*g;ay+=dy*g;q()});
+var HP=null,hp=false;P.addEventListener("mousemove",function(e){if(md){mv+=Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)}var p=norm(e.clientX,e.clientY);if(p){HP=p;if(!hp){hp=true;setTimeout(function(){hp=false;s({c:"git",x:HP[0],y:HP[1]})},60)}}});
 window.addEventListener("mouseup",function(){if(!md)return;md=false;if(mv<8&&Date.now()-t0<300)tik(lx,ly)});
-P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:Math.max(-60,Math.min(60,Math.round(e.deltaY/4)))||(e.deltaY>0?10:-10)})},{passive:false});
+P.addEventListener("wheel",function(e){e.preventDefault();s({c:"kaydir",x:0,y:Math.max(-60,Math.min(60,-Math.round(e.deltaY/4)))||(e.deltaY>0?-10:10)})},{passive:false});
 Array.prototype.forEach.call(document.querySelectorAll("#bar button[data-t]"),function(b){b.addEventListener("click",function(){s({c:"tus",a:b.getAttribute("data-t")})})});
-function tik(cx,cy){var r=E.getBoundingClientRect(),iw=E.naturalWidth||16,ih=E.naturalHeight||9,k=Math.min(r.width/iw,r.height/ih),w=iw*k,h=ih*k,x0=r.left+(r.width-w)/2,y0=r.top+(r.height-h)/2,x=(cx-x0)/w,y=(cy-y0)/h;if(x<0||x>1||y<0||y>1){s({c:"tikla"});return}s({c:"tiklaxy",x:+x.toFixed(4),y:+y.toFixed(4)})}
+function norm(cx,cy){var r=E.getBoundingClientRect(),iw=E.naturalWidth||16,ih=E.naturalHeight||9,k=Math.min(r.width/iw,r.height/ih),w=iw*k,h=ih*k,x0=r.left+(r.width-w)/2,y0=r.top+(r.height-h)/2,x=(cx-x0)/w,y=(cy-y0)/h;if(x<0||x>1||y<0||y>1)return null;return [+x.toFixed(4),+y.toFixed(4)]}
+function tik(cx,cy){var p=norm(cx,cy);if(!p){s({c:"tikla"});return}s({c:"tiklaxy",x:p[0],y:p[1]})}
 var E=document.getElementById("ek");function yen(){E.src="/"+T+"/ekran.jpg?"+Date.now()}E.onload=function(){setTimeout(yen,document.hidden?1500:60)};E.onerror=function(){setTimeout(yen,1000)};yen();
 </script></body></html>'''
 async def ekran_al():
@@ -499,7 +510,8 @@ async def yerel_ws(ws, path=None):
                 if c in ("tikla", "tiklaxy", "tus"):
                     try: await S.call("ssap://com.webos.service.tvpower/power/turnOnScreen", None, 3, False)
                     except Exception: pass
-                if c == "fare": await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (int(o["x"]), int(o["y"])))
+                if c == "git": await git_rel(float(o["x"]), float(o["y"]))
+                elif c == "fare": POS[0] = None; await ptr("type:move\ndx:%d\ndy:%d\ndown:0\n\n" % (int(o["x"]), int(o["y"])))
                 elif c == "kaydir": await ptr("type:scroll\ndx:%d\ndy:%d\n\n" % (int(o.get("x", 0)), int(o["y"])))
                 elif c == "tikla": await ptr("type:click\n\n")
                 elif c == "tiklaxy": await git_xy(float(o["x"]), float(o["y"])); await ptr("type:click\n\n")
