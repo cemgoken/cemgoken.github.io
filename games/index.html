@@ -109,6 +109,7 @@ const GP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 const A='https://apps.apple.com/app/id',P='https://play.google.com/store/apps/details?id=com.cemgoken.';
 const G=[
 ['where-on-earth','Where on Earth?',['Bilgi','Trivia'],A+'6824315201',P+'whereonearth'],
+['anatolian-mahjong','Anatolian Mahjong',['Bulmaca','Puzzle'],A+'6847749844',''],
 ['glowtide','Glowtide',['Bulmaca','Puzzle'],A+'6823693307',P+'glowtide'],
 ['beedrop','BeeDrop',['Bulmaca','Puzzle'],A+'6827347851',''],
 ['spaghetti-engineer',['Spagetti Mühendisi','Spaghetti Engineer'],['Fizik bulmaca','Physics puzzle'],'',P+'spagettimuhendisi'],
@@ -119,7 +120,7 @@ const G=[
 ['booby-trap-inc','Booby Trap Inc.',['Macera','Adventure'],'',P+'boobytrapinc'],
 ['top-of-the-class','Rainbow Spell School',['Simülasyon','Simulation'],'',P+'topoftheclass'],
 ['alti-yuz-yil',['Altı Yüz Yıl: Osmanlı','Six Hundred Years: Ottoman'],['Tarih','History'],'','']];
-const AID={'glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
+const AID={'anatolian-mahjong':'6847749844','glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
 const D={
 'where-on-earth':[['Turuncu ülkeyi komşularından bul, dünyayı oynayarak öğren.',['193 ülke','Sonsuz mod','Boyama atlası']],['Spot the orange country from its neighbours and learn the world.',['193 countries','Endless mode','Colouring atlas']]],
 'glowtide':[['Fırtınalı gecede feneri çevir, tekneleri kayalardan kurtar.',['Deniz feneri','Fırtınalı geceler','Tekne kurtarma']],['Turn the lighthouse beam and guide the boats safely home.',['Lighthouse','Stormy nights','Boat rescue']]],
@@ -130,9 +131,10 @@ const D={
 'letters-numbers':[['Profesör Hoot ile her gün yeni kelime ve sayı yarışması.',['Her gün yeni şov','Profesör Hoot','Kelime + sayı']],['A daily word and number show hosted by Professor Hoot.',['New show daily','Professor Hoot','Words + numbers']]],
 'shadows-of-the-nile':[['Mısır harabelerinde sıra tabanlı gizlilik; her hamlede d20 zarı.',['Sıra tabanlı','Gizlilik','d20 zarı']],['Turn-based stealth in Egyptian ruins, with a d20 roll on every move.',['Turn-based','Stealth','d20 rolls']]],
 'booby-trap-inc':[['Tuzaklarla dolu zindanda hırsızı hazineye ulaştır.',['İzometrik zindan','Tuzak kur','Hırsızı kaçır']],['Sneak a thief through a dungeon packed with traps.',['Isometric dungeon','Set traps','Sneak the thief']]],
+'anatolian-mahjong':[['Ünlü Türk mekânlarında taşları eşleştir: Kapadokya, Galata ve daha fazlası.',['Türk mekânları','Mahjong','Eşleştirme']],['Match tiles across famous Turkish landmarks, from Cappadocia to Galata.',['Turkish landmarks','Mahjong','Tile matching']]],
 'alti-yuz-yil':[['1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],['From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]],
 'top-of-the-class':[['Gökkuşağı Büyü Okulu’nda ders, mini oyun ve arkadaşlarla okul hayatı.',['Büyü okulu','Mini oyunlar','Arkadaşlar']],['School life at the Rainbow School of Magic: lessons, mini-games and friends.',['Magic school','Mini-games','Friends']]]};
-const N={'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
+const N={'anatolian-mahjong':7,'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
 const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz',live:'Yayında',rev:'Onay aşamasında',more:'Diğer oyunlar',swp:'Kaydırarak diğer görselleri gör ›'},
 en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free',live:'Live',rev:'In review',more:'More games',swp:'Swipe for more screenshots ›'}};
 let REF='';try{const q=new URLSearchParams(location.search).get('k'),r=document.referrer||'';REF=q||(/instagram/.test(r)?'ig':/youtube|youtu\.be/.test(r)?'yt':/tiktok/.test(r)?'tt':/facebook|fb\.me/.test(r)?'fb':/google\./.test(r)?'google':/whatsapp|wa\.me/.test(r)?'whatsapp':/cemgoken\.github\.io/.test(r)?'':r?'site':'direkt');if(REF&&!sessionStorage.getItem('say')){sessionStorage.setItem('say',1);fetch('https://cem-sosyal.cemgoken.workers.dev/say?k='+encodeURIComponent(REF),{mode:'no-cors',keepalive:true})}}catch(e){}
