@@ -45,7 +45,7 @@ def guncelle():
 
 def wol():
     mac = bytes.fromhex(CFG["mac"].replace(":", "").replace("-", ""))
-    pk = b"\u00ff"*6 + mac*16
+    pk = b"\xff"*6 + mac*16
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
     for ip in ("255.255.255.255", "192.168.1.255"):
         for port in (9, 7):
