@@ -47,16 +47,63 @@ def wol():
     mac = bytes.fromhex(CFG["mac"].replace(":", "").replace("-", ""))
     pk = b"\xff"*6 + mac*16
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-    for ip in ("255.255.255.255", "192.168.1.255"):
+    ben = yerel_ip(); ag = ben.rsplit(".", 1)[0] if ben else HOST.rsplit(".", 1)[0]
+    for ip in ("255.255.255.255", ag + ".255"):
         for port in (9, 7):
             try: s.sendto(pk, (ip, port))
             except Exception as e: log("wol hata", ip, port, e)
     s.close()
 
+class Kapali(Exception): pass
+
+async def port_acik(ip, port, sure=2.0):
+    try:
+        r, w = await asyncio.wait_for(asyncio.open_connection(ip, port), sure)
+        w.close(); return True
+    except Exception: return False
+
+BULT = [0.0]
+async def tv_bul():
+    # TV'nin adresi degismis olabilir: agda 3000+3001 acik cihazi bul, kaydet
+    global HOST
+    ben = yerel_ip()
+    if not ben: return False
+    ag = ben.rsplit(".", 1)[0]; sem = asyncio.Semaphore(50)
+    async def bak(ip):
+        async with sem:
+            return ip if await port_acik(ip, 3001, 1.5) and await port_acik(ip, 3000, 1.5) else None
+    l = [x for x in await asyncio.gather(*[bak("%s.%d" % (ag, n)) for n in range(2, 255) if "%s.%d" % (ag, n) != ben]) if x]
+    if len(l) == 1 and l[0] != HOST:
+        log("TV yeni adreste", HOST, "->", l[0]); HOST = l[0]; CFG["host"] = HOST
+        try:
+            y = os.path.join(D, "tv_config.json.yeni"); json.dump(CFG, open(y, "w")); os.replace(y, os.path.join(D, "tv_config.json"))
+        except Exception as e: log("ayar yazilamadi", e)
+        S.ws = None; DIAL[0] = None; PTR[0] = None
+    return bool(l)
+
+async def tv_ara():
+    while True:
+        await asyncio.sleep(5)
+        try:
+            if S.ws is None and time.time() > BULT[0] and not await port_acik(HOST, 3001):
+                BULT[0] = time.time() + 60; await tv_bul()
+        except Exception as e: log("tv ara", str(e)[:60])
+
+ACT = [None]
+async def ac_dene():
+    for i in range(12):
+        await asyncio.get_event_loop().run_in_executor(None, wol)
+        await asyncio.sleep(4)
+        if await port_acik(HOST, 3001) or (i % 3 == 2 and await tv_bul()):
+            log("ac: TV agda", (i + 1) * 4, "sn"); await asyncio.sleep(2); await durum({"son": "ac"}); return
+    log("ac: TV 50 sn icinde agda gorunmedi (TV Wi-Fi'a bagli mi?)")
+    await durum({"hata": "TV agda gorunmuyor"})
+
 TITLES = {}
 class Svc:
     ws = None; n = 0; lock = None
     async def connect(self):
+        if not await port_acik(HOST, 3001): raise Kapali("TV kapali ya da agda yok")
         sc = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); sc.check_hostname = False; sc.verify_mode = ssl.CERT_NONE
         ws = await websockets.connect(f"wss://{HOST}:3001", ssl=sc, open_timeout=6, ping_interval=None)
         reg = {"forcePairing": FP[0], "pairingType": "PROMPT", "manifest": {"manifestVersion": 1, "appVersion": "1.1", "permissions": PERMS}}
@@ -86,7 +133,7 @@ class Svc:
                     try: await self.ws.close()
                     except Exception: pass
                     self.ws = None
-                    if deneme or not tekrar: raise
+                    if deneme or not tekrar or isinstance(e, Kapali): raise
     async def info(self):
         try:
             v = await self.call("ssap://audio/getVolume")
@@ -120,6 +167,8 @@ def parse(t):
 SON = [None]
 async def durum(extra=None):
     d = await S.info(); SON[0] = (d.get("acik"), d.get("ses"), d.get("sessiz"), d.get("uyg")); d["t"] = int(time.time()); d["kilit"] = lstate()["kilit"]; d["engel"] = lstate()["engel"]
+    ip = yerel_ip()
+    if ip: YEREL[0] = "http://%s:8765/%s" % (ip, YTOK)
     d["yerel"] = YEREL[0]
     if extra: d.update(extra)
     await asyncio.get_event_loop().run_in_executor(None, post, CFG["durum"], d)
@@ -179,7 +228,8 @@ async def handle(o):
             await S.call("ssap://audio/setVolume", {"volume": n})
         elif c == "sessiz": await S.call("ssap://audio/setMute", {"mute": str(o.get("a", "ac")) != "kapa"})
         elif c == "kapat": await S.call("ssap://system/turnOff")
-        elif c == "ac": await asyncio.get_event_loop().run_in_executor(None, wol)
+        elif c == "ac":
+            if ACT[0] is None or ACT[0].done(): ACT[0] = asyncio.create_task(ac_dene())
         elif c == "uyari":
             bl = [str(x)[:20] for x in (o.get("b") or []) if str(x).strip()][:2]
             if not bl: await S.call("ssap://system.notifications/createAlert", {"message": str(o.get("m", ""))[:300], "buttons": [{"label": "Tamam"}]})
@@ -373,6 +423,7 @@ def listener(loop, q):
                 try: m = json.loads(line)
                 except Exception: continue
                 since = max(since, m.get("time", since))
+                if m.get("event") == "message" and time.time() - m.get("time", 0) > 90: log("eski komut atlandi", str(m.get("message", ""))[:60]); continue
                 if m.get("event") == "message":
                     at = m.get("attachment")
                     if at and at.get("url"):
@@ -853,6 +904,8 @@ async def izleyici():
     while True:
         await asyncio.sleep(4 if (SON[0] and SON[0][0]) else 10)
         try:
+            ip = yerel_ip()
+            if ip and ip not in YEREL[0]: log("telefon adresi", ip); await durum({"son": "adres"})
             d = await S.info(); k = (d.get("acik"), d.get("ses"), d.get("sessiz"), d.get("uyg"))
             if SON[0] is not None and k != SON[0]: await durum({"son": "degisim"})
             elif SON[0] is None: SON[0] = k
@@ -863,6 +916,7 @@ async def main():
     threading.Thread(target=listener, args=(loop, q), daemon=True).start()
     asyncio.create_task(watcher())
     asyncio.create_task(izleyici())
+    asyncio.create_task(tv_ara())
     asyncio.create_task(yerel_baslat())
     log("servis basladi", CFG["komut"])
     while True:
