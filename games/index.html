@@ -32,7 +32,7 @@ ul{list-style:none;margin:6px 0 0;padding:0}
 li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #2A1E14}
 li .grow b{font-size:17px;line-height:1.2}li .grow span{font-size:13px;color:#A8968A}
 h2{margin:24px 0 10px;font-size:15px;color:#A8968A}
-.soon{display:flex;gap:22px;flex-wrap:wrap}.sg{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;max-width:130px}.sg[data-k]{cursor:pointer}.two .btn.off::before{display:none}.sg i{font-style:normal;font-size:12px;color:#F6B24A}.soon img{width:56px;height:56px;border-radius:14px;opacity:.8}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:20px 10px}.sg{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;}.sg[data-k]{cursor:pointer}.two .btn.off::before{display:none}.md .btn.off{justify-content:center}.sg i{font-style:normal;font-size:12px;color:#F6B24A}.soon img{width:56px;height:56px;border-radius:14px;opacity:.8}
 .gb{display:flex;align-items:center;gap:14px;flex:1;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .gb img{width:62px;height:62px;border-radius:15px;flex:none}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:12px}
@@ -122,9 +122,23 @@ const G=[
 ['booby-trap-inc','Booby Trap Inc.',['Macera','Adventure'],'',P+'boobytrapinc'],
 ['top-of-the-class','Rainbow Spell School',['Simülasyon','Simulation'],'',P+'topoftheclass'],
 ['alti-yuz-yil',['Altı Yüz Yıl: Osmanlı','Six Hundred Years: Ottoman'],['Tarih','History'],'',P+'altiyuzyil'],
-['kaboom-workshop','Kaboom Workshop',['Fizik bulmaca','Physics puzzle'],'','']];
-const AID={'gearroll':'6850667282','kaboom-workshop':'6850895893','quillbloom':'6849212150','anatolian-mahjong':'6847749844','glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
+['kaboom-workshop','Kaboom Workshop',['Fizik bulmaca','Physics puzzle'],'',''],
+['ride-to-the-lights','Ride to the Lights',['Bisiklet kovalamacası','Bike chase'],'',''],
+['rock-boost','Rock Boost',['Müzik','Music'],'',''],
+['pera-1895','Pera 1895',['Macera','Adventure'],'',''],
+['movie-dreamer','Movie Dreamer',['Film yapma','Movie making'],'',''],
+['bug-rescue','Bug Rescue',['Labirent macerası','Maze adventure'],'',''],
+['puffwet','Puffwet',['Ada macerası','Island adventure'],'',''],
+['kefir-valley','Kefir Valley',['Çiftlik ve fabrika','Farm and factory'],'','']];
+/* magazaya henuz gonderilmeyenler: 'hz' yayina hazirlaniyor, 'dev' yapim asamasinda. Gonderilince buradan silip S'ye 'rev' yaz */
+const HZ={'ride-to-the-lights':'hz','rock-boost':'hz','pera-1895':'hz','movie-dreamer':'hz','bug-rescue':'dev','puffwet':'dev','kefir-valley':'dev'};
+const AID={'gearroll':'6850667282','kaboom-workshop':'6850895893','ride-to-the-lights':'6851641979','rock-boost':'6850911117','pera-1895':'6852329863','movie-dreamer':'6851046028','quillbloom':'6849212150','anatolian-mahjong':'6847749844','glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
 const D={
+'ride-to-the-lights':[['Rakun sokağın fenerlerini çaldı; bisikletine atla, doğru yolu seç, onları geri al.',['6 mahalle','120 bölüm','Bisikletli tilki']],['A raccoon stole the street lanterns. Hop on your bike, pick the right road and win them back.',['6 neighborhoods','120 levels','Fox on a bike']]],
+'rock-boost':[['Beethoven, Vivaldi ve Bach rock oldu, davulcu sensin: ekrana dokun ya da yastığa vur.',['20 klasik eser','60 bölüm','Kamerayla yastıkta davul']],['Beethoven, Vivaldi and Bach turned into rock, and you are the drummer: tap the screen or hit pillows.',['20 classics','60 levels','Pillow drumming']]],
+'pera-1895':[['1895 İstanbul’unda kurye ol: haritayı oku, yolu sor, doğru kapıyı bul.',['Kâğıttan şehir','24 hikâye işi','12 semt']],['Be a courier in 1895 Istanbul: read the map, ask your way, find the right door.',['A paper city','24 story jobs','12 districts']]],
+'movie-dreamer':[['Senaryonu blok blok kur, oyuncularını seç, kendi filmini çek.',['Senaryo blokları','20+ karakter','Kendi filmin']],['Build your script block by block, pick your cast and make your own movie.',['Script blocks','20+ characters','Your own movie']]],
+'bug-rescue':[['Labirentte anahtarı bul, kafesleri aç, ormanın böceklerini özgür bırak.',['30 böcek','Labirent bulmaca','Pilot arı Ace']],['Find the keys, open the cages and set the forest bugs free.',['30 bugs','Maze puzzles','Pilot bee Ace']]],
 'gearroll':[['Buharlı bir saatçi tezgâhında on yüzlü altı zar, üç atış: tut ya da yeniden at.',['21 görev','On yüzlü zarlar','Sakin tempo']],['Six ten-sided dice and three rolls on a clockmaker’s bench: keep or roll again.',['21 tasks','Ten-sided dice','Calm pace']]],
 'kaboom-workshop':[['Eksik parçayı yerleştir, makineyi başlat, zincirleme tepkimeyi izle.',['120 makine','6 dünya','Serbest Atölye']],['Place the missing part, start the machine and watch the chain reaction.',['120 machines','6 worlds','Free Workshop']]],
 'where-on-earth':[['Turuncu ülkeyi komşularından bul, dünyayı oynayarak öğren.',['193 ülke','Sonsuz mod','Boyama atlası']],['Spot the orange country from its neighbours and learn the world.',['193 countries','Endless mode','Colouring atlas']]],
@@ -140,7 +154,7 @@ const D={
 'anatolian-mahjong':[['Ünlü Türk mekânlarında taşları eşleştir: Kapadokya, Galata ve daha fazlası.',['Türk mekânları','Mahjong','Eşleştirme']],['Match tiles across famous Turkish landmarks, from Cappadocia to Galata.',['Turkish landmarks','Mahjong','Tile matching']]],
 'alti-yuz-yil':[['1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],['From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]],
 'top-of-the-class':[['Gökkuşağı Büyü Okulu’nda ders, mini oyun ve arkadaşlarla okul hayatı.',['Büyü okulu','Mini oyunlar','Arkadaşlar']],['School life at the Rainbow School of Magic: lessons, mini-games and friends.',['Magic school','Mini-games','Friends']]]};
-const N={'gearroll':7,'kaboom-workshop':8,'quillbloom':7,'anatolian-mahjong':7,'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
+const N={'ride-to-the-lights':6,'rock-boost':6,'pera-1895':6,'movie-dreamer':2,'bug-rescue':5,'gearroll':7,'kaboom-workshop':8,'quillbloom':7,'anatolian-mahjong':7,'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
 const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz',live:'Yayında',rev:'Onay aşamasında',more:'Diğer oyunlar',swp:'Kaydırarak diğer görselleri gör ›'},
 en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free',live:'Live',rev:'In review',more:'More games',swp:'Swipe for more screenshots ›'}};
 let REF='';try{const q=new URLSearchParams(location.search).get('k'),r=document.referrer||'';REF=q||(/instagram/.test(r)?'ig':/youtube|youtu\.be/.test(r)?'yt':/tiktok/.test(r)?'tt':/facebook|fb\.me/.test(r)?'fb':/google\./.test(r)?'google':/whatsapp|wa\.me/.test(r)?'whatsapp':/cemgoken\.github\.io/.test(r)?'':r?'site':'direkt');if(REF&&!sessionStorage.getItem('say')){sessionStorage.setItem('say',1);fetch('https://cem-sosyal.cemgoken.workers.dev/say?k='+encodeURIComponent(REF),{mode:'no-cors',keepalive:true})}}catch(e){}
@@ -168,7 +182,7 @@ function render(){
  const live=G.filter(g=>g[3]||g[4]);const rows=live.map(g=>({g,u:pick(g)})).sort((a,b)=>desk?0:(!a.u)-(!b.u));
  document.getElementById('sub').textContent=t.all+(isIOS?' · App Store':isAnd?' · Google Play':' · App Store · Google Play');
  document.getElementById('list').innerHTML=rows.map(({g,u})=>`<li><button class="gb" data-k="${g[0]}"><img src="img2/i-${g[0]}.jpg" alt=""><span class="grow"><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></button>${btns(g,t)}</li>`).join('');
- document.getElementById('soon').innerHTML=[...G.filter(g=>!g[3]&&!g[4]).map(g=>[g[0],nm(g[1]),st(g,'ap')]),['bug-rescue','Bug Rescue','dev']].map(x=>`<span class="sg"${D[x[0]]?` data-k="${x[0]}"`:''}><img src="img2/i-${x[0]}.jpg" alt=""><b>${x[1]}</b><i>${x[2]==='dev'?(L==='tr'?'Yapım aşamasında':'In the works'):lbl(x[2],t)}</i></span>`).join('');
+ document.getElementById('soon').innerHTML=[...G.filter(g=>!g[3]&&!g[4]).map(g=>[g[0],nm(g[1]),HZ[g[0]]||st(g,'ap')])].map(x=>`<span class="sg"${D[x[0]]?` data-k="${x[0]}"`:''}><img src="img2/i-${x[0]}.jpg" alt=""><b>${x[1]}</b><i>${x[2]==='dev'?(L==='tr'?'Yapım aşamasında':'In the works'):x[2]==='hz'?(L==='tr'?'Yayına hazırlanıyor':'Launching soon'):lbl(x[2],t)}</i></span>`).join('');
  const f=G[0],fu=pick(f);document.getElementById('feat').href=fu;
  const fb=document.getElementById('featBtn');if(desk){fb.outerHTML=`<span id="featBtn">${btns(f,t)}</span>`;document.getElementById('feat').removeAttribute('href')}else fb.innerHTML=icon(f)+t.dl;
 }
@@ -176,6 +190,7 @@ document.getElementById('lg').onclick=()=>{L=L==='tr'?'en':'tr';render()};
 render();
 function closeM(){document.getElementById('ov').classList.remove('on');document.documentElement.style.overflow='';document.body.style.overflow=''}
 function openM(k){
+ if(!D[k])return;
  const t=T[L],nm=x=>Array.isArray(x)?x[L==='tr'?0:1]:x,g=G.find(x=>x[0]===k),d=D[k][L==='tr'?0:1];
  const u=isIOS?g[3]:isAnd?g[4]:(g[3]||g[4]),ic=isIOS?AP:isAnd?GP:(g[3]?AP:GP);
  document.getElementById('md').innerHTML=`<button class="x" aria-label="Kapat">×</button><div class="gal"><div class="trk" id="trk">${(N[k]?Array.from({length:N[k]},(_,i)=>`g/${k}/${L}_${i+1}.jpg`):[`img2/n-${k}-${L}.jpg`]).map((src,i)=>`<img src="${src}" alt="">`).join('')}</div><button class="ar l" aria-label="Önceki">‹</button><button class="ar r" aria-label="Sonraki">›</button><div class="swp" id="swp">${t.swp}</div><div class="dots" id="dots">${Array.from({length:N[k]||1},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div><div class="in"><div class="hd"><img src="img2/i-${k}.jpg" alt=""><span><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></div><p>${d[0]}</p><div class="chips">${d[1].map(c=>`<span>${c}</span>`).join('')}</div>${btns(g,t)}<div class="stat"><span class="pl ${st(g,'ap')}">${AP}App Store<b>${lbl(st(g,'ap'),t)}</b></span><span class="pl ${st(g,'gp')}">${GP}Google Play<b>${lbl(st(g,'gp'),t)}</b></span></div><div class="oth"><h3>${t.more}</h3><div class="ostr">${G.filter(x=>x[0]!==k&&D[x[0]]).map(x=>`<button data-o="${x[0]}"><img src="img2/i-${x[0]}.jpg" alt=""><span>${nm(x[1])}</span></button>`).join('')}</div></div></div>`;
@@ -210,7 +225,7 @@ const ap=()=>{const sc=document.createElement('script');sc.src='https://itunes.a
 const gp=async()=>{try{const r=await fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'});if(!r.ok)return;const d=await r.json();let ch=false;G.forEach(g=>{if(!(g[0] in d))return;const u=d[g[0]]||'';if(g[4]!==u){g[4]=u;ch=true}});if(ch)render()}catch(e){}};
 const both=()=>{ap();gp()};setTimeout(both,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)both()});setInterval(both,600000);
 /* kendini güncelle: yeni sürüm yüklenince sayfa kendiliğinden yenilenir */
-{const VER='20261226-1240';
+{const VER='20261226-1310';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
