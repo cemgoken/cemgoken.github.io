@@ -213,6 +213,287 @@ async def resim_don(prev, s):
         try: await S.call("ssap://system.launcher/launch", {"id": prev})
         except Exception: pass
 
+# ---- TV+ kumandasi: ekrani gorerek ilerler, korlemesine tus basmaz ----
+TVP = "com.tvplus.app"; TVP_PROFIL = 2   # "Kim izliyor?" ekraninda kacinci profil
+TVPB = {"arama": 90, "ana": 130, "canli": 170, "film": 210, "dizi": 250, "cocuk": 290, "spor": 330, "belgesel": 370, "hbo": 410, "apple": 450}
+TVPT = ["abc\u00e7def", "g\u011fh\u0131ijk", "lmno\u00f6pq", "rs\u015ftu\u00fcv", "wxyz123", "4567890"]
+TVPL = [None]; TVPS = [None]; TVPG = set()
+class TvpHata(Exception): pass
+
+def jpg_kucuk(b):
+    # JPEG'in yalniz ortalama renklerini cozer: her 8x8 (ya da 16x16) kare icin bir renk. PIL gerekmez.
+    i = 2; qt = {}; ht = {}; ri = 0; n = len(b)
+    while i < n:
+        if b[i] != 0xFF: i += 1; continue
+        m = b[i + 1]
+        if m == 0xFF: i += 1; continue
+        if m in (0x01, 0xD8) or 0xD0 <= m <= 0xD7: i += 2; continue
+        L = b[i + 2] << 8 | b[i + 3]; s = b[i + 4:i + 2 + L]; i += 2 + L
+        if m == 0xDB:
+            k = 0
+            while k < len(s):
+                if s[k] >> 4: qt[s[k] & 15] = s[k + 1] << 8 | s[k + 2]; k += 129
+                else: qt[s[k] & 15] = s[k + 1]; k += 65
+        elif m == 0xC4:
+            k = 0
+            while k < len(s):
+                tc = s[k]; cn = s[k + 1:k + 17]; k += 17; t = [(16, 0)] * 65536; code = 0
+                for ln in range(1, 17):
+                    for _ in range(cn[ln - 1]):
+                        a = code << (16 - ln); w = 1 << (16 - ln)
+                        t[a:a + w] = [(ln, s[k])] * w; k += 1; code += 1
+                    code <<= 1
+                ht[tc] = t
+        elif m in (0xC0, 0xC1):
+            H = s[1] << 8 | s[2]; W = s[3] << 8 | s[4]; cp = [[s[6 + 3 * j], s[7 + 3 * j] >> 4, s[7 + 3 * j] & 15, s[8 + 3 * j]] for j in range(s[5])]
+        elif m == 0xC2: raise ValueError("progressive")
+        elif m == 0xDD: ri = s[0] << 8 | s[1]
+        elif m == 0xDA:
+            td = {s[1 + 2 * j]: s[2 + 2 * j] for j in range(s[0])}; break
+    hm = max(x[1] for x in cp); vm = max(x[2] for x in cp)
+    mw = -(-W // (8 * hm)); mh = -(-H // (8 * vm))
+    seg = []; a = i; k = i
+    while True:
+        k = b.find(b"\xff", k)
+        if k < 0 or k + 1 >= n: seg.append(b[a:]); break
+        if b[k + 1] == 0: k += 2; continue
+        seg.append(b[a:k])
+        if 0xD0 <= b[k + 1] <= 0xD7: a = k = k + 2; continue
+        break
+    pl = [[[0] * (mw * x[1]) for _ in range(mh * x[2])] for x in cp]
+    ayar = [(j, x[1], x[2], ht[td[x[0]] >> 4], ht[16 | td[x[0]] & 15], qt[x[3]], pl[j]) for j, x in enumerate(cp)]
+    mc = 0; tot = mw * mh
+    for sg in seg:
+        d = sg.replace(b"\xff\x00", b"\xff") + b"\0" * 8; p = 0; pr = [0] * len(cp); son = min(tot, mc + (ri or tot)); fb = int.from_bytes
+        while mc < son:
+            my, mx = divmod(mc, mw)
+            for j, h, v, dc, ac, q, P in ayar:
+                for vy in range(v):
+                    for vx in range(h):
+                        o = p >> 3; w = fb(d[o:o + 5], "big") << (p & 7) & 0xFFFFFFFFFF
+                        ln, t = dc[w >> 24]; p += ln
+                        if t:
+                            x = (w << ln & 0xFFFFFFFFFF) >> (40 - t); p += t
+                            if x < 1 << (t - 1): x -= (1 << t) - 1
+                            pr[j] += x
+                        P[my * v + vy][mx * h + vx] = pr[j] * q / 8 + 128
+                        k = 1
+                        while k < 64:
+                            o = p >> 3; ln, r = ac[(fb(d[o:o + 3], "big") >> (8 - (p & 7))) & 0xFFFF]; p += ln + (r & 15)
+                            if r == 0: break
+                            k += (r >> 4) + 1
+            mc += 1
+    Y, B, R = pl; sx = cp[1][1] / hm; sy = cp[1][2] / vm; bw = mw * cp[0][1]; bh = mh * cp[0][2]
+    def renk(x, y):  # x,y: 0-1 oran
+        cx = min(bw - 1, int(x * W / 8 * cp[0][1] / hm)); cy = min(bh - 1, int(y * H / 8 * cp[0][2] / vm))
+        ux = int(cx * cp[1][1] / cp[0][1]); uy = int(cy * cp[1][2] / cp[0][2])
+        yy = Y[cy][cx]; cb = B[uy][ux] - 128; cr = R[uy][ux] - 128
+        return (yy + 1.402 * cr, yy - .344 * cb - .714 * cr, yy + 1.772 * cb)
+    return renk
+
+def tvp_sari(c): return c[0] > 150 and c[1] > 120 and c[2] < 90 and c[0] - c[2] > 90
+
+async def tvp_foto():
+    r = await S.call("ssap://tv/executeOneShot", {"path": "/tmp/k.jpg", "method": "DISPLAY", "format": "JPG", "width": 960, "height": 540})
+    def al():
+        cx = ssl.create_default_context(); cx.check_hostname = False; cx.verify_mode = ssl.CERT_NONE
+        return jpg_kucuk(urllib.request.urlopen(r["imageUri"], timeout=10, context=cx).read())
+    return await asyncio.get_event_loop().run_in_executor(None, al)
+
+def tvp_coz(r):
+    p = lambda x, y: r(x / 960, y / 540); s = {"kisi": False, "menu": False, "sayfa": None, "harf": None, "devam": False, "canli": 0, "cikis": False, "oyn": False}
+    s["kisi"] = all(sum(tvp_sari(p(x + d, y)) for d in (-8, 0, 8) for y in (372, 380, 388)) >= 4 for x in (248, 364, 480))
+    s["cikis"] = tvp_sari(p(372, 357)) and tvp_sari(p(464, 357)) and sum(p(700, 357)) < 90
+    ys = [y for y in range(12, 530, 8) if (lambda c: c[0] - c[2] > 60)(p(3, y))]
+    if ys and len(ys) == (ys[-1] - ys[0]) // 8 + 1 and len(ys) <= 10:
+        o = (ys[0] + ys[-1]) / 2; ad = min(TVPB, key=lambda k: abs(TVPB[k] - o))
+        if abs(TVPB[ad] - o) <= 16:
+            s["sayfa"] = ad; y = TVPB[ad]; s["menu"] = sum((lambda c: c[0] - c[2] > 22)(p(x, y + d)) for x in (22, 28, 52, 60) for d in (-4, 4)) >= 4
+    if s["sayfa"] == "arama" and not s["menu"]:
+        for i, y in enumerate((86, 121, 157, 194, 230, 265)):
+            for j, x in enumerate((93, 126, 157, 189, 221, 253, 285)):
+                if tvp_sari(p(x - 7, y - 8)): s["harf"] = (i, j)
+        for j, x in enumerate((95, 185, 250)):
+            if tvp_sari(p(x, 302)): s["harf"] = (6, j)
+    if not s["sayfa"] and not s["kisi"] and not s["cikis"]:
+        s["devam"] = tvp_sari(p(44, 344)) and tvp_sari(p(180, 344))
+        s["canli"] = 1 if tvp_sari(p(724, 328)) and tvp_sari(p(804, 328)) else 2 if tvp_sari(p(832, 328)) and tvp_sari(p(921, 328)) else 0
+        l = [sum(p(x, y)) / 3 for x in range(36, 580, 16) for y in (490, 506, 522)]; s["oyn"] = sum(l) / len(l) < 24   # film sayfasinda altta afisler var, oynaticida bos
+    return s
+
+async def tvp_bak(): return tvp_coz(await tvp_foto())
+
+async def tvp_tus(ad, bekle=0.35, n=1):
+    for _ in range(n): await ptr("type:button\nname:" + ad + "\n\n"); await asyncio.sleep(bekle)
+
+async def tvp_onde(): return (await S.call("ssap://com.webos.applicationManager/getForegroundAppInfo")).get("appId") == TVP
+
+async def tvp_yayin():
+    # acik yayin: "playing" / "paused" / None. Ilk oynatici ana sayfa tanitimi oldugu icin sayilmaz
+    l = [x for x in ((await S.call("ssap://com.webos.media/getForegroundAppInfo")).get("foregroundAppInfo") or []) if x.get("appId") == TVP]
+    if len(l) < 2: return None
+    d = [x.get("playState") for x in l]
+    return "playing" if "playing" in d else "paused" if "paused" in d else "loaded"
+
+async def tvp_ac():
+    if not await tvp_onde():
+        try: await S.call("ssap://com.webos.service.tvpower/power/turnOnScreen", None, 3, False)
+        except Exception: pass
+        IZIN.update({"id": TVP, "seen": False, "t": time.time()})
+        await S.call("ssap://system.launcher/launch", {"id": TVP})
+        for i in range(24):
+            await asyncio.sleep(0.5)
+            if await tvp_onde(): break
+            if i == 9:   # arka planda takili kalmis: kapat, bekle, yeniden ac
+                try: await S.call("ssap://system.launcher/close", {"id": TVP})
+                except Exception: pass
+                await asyncio.sleep(4); await S.call("ssap://system.launcher/launch", {"id": TVP})
+        else: raise TvpHata("TV+ a\u00e7\u0131lmad\u0131")
+    t = time.time()
+    while time.time() - t < 30:
+        if not await tvp_onde(): raise TvpHata("TV+ kapand\u0131")
+        s = await tvp_bak()
+        if s["kisi"]:
+            await asyncio.sleep(0.6); await tvp_tus("LEFT", 0.3, 5); await tvp_tus("RIGHT", 0.4, TVP_PROFIL - 1); await tvp_tus("ENTER", 2.5); continue
+        if s["cikis"]: await tvp_tus("ENTER", 1); continue
+        if s["sayfa"] or s["devam"] or await tvp_yayin(): return s
+        await asyncio.sleep(0.6)
+    raise TvpHata("TV+ ekran\u0131 tan\u0131nmad\u0131, bir kez Geri'ye bas")
+
+async def tvp_git(ad):
+    await tvp_ac(); l = list(TVPB)
+    for tur in range(2):
+        for _ in range(8):
+            s = await tvp_bak()
+            if s["menu"]: break
+            if not await tvp_onde(): raise TvpHata("TV+ kapand\u0131")
+            await tvp_tus("ENTER" if s["cikis"] else "BACK", 1.2)
+        else: raise TvpHata("Men\u00fc a\u00e7\u0131lmad\u0131")
+        for _ in range(8):
+            if not s["menu"] or s["sayfa"] == ad: break
+            n = l.index(ad) - l.index(s["sayfa"]); await tvp_tus("DOWN" if n > 0 else "UP", 0.3, abs(n)); await asyncio.sleep(0.4); s = await tvp_bak()
+        if not s["menu"] or s["sayfa"] != ad: continue
+        await tvp_tus("ENTER", 1.2)
+        for _ in range(10):
+            s = await tvp_bak()
+            if s["sayfa"] == ad and not s["menu"]: return s
+            await asyncio.sleep(0.4)
+    raise TvpHata("B\u00f6l\u00fcm a\u00e7\u0131lmad\u0131")
+
+async def tvp_oynuyor():
+    # yayin acik mi; film sayfasindaki fragman yayin sayilmaz
+    d = await tvp_yayin()
+    return d if d and (await tvp_bak())["oyn"] else None
+
+async def tvp_harf(hedef, h=None):
+    # secili harfi gorerek hedefe gider; kacan tusu telafi eder
+    yukari = False
+    for i in range(12):
+        if i or h is None: h = (await tvp_bak())["harf"]   # ilk adimda onceki harfin yeri biliniyor
+        if h == hedef: return
+        if h is None:
+            # bosluktan yukari cikinca imlec arama kutusuna kacar; orada OK "a" harfine goturur
+            if yukari: yukari = False; await tvp_tus("ENTER", 0.4)
+            else: await asyncio.sleep(0.4)
+            continue
+        yukari = h[0] == 6
+        if h[0] == 6 and hedef[0] == 6: await tvp_tus("RIGHT" if hedef[1] > h[1] else "LEFT", 0.2, abs(hedef[1] - h[1])); continue
+        if h[0] == 6: await tvp_tus("UP", 0.3); continue
+        if hedef[0] == 6:
+            k = (0, 3, 5)[hedef[1]]
+            if h[1] != k: await tvp_tus("RIGHT" if k > h[1] else "LEFT", 0.2, abs(k - h[1])); continue
+            await tvp_tus("DOWN", 0.2, 6 - h[0]); continue
+        await tvp_tus("DOWN" if hedef[0] > h[0] else "UP", 0.22, abs(hedef[0] - h[0]))
+        await tvp_tus("RIGHT" if hedef[1] > h[1] else "LEFT", 0.22, abs(hedef[1] - h[1]))
+    raise TvpHata("Harf se\u00e7ilemedi")
+
+async def tvp_ara(t):
+    t = "".join(ch if ch == " " or any(ch in s for s in TVPT) else {"\u00e2": "a", "\u00ee": "i", "\u00fb": "u"}.get(ch, " ") for ch in t.replace("I", "\u0131").replace("\u0130", "i").lower())
+    t = " ".join(t.split())[:40]
+    if not t: await tvp_git("arama"); return
+    s = await tvp_git("arama")
+    for i in range(12):
+        if s["harf"]: break
+        if i == 1: await tvp_tus("BACK", 0.8); s = await tvp_bak()   # ilk kullanim ipucu varsa kapanir
+        if s["menu"]: await tvp_tus("RIGHT", 0.6)
+        await tvp_tus("UP", 0.2, 2); await tvp_tus("ENTER", 0.5); s = await tvp_bak()
+    await tvp_harf((6, 1)); await tvp_tus("ENTER", 0.6); son = None
+    for ch in t:
+        y = (6, 0) if ch == " " else next((i, r.index(ch)) for i, r in enumerate(TVPT) if ch in r)
+        await tvp_harf(y, son); await tvp_tus("ENTER", 0.4); son = y
+    await asyncio.sleep(1.5)
+    for _ in range(9):   # sonuclara gec: telefondaki OK ilk sonucu acar
+        if not (await tvp_bak())["harf"]: break
+        await tvp_tus("RIGHT", 0.35)
+
+async def tvp_kimlik(): return {x.get("mediaId") for x in ((await S.call("ssap://com.webos.media/getForegroundAppInfo")).get("foregroundAppInfo") or [])}
+
+async def tvp_oynatici(zorla=False):
+    await tvp_ac()
+    if not zorla and await tvp_oynuyor():
+        if (await tvp_bak())["devam"]: await tvp_tus("ENTER", 1.5)
+        return
+    await tvp_git("canli"); await asyncio.sleep(1.2); await tvp_tus("ENTER", 1)
+    for _ in range(16):
+        if await tvp_yayin() == "playing": await asyncio.sleep(1); return
+        await asyncio.sleep(0.5)
+    raise TvpHata("Yay\u0131n a\u00e7\u0131lmad\u0131")
+
+async def tvp_onayla():
+    await asyncio.sleep(1.3); TVPS[0] = None
+    try: await tvp_tus("PLAY", 0)
+    except Exception as e: log("tvp onayla", str(e)[:60])
+
+async def tvp_is(a, m):
+    if a in ("geri", "ileri"):
+        if not await tvp_onde() or not (await tvp_oynuyor() if TVPS[0] is None else True): raise TvpHata("\u00d6nce bir kanal ya da film a\u00e7")
+        if TVPS[0]: TVPS[0].cancel()
+        await tvp_tus("REWIND" if a == "geri" else "FASTFORWARD", 0.22, max(1, min(30, int(m or 1))))
+        TVPS[0] = asyncio.create_task(tvp_onayla()); return
+    if a == "oynat":
+        d = await tvp_oynuyor() if await tvp_onde() else None
+        if not d: raise TvpHata("\u00d6nce bir kanal ya da film a\u00e7")
+        if d == "playing": await tvp_tus("PAUSE", 0.3); return
+        if (await tvp_bak())["devam"]: await tvp_tus("ENTER", 0.5); return
+        await tvp_tus("PLAY", 1)
+        if await tvp_yayin() == "paused": await tvp_tus("ENTER", 0.3)
+        return
+    if a == "ac": await tvp_ac()
+    elif a == "bol":
+        if m not in TVPB: raise TvpHata("B\u00f6l\u00fcm yok")
+        await tvp_git(m)
+    elif a == "ara": await tvp_ara(m)
+    elif a == "kanal":
+        if m not in ("+", "-") and not m.isdigit(): raise TvpHata("Kanal yok")
+        for zorla in (False, True):
+            await tvp_oynatici(zorla); eski = await tvp_kimlik()
+            if m in ("+", "-"): await tvp_tus("CHANNELUP" if m == "+" else "CHANNELDOWN", 0.3)
+            else:
+                for r in m[:4]: await tvp_tus(r, 0.4)
+            for _ in range(12):
+                await asyncio.sleep(0.4)
+                if await tvp_kimlik() - eski: return
+            # yayin degismedi: film aciktir, Canli TV'ye gecip bir kez daha dene
+    elif a == "canliya":
+        if not await tvp_onde() or not (await tvp_oynuyor() if TVPS[0] is None else True): raise TvpHata("\u00d6nce bir kanal a\u00e7")
+        if (await tvp_bak())["devam"]: await tvp_tus("ENTER", 1.5)
+        await tvp_tus("UP", 1.2); s = await tvp_bak()
+        if s["canli"] == 1: await tvp_tus("RIGHT", 0.7); s = await tvp_bak()
+        if s["canli"] == 2: await tvp_tus("ENTER", 0.5)
+        else: await tvp_tus("BACK", 0.3); raise TvpHata("Zaten canl\u0131")
+    else: raise TvpHata("Bilinmeyen TV+ komutu")
+
+async def tvp(o):
+    if TVPL[0] is None: TVPL[0] = asyncio.Lock()
+    a = str(o.get("a", "")); m = str(o.get("m", "")).strip()
+    async with TVPL[0]:
+        t = time.time()
+        try: await tvp_is(a, m); log("tvp", a, m, "%.1f sn" % (time.time() - t)); ek = {"tvp": a, "tvpt": int(time.time())}
+        except TvpHata as e: log("tvp olmadi", a, m, e); ek = {"tvphata": str(e), "tvpt": int(time.time())}
+        except Exception as e: log("tvp hata", a, m, type(e).__name__, str(e)[:80]); ek = {"tvphata": "TV cevap vermedi", "tvpt": int(time.time())}
+    if a not in ("geri", "ileri"): await durum(ek)
+    elif "tvphata" in ek: await durum(ek)
+
 async def handle(o):
     c = o.get("c", ""); log("komut", o)
     try:
@@ -371,7 +652,10 @@ async def handle(o):
                 log("ytac", vid, str(r)[:80])
         elif c == "ytara":
             await yt_yaz(str(o.get("m", o.get("a", ""))))
+        elif c == "tvp":
+            TVPG.add(g := asyncio.create_task(tvp(o))); g.add_done_callback(TVPG.discard); return
         elif c == "tus":
+            if TVPL[0] is not None and TVPL[0].locked(): return   # TV+ islemi surerken araya tus girmesin
             await ptr("type:button\nname:" + str(o.get("a", o.get("m", ""))).upper() + "\n\n")
         elif c == "fare":
             v = str(o.get("a", o.get("m", ""))).split()
