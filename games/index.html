@@ -32,7 +32,7 @@ ul{list-style:none;margin:6px 0 0;padding:0}
 li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #2A1E14}
 li .grow b{font-size:17px;line-height:1.2}li .grow span{font-size:13px;color:#A8968A}
 h2{margin:24px 0 10px;font-size:15px;color:#A8968A}
-.soon{display:flex;gap:16px}.soon img{width:56px;height:56px;border-radius:14px;opacity:.8}
+.soon{display:flex;gap:22px;flex-wrap:wrap}.sg{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;max-width:130px}.sg[data-k]{cursor:pointer}.two .btn.off::before{display:none}.sg i{font-style:normal;font-size:12px;color:#F6B24A}.soon img{width:56px;height:56px;border-radius:14px;opacity:.8}
 .gb{display:flex;align-items:center;gap:14px;flex:1;min-width:0;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .gb img{width:62px;height:62px;border-radius:15px;flex:none}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:12px}
@@ -71,13 +71,13 @@ footer{padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13
 .swp{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;font-weight:700;color:#F6B24A;pointer-events:none;text-shadow:0 1px 6px #000;transition:opacity .4s}
 .swp.off{opacity:0}
 .dots{bottom:10px}
-.btn.off.rev{background:#35260F;color:#F6B24A}
+.btn.off.rev,.btn.off.test{background:#35260F;color:#F6B24A}
 .stat{display:flex;gap:8px}
 .pl{flex:1;display:flex;flex-direction:column;gap:3px;font-size:12px;color:#A8968A;background:#2E2117;border-radius:10px;padding:9px 11px}
 .pl svg{width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:5px}
 .pl b{font-size:13px;display:flex;align-items:center;gap:6px}
 .pl b::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
-.pl.live b{color:#7BD88F}.pl.rev b{color:#F6B24A}.pl.soon b{color:#8F7C6B}
+.pl.live b{color:#7BD88F}.pl.rev b,.pl.test b{color:#F6B24A}.pl.soon b{color:#8F7C6B}
 .oth h3{margin:6px 0 8px;font-size:13px;color:#A8968A;font-weight:700}
 .ostr{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
 .ostr::-webkit-scrollbar{display:none}
@@ -88,7 +88,7 @@ footer{padding:24px 0 36px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13
 .trk img{height:min(35dvh,340px)}.gal{padding:44px 0 20px}.x{position:sticky;top:10px;right:auto;align-self:flex-end;margin:10px 10px -54px 0;flex:none;z-index:40}.md .btn{min-height:46px}.pl{padding:7px 10px}.md .in{gap:8px}
 /* onayda: donen yukleme simgesi */
 @keyframes cgs{to{transform:rotate(360deg)}}
-.btn.off.rev::before,.pl.rev b::before{content:'';flex:none;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;background:none;animation:cgs 1s linear infinite}
+.btn.off.rev::before,.pl.rev b::before,.btn.off.test::before,.pl.test b::before{content:'';flex:none;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;background:none;animation:cgs 1s linear infinite}
 </style>
 </head>
 <body>
@@ -110,6 +110,7 @@ const A='https://apps.apple.com/app/id',P='https://play.google.com/store/apps/de
 const G=[
 ['where-on-earth','Where on Earth?',['Bilgi','Trivia'],A+'6824315201',P+'whereonearth'],
 ['anatolian-mahjong','Anatolian Mahjong',['Bulmaca','Puzzle'],A+'6847749844',''],
+['gearroll','Gearroll',['Zar bulmacası','Dice puzzle'],A+'6850667282',''],
 ['quillbloom','Quillbloom',['Kelime','Word'],A+'6849212150',''],
 ['glowtide','Glowtide',['Bulmaca','Puzzle'],A+'6823693307',P+'glowtide'],
 ['beedrop','BeeDrop',['Bulmaca','Puzzle'],A+'6827347851',P+'beedrop'],
@@ -120,9 +121,12 @@ const G=[
 ['shadows-of-the-nile','Shadows of the Nile',['Strateji','Strategy'],A+'6833105127',P+'shadowsofthenile'],
 ['booby-trap-inc','Booby Trap Inc.',['Macera','Adventure'],'',P+'boobytrapinc'],
 ['top-of-the-class','Rainbow Spell School',['Simülasyon','Simulation'],'',P+'topoftheclass'],
-['alti-yuz-yil',['Altı Yüz Yıl: Osmanlı','Six Hundred Years: Ottoman'],['Tarih','History'],'',P+'altiyuzyil']];
-const AID={'quillbloom':'6849212150','anatolian-mahjong':'6847749844','glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
+['alti-yuz-yil',['Altı Yüz Yıl: Osmanlı','Six Hundred Years: Ottoman'],['Tarih','History'],'',P+'altiyuzyil'],
+['kaboom-workshop','Kaboom Workshop',['Fizik bulmaca','Physics puzzle'],'','']];
+const AID={'gearroll':'6850667282','kaboom-workshop':'6850895893','quillbloom':'6849212150','anatolian-mahjong':'6847749844','glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
 const D={
+'gearroll':[['Buharlı bir saatçi tezgâhında on yüzlü altı zar, üç atış: tut ya da yeniden at.',['21 görev','On yüzlü zarlar','Sakin tempo']],['Six ten-sided dice and three rolls on a clockmaker’s bench: keep or roll again.',['21 tasks','Ten-sided dice','Calm pace']]],
+'kaboom-workshop':[['Eksik parçayı yerleştir, makineyi başlat, zincirleme tepkimeyi izle.',['120 makine','6 dünya','Serbest Atölye']],['Place the missing part, start the machine and watch the chain reaction.',['120 machines','6 worlds','Free Workshop']]],
 'where-on-earth':[['Turuncu ülkeyi komşularından bul, dünyayı oynayarak öğren.',['193 ülke','Sonsuz mod','Boyama atlası']],['Spot the orange country from its neighbours and learn the world.',['193 countries','Endless mode','Colouring atlas']]],
 'glowtide':[['Fırtınalı gecede feneri çevir, tekneleri kayalardan kurtar.',['Deniz feneri','Fırtınalı geceler','Tekne kurtarma']],['Turn the lighthouse beam and guide the boats safely home.',['Lighthouse','Stormy nights','Boat rescue']]],
 'beedrop':[['Pilot arı Ace ile petekleri doldur, bahçeleri çiçeklendir.',['1.000+ bölüm','7 bahçe','Pilot arı Ace']],['Fill the honeycombs with pilot bee Ace and bring the gardens to bloom.',['1,000+ levels','7 gardens','Pilot bee Ace']]],
@@ -136,7 +140,7 @@ const D={
 'anatolian-mahjong':[['Ünlü Türk mekânlarında taşları eşleştir: Kapadokya, Galata ve daha fazlası.',['Türk mekânları','Mahjong','Eşleştirme']],['Match tiles across famous Turkish landmarks, from Cappadocia to Galata.',['Turkish landmarks','Mahjong','Tile matching']]],
 'alti-yuz-yil':[['1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],['From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]],
 'top-of-the-class':[['Gökkuşağı Büyü Okulu’nda ders, mini oyun ve arkadaşlarla okul hayatı.',['Büyü okulu','Mini oyunlar','Arkadaşlar']],['School life at the Rainbow School of Magic: lessons, mini-games and friends.',['Magic school','Mini-games','Friends']]]};
-const N={'quillbloom':7,'anatolian-mahjong':7,'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
+const N={'gearroll':7,'kaboom-workshop':8,'quillbloom':7,'anatolian-mahjong':7,'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
 const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz',live:'Yayında',rev:'Onay aşamasında',more:'Diğer oyunlar',swp:'Kaydırarak diğer görselleri gör ›'},
 en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free',live:'Live',rev:'In review',more:'More games',swp:'Swipe for more screenshots ›'}};
 let REF='';try{const q=new URLSearchParams(location.search).get('k'),r=document.referrer||'';REF=q||(/instagram/.test(r)?'ig':/youtube|youtu\.be/.test(r)?'yt':/tiktok/.test(r)?'tt':/facebook|fb\.me/.test(r)?'fb':/google\./.test(r)?'google':/whatsapp|wa\.me/.test(r)?'whatsapp':/cemgoken\.github\.io/.test(r)?'':r?'site':'direkt');if(REF&&!sessionStorage.getItem('say')){sessionStorage.setItem('say',1);fetch('https://cem-sosyal.cemgoken.workers.dev/say?k='+encodeURIComponent(REF),{mode:'no-cors',keepalive:true})}}catch(e){}
@@ -146,10 +150,10 @@ const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navig
 const isAnd=/Android/i.test(ua);
 let L=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
 const desk=!isIOS&&!isAnd;
-const S={'spaghetti-engineer':{ap:1}};/* onay asamasindaki magaza: {ap:1} App Store, {gp:1} Google Play. Yayina girince kendiliginden 'Yayinda' olur */
-const st=(g,pl)=>(pl==='ap'?g[3]:g[4])?'live':((pl==='ap'?g[4]:g[3])||(S[g[0]]&&S[g[0]][pl])?'rev':'soon');/* baska magazada yayindaysa bu magaza onay asamasindadir */
-const lbs=(s,t)=>s==='rev'?(L==='tr'?'Onayda':'Review'):lbl(s,t);
-const lbl=(s,t)=>s==='live'?t.live:s==='rev'?t.rev:t.soon;
+const S={'kaboom-workshop':{ap:'rev',gp:'test'},'gearroll':{gp:'test'},'quillbloom':{gp:'test'},'anatolian-mahjong':{gp:'test'}};/* henuz yayinda olmayan magaza: 'rev' onayda, 'test' kapali testte. Yazilmayan, baska magazada yayindaysa 'rev' sayilir. Yayina girince kendiliginden 'Yayinda' olur */
+const st=(g,pl)=>(pl==='ap'?g[3]:g[4])?'live':((pl==='ap'?g[4]:g[3])||0?((S[g[0]]||{})[pl]||'rev'):((S[g[0]]||{})[pl]||'soon'));/* baska magazada yayindaysa bu magaza onay asamasindadir */
+const lbs=(s,t)=>s==='rev'?(L==='tr'?'Onayda':'Review'):s==='test'?(L==='tr'?'Testte':'Testing'):lbl(s,t);
+const lbl=(s,t)=>s==='live'?t.live:s==='rev'?t.rev:s==='test'?(L==='tr'?'Test aşamasında':'In testing'):t.soon;
 function btns(g,t,big){
  if(!desk){const u=isIOS?g[3]:g[4],ic=isIOS?AP:GP;return u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,isIOS?'ap':'gp')}">${lbs(st(g,isIOS?'ap':'gp'),t)}</span>`}
  const one=(u,ic)=>u?`<a class="btn" href="${tag(u)}" target="_blank" rel="noopener" title="${ic===AP?'App Store':'Google Play'}">${ic}${t.dl}</a>`:`<span class="btn off ${st(g,ic===AP?'ap':'gp')}" title="${ic===AP?'App Store':'Google Play'}">${ic}${lbs(st(g,ic===AP?'ap':'gp'),t)}</span>`;
@@ -164,7 +168,7 @@ function render(){
  const live=G.filter(g=>g[3]||g[4]);const rows=live.map(g=>({g,u:pick(g)})).sort((a,b)=>desk?0:(!a.u)-(!b.u));
  document.getElementById('sub').textContent=t.all+(isIOS?' · App Store':isAnd?' · Google Play':' · App Store · Google Play');
  document.getElementById('list').innerHTML=rows.map(({g,u})=>`<li><button class="gb" data-k="${g[0]}"><img src="img2/i-${g[0]}.jpg" alt=""><span class="grow"><b>${nm(g[1])}</b><span>${nm(g[2])} · ${t.free}</span></span></button>${btns(g,t)}</li>`).join('');
- document.getElementById('soon').innerHTML=[...G.filter(g=>!g[3]&&!g[4]).map(g=>[g[0],nm(g[1])]),['chain-reactor','Kaboom Workshop'],['bug-rescue','Bug Rescue']].map(x=>`<img src="img2/i-${x[0]}.jpg" alt="${x[1]}" title="${x[1]}">`).join('');
+ document.getElementById('soon').innerHTML=[...G.filter(g=>!g[3]&&!g[4]).map(g=>[g[0],nm(g[1]),st(g,'ap')]),['bug-rescue','Bug Rescue','dev']].map(x=>`<span class="sg"${D[x[0]]?` data-k="${x[0]}"`:''}><img src="img2/i-${x[0]}.jpg" alt=""><b>${x[1]}</b><i>${x[2]==='dev'?(L==='tr'?'Yapım aşamasında':'In the works'):lbl(x[2],t)}</i></span>`).join('');
  const f=G[0],fu=pick(f);document.getElementById('feat').href=fu;
  const fb=document.getElementById('featBtn');if(desk){fb.outerHTML=`<span id="featBtn">${btns(f,t)}</span>`;document.getElementById('feat').removeAttribute('href')}else fb.innerHTML=icon(f)+t.dl;
 }
@@ -194,6 +198,7 @@ function openM(k){
  md.addEventListener('touchmove',e=>{if(y0===null)return;const ddy=e.touches[0].clientY-y0,ddx=e.touches[0].clientX-x0;if(dik===null&&(Math.abs(ddy)>8||Math.abs(ddx)>8))dik=Math.abs(ddy)>Math.abs(ddx);if(dik&&md.scrollTop<=0&&ddy>0){dy=ddy;md.style.transform=`translateY(${dy}px)`;e.preventDefault()}},{passive:false});
  md.ontouchend=()=>{md.style.transition='';if(dik&&Math.abs(dy)>110){md.style.transform=`translateY(${dy>0?'100vh':'-100vh'})`;setTimeout(()=>{closeM();md.style.transform=''},180)}else md.style.transform='';y0=null};
 }
+document.getElementById('soon').addEventListener('click',e=>{const b=e.target.closest('.sg[data-k]');if(b)openM(b.dataset.k)});
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)openM(b.dataset.k)});
 /* ?oyun=<slug>: akıllı linkten gelen ziyaretçide o oyunun penceresi açılır */
 {try{const oy=new URLSearchParams(location.search).get('oyun');if(oy&&D[oy]&&G.find(g=>g[0]===oy))setTimeout(()=>openM(oy),350)}catch(e){}}
@@ -205,7 +210,7 @@ const ap=()=>{const sc=document.createElement('script');sc.src='https://itunes.a
 const gp=async()=>{try{const r=await fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'});if(!r.ok)return;const d=await r.json();let ch=false;G.forEach(g=>{if(!(g[0] in d))return;const u=d[g[0]]||'';if(g[4]!==u){g[4]=u;ch=true}});if(ch)render()}catch(e){}};
 const both=()=>{ap();gp()};setTimeout(both,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)both()});setInterval(both,600000);
 /* kendini güncelle: yeni sürüm yüklenince sayfa kendiliğinden yenilenir */
-{const VER='20261225-2300';
+{const VER='20261226-1240';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
