@@ -128,12 +128,14 @@ const G=[
 ['pera-1895','Pera 1895',['Macera','Adventure'],'',''],
 ['movie-dreamer','Movie Dreamer',['Film yapma','Movie making'],'',''],
 ['bug-rescue','Bug Rescue',['Labirent macerası','Maze adventure'],'',''],
+['squishy-chain','Squishy Chain',['Jöle patlatma','Jelly marble shooter'],'',''],
 ['puffwet','Puffwet',['Ada macerası','Island adventure'],'',''],
 ['kefir-valley','Kefir Valley',['Çiftlik ve fabrika','Farm and factory'],'','']];
 /* magazaya henuz gonderilmeyenler: 'hz' yayina hazirlaniyor, 'dev' yapim asamasinda. Gonderilince buradan silip S'ye 'rev' yaz */
-const HZ={'ride-to-the-lights':'hz','movie-dreamer':'hz','bug-rescue':'dev','puffwet':'dev','kefir-valley':'dev'};
-const AID={'kefir-valley':'6855097646','gearroll':'6850667282','kaboom-workshop':'6850895893','ride-to-the-lights':'6851641979','rock-boost':'6850911117','pera-1895':'6852329863','movie-dreamer':'6851046028','quillbloom':'6849212150','anatolian-mahjong':'6847749844','glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
+const HZ={'squishy-chain':'hz','ride-to-the-lights':'hz','movie-dreamer':'hz','bug-rescue':'dev','puffwet':'dev','kefir-valley':'dev'};
+const AID={'squishy-chain':'6855165137','kefir-valley':'6855097646','gearroll':'6850667282','kaboom-workshop':'6850895893','ride-to-the-lights':'6851641979','rock-boost':'6850911117','pera-1895':'6852329863','movie-dreamer':'6851046028','quillbloom':'6849212150','anatolian-mahjong':'6847749844','glowtide':'6823693307','where-on-earth':'6824315201','magnevo':'6822681736','wordpot':'6837828696','letters-numbers':'6822745318','booby-trap-inc':'6830538550','spaghetti-engineer':'6834581762','top-of-the-class':'6822794559','alti-yuz-yil':'6824662690','beedrop':'6827347851','shadows-of-the-nile':'6833105127'};
 const D={
+'squishy-chain':[['Canlı jöleleri mancınıkla zincirin arasına sıkıştır, aç ağza varmadan hepsini patlat.',['60 bölüm','3 tatlı dünya','Sonsuz mod']],['Squeeze living jellies into the chain with a catapult and pop them all before the hungry mouth eats.',['60 levels','3 sweet worlds','Endless mode']]],
 'ride-to-the-lights':[['Rakun sokağın fenerlerini çaldı; bisikletine atla, doğru yolu seç, onları geri al.',['6 mahalle','120 bölüm','Bisikletli tilki']],['A raccoon stole the street lanterns. Hop on your bike, pick the right road and win them back.',['6 neighborhoods','120 levels','Fox on a bike']]],
 'rock-boost':[['Beethoven, Vivaldi ve Bach rock oldu, davulcu sensin: ekrana dokun ya da yastığa vur.',['20 klasik eser','60 bölüm','Kamerayla yastıkta davul']],['Beethoven, Vivaldi and Bach turned into rock, and you are the drummer: tap the screen or hit pillows.',['20 classics','60 levels','Pillow drumming']]],
 'pera-1895':[['1895 İstanbul’unda kurye ol: haritayı oku, yolu sor, doğru kapıyı bul.',['Kâğıttan şehir','24 hikâye işi','12 semt']],['Be a courier in 1895 Istanbul: read the map, ask your way, find the right door.',['A paper city','24 story jobs','12 districts']]],
@@ -154,7 +156,7 @@ const D={
 'anatolian-mahjong':[['Ünlü Türk mekânlarında taşları eşleştir: Kapadokya, Galata ve daha fazlası.',['Türk mekânları','Mahjong','Eşleştirme']],['Match tiles across famous Turkish landmarks, from Cappadocia to Galata.',['Turkish landmarks','Mahjong','Tile matching']]],
 'alti-yuz-yil':[['1299’dan 1922’ye 36 padişahın dönemi; kararlar ve mini oyunlarla.',['36 padişah','1299–1922','Kararlar']],['From 1299 to 1922, 36 sultans told through decisions and mini-games.',['36 sultans','1299–1922','Decisions']]],
 'top-of-the-class':[['Gökkuşağı Büyü Okulu’nda ders, mini oyun ve arkadaşlarla okul hayatı.',['Büyü okulu','Mini oyunlar','Arkadaşlar']],['School life at the Rainbow School of Magic: lessons, mini-games and friends.',['Magic school','Mini-games','Friends']]]};
-const N={'alti-yuz-yil':6,'ride-to-the-lights':6,'rock-boost':6,'pera-1895':6,'movie-dreamer':8,'bug-rescue':5,'gearroll':7,'kaboom-workshop':8,'quillbloom':7,'anatolian-mahjong':7,'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
+const N={'squishy-chain':7,'alti-yuz-yil':6,'ride-to-the-lights':6,'rock-boost':6,'pera-1895':6,'movie-dreamer':8,'bug-rescue':5,'gearroll':7,'kaboom-workshop':8,'quillbloom':7,'anatolian-mahjong':7,'beedrop':7,'booby-trap-inc':6,'glowtide':7,'letters-numbers':7,'magnevo':5,'shadows-of-the-nile':7,'spaghetti-engineer':7,'top-of-the-class':7,'where-on-earth':6,'wordpot':7};
 const T={tr:{dl:'İNDİR',soon:'Yakında',free:'Ücretsiz',week:'Haftanın oyunu',title:'Oyunlarımız',soonH:'Yakında geliyor',help:'Destek',priv:'Gizlilik',all:'Hepsi ücretsiz',live:'Yayında',rev:'Onay aşamasında',more:'Diğer oyunlar',swp:'Kaydırarak diğer görselleri gör ›'},
 en:{dl:'GET',soon:'Soon',free:'Free',week:'Game of the week',title:'Our games',soonH:'Coming soon',help:'Support',priv:'Privacy',all:'All free',live:'Live',rev:'In review',more:'More games',swp:'Swipe for more screenshots ›'}};
 let REF='';try{const q=new URLSearchParams(location.search).get('k'),r=document.referrer||'';REF=q||(/instagram/.test(r)?'ig':/youtube|youtu\.be/.test(r)?'yt':/tiktok/.test(r)?'tt':/facebook|fb\.me/.test(r)?'fb':/google\./.test(r)?'google':/whatsapp|wa\.me/.test(r)?'whatsapp':/cemgoken\.github\.io/.test(r)?'':r?'site':'direkt');if(REF&&!sessionStorage.getItem('say')){sessionStorage.setItem('say',1);fetch('https://cem-sosyal.cemgoken.workers.dev/say?k='+encodeURIComponent(REF),{mode:'no-cors',keepalive:true})}}catch(e){}
@@ -225,7 +227,7 @@ const ap=()=>{const sc=document.createElement('script');sc.src='https://itunes.a
 const gp=async()=>{try{const r=await fetch('https://cem-site-durum.cemgoken.workers.dev/play',{cache:'no-store'});if(!r.ok)return;const d=await r.json();let ch=false;G.forEach(g=>{if(!(g[0] in d))return;const u=d[g[0]]||'';if(g[4]!==u){g[4]=u;ch=true}});if(ch)render()}catch(e){}};
 const both=()=>{ap();gp()};setTimeout(both,300);document.addEventListener('visibilitychange',()=>{if(!document.hidden)both()});setInterval(both,600000);
 /* kendini güncelle: yeni sürüm yüklenince sayfa kendiliğinden yenilenir */
-{const VER='20261229-0945';
+{const VER='20270101-2330';
  async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==VER){let n=0;try{n=+sessionStorage.getItem('cg-up')||0}catch(e){}if(n>2)return;try{sessionStorage.setItem('cg-up',n+1)}catch(e){}await fetch(location.pathname,{cache:'reload'});location.reload()}}catch(e){}}
  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,120000)}
 
